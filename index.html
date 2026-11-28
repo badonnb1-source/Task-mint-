@@ -1,9 +1,9 @@
 <!-- FIREBASE REALTIME CONNECTION -->
-<script type="module">
-import { initializeApp } from "https://gstatic.com";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://gstatic.com";
-import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, getDocs, addDoc, query, orderBy, limit } from "https://gstatic.com";
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
 
+<script>
 const firebaseConfig = {
   apiKey: "AIzaSyAgGJl-0jc4qED36RjYjLJ_1-UHVpmmEIE",
   authDomain: "://firebaseapp.com",
@@ -11,19 +11,16 @@ const firebaseConfig = {
   projectId: "globalcashrewards-de405",
   storageBucket: "globalcashrewards-de405.firebasestorage.app",
   messagingSenderId: "316931015642",
-  appId: "1:316931015642:web:296e8fc5e47b4a8da176e3",
-  measurementId: "G-7P81H9D89T"
+  appId: "1:316931015642:web:296e8fc5e47b4a8da176e3"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
 
 const ADMIN_EMAIL = 'badonm153@gmail.com';
 const CPX_APP_ID = 'YOUR_CPX_APP_ID';
-
-let curUser = null;
-let curData = null;
+let curUser = null, curData = null;
 
 const jobs = [
   {id:1,title:'Survey: Consumer Preferences',pay:2.50,time:'10 min',cat:'CPX Survey'},
@@ -34,99 +31,94 @@ const jobs = [
   {id:6,title:'Quiz: Shopping Habits',pay:0.80,time:'4 min',cat:'CPX Quiz'}
 ];
 
-window.showPage = (id) => {
+function showPage(id) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   window.scrollTo(0,0);
-};
+}
 
-window.nav = (id, el) => {
+function nav(id, el) {
   if(!curUser) return showPage('loginPage');
-  if(curData?.status === 'pending') return showLock();
+  if(curData && curData.status === 'pending') return showLock();
   document.querySelectorAll('.bottom div').forEach(d => d.classList.remove('on'));
   if(el) el.classList.add('on');
   showPage(id);
   if(id === 'homePage') updateUI();
   if(id === 'leaderPage') loadLeaderboard();
   if(id === 'payPage') loadWithdrawHistory();
-};
+}
 
-window.showLock = () => { document.getElementById('lockBox').style.display = 'flex'; };
-window.closeLock = () => { document.getElementById('lockBox').style.display = 'none'; logout(); };
+function showLock() { document.getElementById('lockBox').style.display = 'flex'; }
+function closeLock() { document.getElementById('lockBox').style.display = 'none'; logout(); }
 
-window.doSignUp = async () => {
+async function doSignUp() {
   const fn = document.getElementById('rFirst').value.trim();
   const ln = document.getElementById('rLast').value.trim();
   const email = document.getElementById('rGmail').value.trim().toLowerCase();
   const pass = document.getElementById('rPass').value;
   const country = document.getElementById('rCountry').value;
 
-  if(!fn || !ln || !email.includes('@') || pass.length < 6) return alert('সব তথ্য সঠিকভাবে দিন (পাসওয়ার্ড কমপক্ষে ৬ অক্ষর)');
+  if(!fn || !ln || !email.includes('@') || pass.length < 6) return alert('সব তথ্য দিন (পাসওয়ার্ড ৬+ অক্ষর)');
   if(!document.getElementById('rAgree').checked) return alert('Terms-এ টিক দিন');
 
   try {
     document.getElementById('signupBtn').innerText = 'Creating...';
-    const cred = await createUserWithEmailAndPassword(auth, email, pass);
-    await setDoc(doc(db, "users", cred.user.uid), {
+    const cred = await auth.createUserWithEmailAndPassword(email, pass);
+    await db.collection("users").doc(cred.user.uid).set({
       uid: cred.user.uid,
       name: fn + ' ' + ln,
       email: email,
       country: country,
-      balance: 0,
-      pending: 0,
-      earned: 0,
-      done: 0,
+      balance: 0, pending: 0, earned: 0, done: 0,
       status: email === ADMIN_EMAIL ? 'approved' : 'pending',
       signupTime: Date.now()
     });
     alert('✅ Account Created! এখন Login করুন।');
-    await signOut(auth);
+    await auth.signOut();
     showPage('loginPage');
   } catch (e) {
     alert('Error: ' + e.message);
   } finally {
     document.getElementById('signupBtn').innerText = '✅ Create Account';
   }
-};
+}
 
-window.doLogin = async () => {
+async function doLogin() {
   const email = document.getElementById('lGmail').value.trim().toLowerCase();
   const pass = document.getElementById('lPass').value;
   try {
     document.getElementById('loginBtn').innerText = 'Logging in...';
-    await signInWithEmailAndPassword(auth, email, pass);
+    await auth.signInWithEmailAndPassword(email, pass);
   } catch (e) {
-    document.getElementById('loginMsg').innerText = 'Error: ' + e.message;
+    alert('Login Error: ' + e.message);
   } finally {
     document.getElementById('loginBtn').innerText = 'Login → Dashboard';
   }
-};
+}
 
-window.doForgotPass = async () => {
+async function doForgotPass() {
   const email = document.getElementById('lGmail').value.trim();
-  if(!email) return alert('উপরের বক্সে আপনার জিমেইল লিখে তারপর Forgot Password চাপুন।');
+  if(!email) return alert('উপরের বক্সে জিমেইল লিখে তারপর চাপুন।');
   try {
-    await sendPasswordResetEmail(auth, email);
-    alert('✅ আপনার জিমেইলে পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে!');
-  } catch (e) {
-    alert('Error: ' + e.message);
-  }
-};
+    await auth.sendPasswordResetEmail(email);
+    alert('✅ পাসওয়ার্ড রিসেট লিংক জিমেইলে পাঠানো হয়েছে!');
+  } catch (e) { alert('Error: ' + e.message); }
+}
 
-window.logout = async () => {
-  await signOut(auth);
+async function logout() {
+  await auth.signOut();
   curUser = null; curData = null;
   document.getElementById('adminBtn').style.display = 'none';
   document.getElementById('bellBtn').style.display = 'none';
   document.getElementById('topName').style.display = 'none';
   showPage('loginPage');
-};
+}
 
-onAuthStateChanged(auth, async (user) => {
+auth.onAuthStateChanged(async (user) => {
   if (user) {
     curUser = user;
-    const snap = await getDoc(doc(db, "users", user.uid));
-    if (snap.exists()) {
+    const snap = await db.collection("users").doc(user.uid).get();
+    if (snap.exists) {
       curData = snap.data();
       if (user.email === ADMIN_EMAIL) {
         document.getElementById('adminBtn').style.display = 'inline';
@@ -135,13 +127,11 @@ onAuthStateChanged(auth, async (user) => {
         return;
       }
       if (curData.status === 'pending') { showLock(); return; }
-      if (curData.status === 'rejected') { alert('Account rejected by Admin.'); logout(); return; }
+      if (curData.status === 'rejected') { alert('Account rejected.'); logout(); return; }
       document.getElementById('bellBtn').style.display = 'block';
       document.getElementById('topName').style.display = 'block';
       document.getElementById('topName').innerText = curData.name;
-      updateUI();
-      loadNotifications();
-      showPage('homePage');
+      updateUI(); loadNotifications(); showPage('homePage');
     }
   } else {
     showPage('loginPage');
@@ -162,54 +152,46 @@ function updateUI() {
   document.getElementById('pCountry').innerText = curData.country;
   document.getElementById('pEarned').innerText = '$' + (curData.earned || 0).toFixed(2);
   document.getElementById('referLink').value = location.origin + '?ref=' + curData.uid;
-  renderJobs();
-}
-
-function renderJobs() {
   let h = '';
-  jobs.forEach(j => {
-    h += `<div class="job"><div><b>${j.title}</b><div class="small">${j.cat} • ${j.time} • <span class="tag">Real CPX</span></div></div><div style="text-align:right"><b style="color:#00b35c">$${j.pay.toFixed(2)}</b><br><button class="mini" onclick="openCPX()">Start Task</button></div></div>`;
-  });
+  jobs.forEach(j => { h += `<div class="job"><div><b>${j.title}</b><div class="small">${j.cat} • ${j.time} • <span class="tag">Real CPX</span></div></div><div style="text-align:right"><b style="color:#00b35c">$${j.pay.toFixed(2)}</b><br><button class="mini" onclick="openCPX()">Start Task</button></div></div>`; });
   document.getElementById('jobList').innerHTML = h;
   document.getElementById('jobList2').innerHTML = h;
 }
 
-window.openCPX = () => { if(curUser) window.open(`https://cpx-research.com{CPX_APP_ID}&user_id=${curUser.uid}`); };
-window.copyRefer = () => { navigator.clipboard.writeText(document.getElementById('referLink').value); alert('Refer Link Copied!'); };
+function openCPX() { if(curUser) window.open(`https://cpx-research.com{CPX_APP_ID}&user_id=${curUser.uid}`); }
+function copyRefer() { navigator.clipboard.writeText(document.getElementById('referLink').value); alert('Refer Link Copied!'); }
 
-window.doWithdraw = async () => {
+async function doWithdraw() {
   const addr = document.getElementById('wAddr').value.trim();
   const amt = parseFloat(document.getElementById('wAmt').value);
   if(!addr.startsWith('T')) return alert('সঠিক Binance USDT TRC20 অ্যাড্রেস দিন');
   if(!amt || amt < 10 || amt > curData.balance) return alert('সর্বনিম্ন $10 হতে হবে');
-  const newBal = curData.balance - amt;
-  const newPend = (curData.pending || 0) + amt;
-  await updateDoc(doc(db, "users", curUser.uid), { balance: newBal, pending: newPend });
-  await addDoc(collection(db, "withdraws"), { uid: curUser.uid, email: curData.email, amount: amt, addr: addr, status: 'Pending', date: new Date().toLocaleString() });
+  const newBal = curData.balance - amt, newPend = (curData.pending || 0) + amt;
+  await db.collection("users").doc(curUser.uid).update({ balance: newBal, pending: newPend });
+  await db.collection("withdraws").add({ uid: curUser.uid, email: curData.email, amount: amt, addr: addr, status: 'Pending', date: new Date().toLocaleString() });
   curData.balance = newBal; curData.pending = newPend;
   updateUI(); loadWithdrawHistory();
   alert('✅ Withdraw Request Sent!');
-};
+}
 
 async function loadWithdrawHistory() {
-  const snap = await getDocs(collection(db, "withdraws"));
+  const snap = await db.collection("withdraws").where("uid", "==", curUser.uid).get();
   let h = '';
-  snap.forEach(d => { const w = d.data(); if(w.uid === curUser.uid) h += `<div class="small" style="padding:8px 0;border-bottom:1px solid #eee">$${w.amount} • ${w.addr} • <b>${w.status}</b> (${w.date})</div>`; });
+  snap.forEach(d => { const w = d.data(); h += `<div class="small" style="padding:8px 0;border-bottom:1px solid #eee">$${w.amount} • ${w.addr} • <b>${w.status}</b> (${w.date})</div>`; });
   document.getElementById('payHist').innerHTML = h || '<p class="small">No payment yet.</p>';
 }
 
 async function loadLeaderboard() {
-  const q = query(collection(db, "users"), orderBy("earned", "desc"), limit(10));
-  const snap = await getDocs(q);
+  const snap = await db.collection("users").orderBy("earned", "desc").limit(10).get();
   let h = '', i = 0;
   snap.forEach(d => { const u = d.data(); const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1); h += `<div class="job"><div><b>${medal} ${u.name}</b><div class="small">${u.country}</div></div><b style="color:#00b35c">$${(u.earned||0).toFixed(2)}</b></div>`; i++; });
   document.getElementById('leaderList').innerHTML = h;
 }
 
-window.toggleNotif = () => { const b = document.getElementById('notifBox'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; };
+function toggleNotif() { const b = document.getElementById('notifBox'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
 
 async function loadNotifications() {
-  const snap = await getDocs(collection(db, "notifications"));
+  const snap = await db.collection("notifications").get();
   let h = '';
   snap.forEach(d => { const n = d.data(); h += `<div onclick="openCPX()">${n.text}<br><span class="small">${n.time}</span></div>`; });
   document.getElementById('adminNotifs').innerHTML = h;
@@ -217,7 +199,8 @@ async function loadNotifications() {
 }
 
 async function loadAdminPanel() {
-  const uSnap = await getDocs(collection(db, "users"));
+  const uSnap = await db.collection("users").get();
   let ph = '', mh = '', total = 0, pendCount = 0;
   uSnap.forEach(d => {
     const u = d.data(); total++;
+    if(u.status === 'pending') { pendCount++; ph += `<div class="job"><div><b>${u.name}</b><div class="small">${u.email} • ${u.country}</div></div><div><button class="mini" style="background:#00b35c" onclick="setStatus('${u.uid}','approved')">Approve ✅</button> <button class="mini" style="background:#d00" onclick="setStatus('${u.uid}','rejected')">Reject ❌</button></div></div>`; }
