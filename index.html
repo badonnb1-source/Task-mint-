@@ -1,192 +1,223 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TaskMint - Do Task, Mint Money | NH BADON WB</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f4f6fb;color:#111}
-.top{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #0001}
-.logo{font-size:22px;font-weight:900;color:#0b5cff}.logo span{color:#00b35c}
-.bell{font-size:26px;position:relative;cursor:pointer}.bell i{position:absolute;top:-6px;right:-6px;background:#ff2d55;color:#fff;font-size:11px;padding:2px 6px;border-radius:50%;font-style:normal}
-.card{background:#fff;margin:14px;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0001}
-h2{margin:6px 0}h3{margin:6px 0}input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
-.btn{width:100%;padding:13px;border:0;border-radius:10px;background:#0b5cff;color:#fff;font-weight:800;font-size:16px;cursor:pointer}
-.btn.green{background:#00b35c}.btn.gold{background:#ffc107;color:#000}.btn.dark{background:#111}.btn.grey{background:#eee;color:#000}.btn.red{background:#d00}
-.small{font-size:12px;color:#666}.row{display:flex;gap:10px}.col{flex:1;background:#eef3ff;border-radius:12px;padding:12px;text-align:center}
-.job{display:flex;justify-content:space-between;gap:10px;border:1px solid #eee;border-radius:12px;padding:12px;margin:10px 0}
-.tag{background:#e6f9ee;color:#0a8a4a;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800}
-.mini{padding:8px 12px;border-radius:8px;border:0;background:#0b5cff;color:#fff;font-weight:800;cursor:pointer}
-.page{display:none}.page.active{display:block;padding-bottom:100px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;z-index:20}
-.bottom div{text-align:center;font-size:12px;cursor:pointer;color:#666}.bottom div.on{color:#0b5cff;font-weight:800}
-.notif{display:none;background:#fff;border:1px solid #ddd;margin:14px;border-radius:12px;padding:14px}
-.notif div{padding:10px 0;border-bottom:1px solid #eee;cursor:pointer}
-.center{text-align:center}.red{color:#d00}.green{color:#0a8a4a}
-.lock{position:fixed;inset:0;background:#000000aa;display:none;align-items:center;justify-content:center;z-index:100}
-.lock div{background:#fff;padding:24px;border-radius:14px;text-align:center;margin:20px}
-.footer{background:#111;color:#fff;text-align:center;padding:20px 14px;margin:14px;border-radius:14px}
-.footer b{color:#ffc107}
-</style>
-</head>
-<body>
-
-<div class="top">
-  <div class="logo">Task<span>Mint</span></div>
-  <div style="display:flex;gap:12px;align-items:center">
-    <div class="bell" id="bellBtn" onclick="toggleNotif()" style="display:none">🔔<i id="notifCount">0</i></div>
-    <span id="adminBtn" onclick="showPage('adminPage')" style="display:none;font-size:22px;cursor:pointer">🛡️</span>
-    <div id="topName" style="display:none">Guest</div>
-  </div>
-</div>
-
-<div id="notifBox" class="notif">
-  <b>🔔 Notifications</b>
-  <div id="notifList"><div onclick="openCPX()">✅ New CPX Survey - $2.50 - Start Now →</div></div>
-  <div id="adminNotifs"></div>
-  <button class="btn dark" onclick="toggleNotif()">Close</button>
-</div>
-
-<div id="lockBox" class="lock">
-  <div>
-    <h2>⏳ Account Under Review</h2>
-    <p id="lockText">Your account is under 12h review. Please wait for Admin approval.</p>
-    <button class="btn dark" onclick="closeLock()">OK</button>
-  </div>
-</div>
-
-<!-- SIGNUP -->
-<div id="signupPage" class="page active">
-  <div class="card">
-    <h2>🌟 Create Your TaskMint Account</h2>
-    <p class="small">Sign Up First - 12h Review After Sign Up. Admin will approve.</p>
-    <input id="rFirst" placeholder="First Name">
-    <input id="rLast" placeholder="Last Name">
-    <input id="rGmail" placeholder="Gmail - example@gmail.com">
-    <input id="rPass" type="password" placeholder="Password - 6+ characters">
-    <select id="rCountry"><option>Bangladesh</option><option>Saudi Arabia</option><option>India</option><option>Pakistan</option><option>USA</option><option>Other</option></select>
-    <label><input type="checkbox" id="rAgree" style="width:auto"> I agree to Terms</label>
-    <button class="btn green" id="signupBtn" onclick="doSignUp()">✅ Create Account</button>
-    <p class="center">Already have account? <b style="color:#0b5cff;cursor:pointer" onclick="showPage('loginPage')">Login</b></p>
-  </div>
-  <div class="footer"><b>NH BADON WB</b><br>TaskMint - Do Task, Mint Money<br>📧 badonm153@gmail.com</div>
-</div>
-
-<!-- LOGIN -->
-<div id="loginPage" class="page">
-  <div class="card">
-    <h2>🔐 Login to TaskMint</h2>
-    <input id="lGmail" placeholder="Your Gmail">
-    <input id="lPass" type="password" placeholder="Your Password">
-    <button class="btn" id="loginBtn" onclick="doLogin()">Login → Dashboard</button>
-    <p id="loginMsg" class="red center"></p>
-    <p class="center"><b style="color:#d00;cursor:pointer" onclick="doForgotPass()">Forgot Password? (Send Email Link)</b></p>
-    <p class="center">No account? <b style="color:#0b5cff;cursor:pointer" onclick="showPage('signupPage')">Sign Up First</b></p>
-  </div>
-  <div class="footer"><b>NH BADON WB</b><br>📧 badonm153@gmail.com</div>
-</div>
-
-<!-- HOME -->
-<div id="homePage" class="page">
-  <div class="card">
-    <div class="small">Welcome back, <b id="homeName">User</b>! ✅ Verified</div>
-    <h2>Account Balance</h2>
-    <h1 id="bal" style="color:#00b35c;margin:0">$0.00</h1>
-    <div class="small">Pending: <b id="pending">$0.00</b> | ≈ <span id="btc">0.00000 BTC</span></div><br>
-    <button class="btn gold" onclick="nav('payPage', document.querySelectorAll('.bottom div'))">💰 Withdraw to Binance → Payment</button>
-    <p class="small center">Minimum $10 - Only Binance USDT TRC20</p>
-  </div>
-  <div class="card">
-    <div class="row">
-      <div class="col"><div class="small">Completed</div><b id="doneCount">0</b></div>
-      <div class="col"><div class="small">Total Earned</div><b id="monthEarn">$0.00</b></div>
-      <div class="col"><div class="small">Jobs</div><b>6</b></div>
-    </div>
-  </div>
-  <div class="card">
-    <h3>🎁 Available Jobs - CPX Only</h3>
-    <div id="jobList"></div>
-    <button class="btn green" onclick="openCPX()">🎁 Open CPX Offerwall →</button>
-  </div>
-  <div class="card">
-    <b>👥 Refer & Earn</b>
-    <p class="small">Friend Earns 60%, You Get 5% Extra</p>
-    <input id="referLink" readonly>
-    <button class="btn" onclick="copyRefer()">📋 Copy My Refer Link</button>
-  </div>
-</div>
-
-<!-- JOBS -->
-<div id="jobsPage" class="page">
-  <div class="card"><h2>📋 Jobs</h2><div id="jobList2"></div><button class="btn green" onclick="openCPX()">Open CPX Offerwall</button></div>
-</div>
-
-<!-- LEADERBOARD -->
-<div id="leaderPage" class="page">
-  <div class="card"><h2>🏆 Leaderboard - Top Earners</h2><p class="small">Highest earner on top. Top 1 gets +$1.00 Bonus</p></div>
-  <div class="card" id="leaderList"></div>
-</div>
-
-<!-- PAYMENTS -->
-<div id="payPage" class="page">
-  <div class="card">
-    <h2>💰 Payments</h2>
-    <div>Balance: <b id="payBal">$0.00</b></div>
-    <div class="small">Minimum $10 | Binance USDT TRC20 Only</div><br>
-    <input id="wAddr" placeholder="Binance USDT TRC20 Address - T...">
-    <input id="wAmt" type="number" placeholder="Amount - Min $10">
-    <button class="btn gold" onclick="doWithdraw()">💰 Withdraw to Binance</button>
-    <h3>Payment History</h3>
-    <div id="payHist"><p class="small">No payment yet.</p></div>
-  </div>
-</div>
-
-<!-- PROFILE -->
-<div id="profilePage" class="page">
-  <div class="card">
-    <h2>👤 Profile</h2>
-    <div>Name: <b id="pName">-</b></div>
-    <div>Gmail: <b id="pGmail">-</b></div>
-    <div>Country: <b id="pCountry">-</b></div>
-    <div>Status: <b class="green">✅ Verified</b></div>
-    <div>Total Earned: <b id="pEarned">$0.00</b></div><br>
-    <button class="btn dark" onclick="logout()">Logout</button>
-  </div>
-</div>
-
-<!-- ADMIN -->
-<div id="adminPage" class="page">
-  <div class="card" style="background:#fff7e6;border:1px solid #ffc107">
-    <h2>📣 Send Notification To All</h2>
-    <input id="adminNotifText" placeholder="Ex: New Survey Tonight 9 PM - $5">
-    <button class="btn gold" onclick="sendNotifToAll()">📣 Send To All Members →</button>
-  </div>
-  <div class="card">
-    <h2>🛡️ Admin Panel - Badon</h2>
-    <div>Total Members: <b id="totalMembers">0</b></div>
-    <div>⏳ Pending Review: <b id="pendingCount" style="color:orange">0</b></div>
-    <h3>⏳ Review - New Sign Up</h3><div id="pendingList"></div>
-    <h3>✅ Approved Members</h3><div id="memberList"></div>
-    <h3>💰 Withdraw Requests</h3><div id="withdrawList"></div>
-    <br><button class="btn red" onclick="logout()">🚪 Logout</button>
-  </div>
-</div>
-
-<div class="bottom">
-  <div class="on" onclick="nav('homePage',this)">🏠<br>Home</div>
-  <div onclick="nav('jobsPage',this)">📋<br>Jobs</div>
-  <div onclick="nav('leaderPage',this)">🏆<br>Leaderboard</div>
-  <div onclick="nav('payPage',this)">💰<br>Payments</div>
-  <div onclick="nav('profilePage',this)">👤<br>Profile</div>
-</div>
-
 <!-- FIREBASE REALTIME CONNECTION -->
 <script type="module">
 import { initializeApp } from "https://gstatic.com";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, onAuthStateChanged } from "https://gstatic.com";
 import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, getDocs, addDoc, query, orderBy, limit } from "https://gstatic.com";
 
-// আপনার নিজের Firebase Config বসানো হয়েছে
 const firebaseConfig = {
   apiKey: "AIzaSyAgGJl-0jc4qED36RjYjLJ_1-UHVpmmEIE",
-  authDomain: "globalcashrewards-de405.firebaseapp.com",
+  authDomain: "://firebaseapp.com",
+  databaseURL: "https://firebaseio.com",
+  projectId: "globalcashrewards-de405",
+  storageBucket: "globalcashrewards-de405.firebasestorage.app",
+  messagingSenderId: "316931015642",
+  appId: "1:316931015642:web:296e8fc5e47b4a8da176e3",
+  measurementId: "G-7P81H9D89T"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const ADMIN_EMAIL = 'badonm153@gmail.com';
+const CPX_APP_ID = 'YOUR_CPX_APP_ID';
+
+let curUser = null;
+let curData = null;
+
+const jobs = [
+  {id:1,title:'Survey: Consumer Preferences',pay:2.50,time:'10 min',cat:'CPX Survey'},
+  {id:2,title:'Product Image Categorization',pay:1.20,time:'5 min',cat:'CPX Data'},
+  {id:3,title:'Text Transcription - English',pay:3.00,time:'8 min',cat:'CPX Transcription'},
+  {id:4,title:'App Install & Test',pay:1.80,time:'12 min',cat:'CPX App'},
+  {id:5,title:'Game Play - Reach Level 10',pay:4.50,time:'20 min',cat:'CPX Game'},
+  {id:6,title:'Quiz: Shopping Habits',pay:0.80,time:'4 min',cat:'CPX Quiz'}
+];
+
+window.showPage = (id) => {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+};
+
+window.nav = (id, el) => {
+  if(!curUser) return showPage('loginPage');
+  if(curData?.status === 'pending') return showLock();
+  document.querySelectorAll('.bottom div').forEach(d => d.classList.remove('on'));
+  if(el) el.classList.add('on');
+  showPage(id);
+  if(id === 'homePage') updateUI();
+  if(id === 'leaderPage') loadLeaderboard();
+  if(id === 'payPage') loadWithdrawHistory();
+};
+
+window.showLock = () => { document.getElementById('lockBox').style.display = 'flex'; };
+window.closeLock = () => { document.getElementById('lockBox').style.display = 'none'; logout(); };
+
+window.doSignUp = async () => {
+  const fn = document.getElementById('rFirst').value.trim();
+  const ln = document.getElementById('rLast').value.trim();
+  const email = document.getElementById('rGmail').value.trim().toLowerCase();
+  const pass = document.getElementById('rPass').value;
+  const country = document.getElementById('rCountry').value;
+
+  if(!fn || !ln || !email.includes('@') || pass.length < 6) return alert('সব তথ্য সঠিকভাবে দিন (পাসওয়ার্ড কমপক্ষে ৬ অক্ষর)');
+  if(!document.getElementById('rAgree').checked) return alert('Terms-এ টিক দিন');
+
+  try {
+    document.getElementById('signupBtn').innerText = 'Creating...';
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    await setDoc(doc(db, "users", cred.user.uid), {
+      uid: cred.user.uid,
+      name: fn + ' ' + ln,
+      email: email,
+      country: country,
+      balance: 0,
+      pending: 0,
+      earned: 0,
+      done: 0,
+      status: email === ADMIN_EMAIL ? 'approved' : 'pending',
+      signupTime: Date.now()
+    });
+    alert('✅ Account Created! এখন Login করুন।');
+    await signOut(auth);
+    showPage('loginPage');
+  } catch (e) {
+    alert('Error: ' + e.message);
+  } finally {
+    document.getElementById('signupBtn').innerText = '✅ Create Account';
+  }
+};
+
+window.doLogin = async () => {
+  const email = document.getElementById('lGmail').value.trim().toLowerCase();
+  const pass = document.getElementById('lPass').value;
+  try {
+    document.getElementById('loginBtn').innerText = 'Logging in...';
+    await signInWithEmailAndPassword(auth, email, pass);
+  } catch (e) {
+    document.getElementById('loginMsg').innerText = 'Error: ' + e.message;
+  } finally {
+    document.getElementById('loginBtn').innerText = 'Login → Dashboard';
+  }
+};
+
+window.doForgotPass = async () => {
+  const email = document.getElementById('lGmail').value.trim();
+  if(!email) return alert('উপরের বক্সে আপনার জিমেইল লিখে তারপর Forgot Password চাপুন।');
+  try {
+    await sendPasswordResetEmail(auth, email);
+    alert('✅ আপনার জিমেইলে পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে!');
+  } catch (e) {
+    alert('Error: ' + e.message);
+  }
+};
+
+window.logout = async () => {
+  await signOut(auth);
+  curUser = null; curData = null;
+  document.getElementById('adminBtn').style.display = 'none';
+  document.getElementById('bellBtn').style.display = 'none';
+  document.getElementById('topName').style.display = 'none';
+  showPage('loginPage');
+};
+
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    curUser = user;
+    const snap = await getDoc(doc(db, "users", user.uid));
+    if (snap.exists()) {
+      curData = snap.data();
+      if (user.email === ADMIN_EMAIL) {
+        document.getElementById('adminBtn').style.display = 'inline';
+        loadAdminPanel();
+        showPage('adminPage');
+        return;
+      }
+      if (curData.status === 'pending') { showLock(); return; }
+      if (curData.status === 'rejected') { alert('Account rejected by Admin.'); logout(); return; }
+      document.getElementById('bellBtn').style.display = 'block';
+      document.getElementById('topName').style.display = 'block';
+      document.getElementById('topName').innerText = curData.name;
+      updateUI();
+      loadNotifications();
+      showPage('homePage');
+    }
+  } else {
+    showPage('loginPage');
+  }
+});
+
+function updateUI() {
+  if(!curData) return;
+  document.getElementById('homeName').innerText = curData.name;
+  document.getElementById('bal').innerText = '$' + (curData.balance || 0).toFixed(2);
+  document.getElementById('pending').innerText = '$' + (curData.pending || 0).toFixed(2);
+  document.getElementById('btc').innerText = ((curData.balance || 0)/65000).toFixed(5) + ' BTC';
+  document.getElementById('doneCount').innerText = curData.done || 0;
+  document.getElementById('monthEarn').innerText = '$' + (curData.earned || 0).toFixed(2);
+  document.getElementById('payBal').innerText = '$' + (curData.balance || 0).toFixed(2);
+  document.getElementById('pName').innerText = curData.name;
+  document.getElementById('pGmail').innerText = curData.email;
+  document.getElementById('pCountry').innerText = curData.country;
+  document.getElementById('pEarned').innerText = '$' + (curData.earned || 0).toFixed(2);
+  document.getElementById('referLink').value = location.origin + '?ref=' + curData.uid;
+  renderJobs();
+}
+
+function renderJobs() {
+  let h = '';
+  jobs.forEach(j => {
+    h += `<div class="job"><div><b>${j.title}</b><div class="small">${j.cat} • ${j.time} • <span class="tag">Real CPX</span></div></div><div style="text-align:right"><b style="color:#00b35c">$${j.pay.toFixed(2)}</b><br><button class="mini" onclick="openCPX()">Start Task</button></div></div>`;
+  });
+  document.getElementById('jobList').innerHTML = h;
+  document.getElementById('jobList2').innerHTML = h;
+}
+
+window.openCPX = () => { if(curUser) window.open(`https://cpx-research.com{CPX_APP_ID}&user_id=${curUser.uid}`); };
+window.copyRefer = () => { navigator.clipboard.writeText(document.getElementById('referLink').value); alert('Refer Link Copied!'); };
+
+window.doWithdraw = async () => {
+  const addr = document.getElementById('wAddr').value.trim();
+  const amt = parseFloat(document.getElementById('wAmt').value);
+  if(!addr.startsWith('T')) return alert('সঠিক Binance USDT TRC20 অ্যাড্রেস দিন');
+  if(!amt || amt < 10 || amt > curData.balance) return alert('সর্বনিম্ন $10 হতে হবে');
+  const newBal = curData.balance - amt;
+  const newPend = (curData.pending || 0) + amt;
+  await updateDoc(doc(db, "users", curUser.uid), { balance: newBal, pending: newPend });
+  await addDoc(collection(db, "withdraws"), { uid: curUser.uid, email: curData.email, amount: amt, addr: addr, status: 'Pending', date: new Date().toLocaleString() });
+  curData.balance = newBal; curData.pending = newPend;
+  updateUI(); loadWithdrawHistory();
+  alert('✅ Withdraw Request Sent!');
+};
+
+async function loadWithdrawHistory() {
+  const snap = await getDocs(collection(db, "withdraws"));
+  let h = '';
+  snap.forEach(d => { const w = d.data(); if(w.uid === curUser.uid) h += `<div class="small" style="padding:8px 0;border-bottom:1px solid #eee">$${w.amount} • ${w.addr} • <b>${w.status}</b> (${w.date})</div>`; });
+  document.getElementById('payHist').innerHTML = h || '<p class="small">No payment yet.</p>';
+}
+
+async function loadLeaderboard() {
+  const q = query(collection(db, "users"), orderBy("earned", "desc"), limit(10));
+  const snap = await getDocs(q);
+  let h = '', i = 0;
+  snap.forEach(d => { const u = d.data(); const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1); h += `<div class="job"><div><b>${medal} ${u.name}</b><div class="small">${u.country}</div></div><b style="color:#00b35c">$${(u.earned||0).toFixed(2)}</b></div>`; i++; });
+  document.getElementById('leaderList').innerHTML = h;
+}
+
+window.toggleNotif = () => { const b = document.getElementById('notifBox'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; };
+
+async function loadNotifications() {
+  const snap = await getDocs(collection(db, "notifications"));
+  let h = '';
+  snap.forEach(d => { const n = d.data(); h += `<div onclick="openCPX()">${n.text}<br><span class="small">${n.time}</span></div>`; });
+  document.getElementById('adminNotifs').innerHTML = h;
+  document.getElementById('notifCount').innerText = snap.size;
+}
+
+async function loadAdminPanel() {
+  const uSnap = await getDocs(collection(db, "users"));
+  let ph = '', mh = '', total = 0, pendCount = 0;
+  uSnap.forEach(d => {
+    const u = d.data(); total++;
