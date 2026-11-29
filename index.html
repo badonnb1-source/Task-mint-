@@ -5,498 +5,171 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GlobalCashRewards - Earn Money Online</title>
 <style>
-/* ================================================= */
-/* SECTION 1 - BASE */
-/* ================================================= */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
-}
-body {
-  background: #0f172a;
-  color: #ffffff;
-  padding-bottom: 90px;
-}
-a {
-  color: #22c55e;
-  text-decoration: none;
-}
-/* ================================================= */
-/* SECTION 2 - TOP BAR */
-/* ================================================= */
-.top {
-  background: #1e293b;
-  padding: 14px 15px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  border-bottom: 1px solid #334155;
-}
-.logo {
-  font-size: 20px;
-  font-weight: 900;
-  color: #22c55e;
-  line-height: 1.1;
-}
-.logo span {
-  font-size: 11px;
-  color: #94a3b8;
-  display: block;
-  font-weight: 400;
-}
-.topBal {
-  background: #22c55e;
-  color: #000000;
-  padding: 7px 12px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 800;
-}
-/* ================================================= */
-/* SECTION 3 - HERO */
-/* ================================================= */
-.hero {
-  background: linear-gradient(135deg, #1e293b, #0f172a);
-  margin: 12px;
-  padding: 16px;
-  border-radius: 16px;
-  border: 1px solid #334155;
-}
-.hero h1 {
-  font-size: 22px;
-  line-height: 1.35;
-}
-.hero h1 b {
-  color: #22c55e;
-}
-.hero p {
-  font-size: 13px;
-  color: #94a3b8;
-  margin-top: 6px;
-  line-height: 1.5;
-}
-.heroBtn {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-}
-.heroBtn button {
-  flex: 1;
-  padding: 12px;
-  border-radius: 10px;
-  border: none;
-  font-weight: 800;
-  font-size: 14px;
-}
-.heroBtn .b1 {
-  background: #22c55e;
-  color: #000;
-}
-.heroBtn .b2 {
-  background: #ffffff;
-  color: #000;
-}
-/* ================================================= */
-/* SECTION 4 - NOTIFICATION */
-/* ================================================= */
-.notifBar {
-  background: #052e16;
-  border: 1px solid #22c55e;
-  margin: 12px;
-  padding: 12px;
-  border-radius: 12px;
-}
-.notifBar b {
-  color: #22c55e;
-  font-size: 14px;
-}
-.notifBar p {
-  font-size: 13px;
-  margin-top: 4px;
-  color: #dcfce7;
-}
-/* ================================================= */
-/* SECTION 5 - STATS CARDS */
-/* ================================================= */
-.cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 0 12px;
-  margin-top: 12px;
-}
-.card {
-  background: #1e293b;
-  padding: 14px;
-  border-radius: 12px;
-  text-align: center;
-  border: 1px solid #334155;
-}
-.card h2 {
-  font-size: 24px;
-  color: #22c55e;
-}
-.card p {
-  font-size: 12px;
-  color: #cbd5e1;
-  margin-top: 4px;
-}
-/* ================================================= */
-/* SECTION 6 - TABS */
-/* ================================================= */
-.tabs {
-  display: flex;
-  gap: 6px;
-  padding: 12px;
-  overflow-x: auto;
-}
-.tab {
-  white-space: nowrap;
-  background: #334155;
-  padding: 9px 13px;
-  border-radius: 20px;
-  cursor: pointer;
-  font-size: 13px;
-  border: 1px solid #334155;
-}
-.tab.active {
-  background: #22c55e;
-  color: #000;
-  font-weight: 800;
-}
-/* ================================================= */
-/* SECTION 7 - BOX */
-/* ================================================= */
-.box {
-  background: #1e293b;
-  margin: 0 12px 12px 12px;
-  padding: 14px;
-  border-radius: 14px;
-  border: 1px solid #334155;
-}
-.box h3 {
-  font-size: 16px;
-  margin-bottom: 6px;
-}
-.box p.desc {
-  font-size: 13px;
-  color: #94a3b8;
-  margin-bottom: 10px;
-  line-height: 1.5;
-}
-/* ================================================= */
-/* SECTION 8 - INPUTS */
-/* ================================================= */
-input {
-  width: 100%;
-  padding: 11px;
-  margin: 6px 0;
-  border-radius: 9px;
-  border: none;
-  background: #0f172a;
-  color: #fff;
-  outline: none;
-  font-size: 14px;
-}
-select {
-  width: 100%;
-  padding: 11px;
-  margin: 6px 0;
-  border-radius: 9px;
-  border: none;
-  background: #0f172a;
-  color: #fff;
-  outline: none;
-  font-size: 14px;
-}
-textarea {
-  width: 100%;
-  padding: 11px;
-  margin: 6px 0;
-  border-radius: 9px;
-  border: none;
-  background: #0f172a;
-  color: #fff;
-  outline: none;
-  font-size: 14px;
-  min-height: 80px;
-}
-/* ================================================= */
-/* SECTION 9 - BUTTONS */
-/* ================================================= */
-button {
-  width: 100%;
-  padding: 12px;
-  background: #22c55e;
-  border: none;
-  border-radius: 9px;
-  font-weight: 800;
-  cursor: pointer;
-  margin-top: 6px;
-  font-size: 14px;
-}
-button.blue {
-  background: #0ea5e9;
-  color: #fff;
-}
-button.red {
-  background: #ef4444;
-  color: #fff;
-}
-button.smallBtn {
-  width: auto;
-  padding: 7px 11px;
-  font-size: 12px;
-  margin-top: 0;
-}
-button.yellow {
-  background: #facc15;
-  color: #000;
-}
-/* ================================================= */
-/* SECTION 10 - LIST / MEMBER / TASK */
-/* ================================================= */
-.member {
-  background: #0f172a;
-  padding: 12px;
-  border-radius: 10px;
-  margin: 8px 0;
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  align-items: center;
-}
-.member b {
-  font-size: 14px;
-}
-.small {
-  font-size: 12px;
-  color: #94a3b8;
-}
-.badge {
-  padding: 4px 8px;
-  border-radius: 20px;
-  font-size: 11px;
-  background: #facc15;
-  color: #000;
-  font-weight: 800;
-  display: inline-block;
-  margin-top: 4px;
-}
-.badgeGreen {
-  padding: 4px 8px;
-  border-radius: 20px;
-  font-size: 11px;
-  background: #22c55e;
-  color: #000;
-  font-weight: 800;
-  display: inline-block;
-  margin-top: 4px;
-}
-.task {
-  background: #0f172a;
-  padding: 12px;
-  border-radius: 10px;
-  margin: 8px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.detailRow {
-  display: flex;
-  justify-content: space-between;
-  padding: 9px 0;
-  border-bottom: 1px solid #334155;
-  font-size: 13px;
-}
-.detailRow:last-child {
-  border-bottom: none;
-}
-.levelBar {
-  background: #0f172a;
-  height: 10px;
-  border-radius: 20px;
-  overflow: hidden;
-  margin: 8px 0;
-}
-.levelFill {
-  background: linear-gradient(90deg, #22c55e, #facc15);
-  height: 100%;
-  width: 10%;
-}
-.spinBox {
-  text-align: center;
-  padding: 10px;
-}
-.spinBig {
-  font-size: 60px;
-}
-.lead {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: #0f172a;
-  padding: 10px;
-  border-radius: 10px;
-  margin: 6px 0;
-}
-.rank {
-  width: 32px;
-  height: 32px;
-  background: #facc15;
-  color: #000;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 900;
-  flex-shrink: 0;
-}
-.profileCard {
-  background: linear-gradient(135deg, #0ea5e9, #22c55e);
-  padding: 16px;
-  border-radius: 14px;
-  color: #000;
-}
-.profileCard h2 {
-  font-size: 20px;
-}
-.profileCard p {
-  font-size: 13px;
-  margin-top: 2px;
-}
-/* ================================================= */
-/* SECTION 11 - BOTTOM NAV */
-/* ================================================= */
-.bottomNav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #1e293b;
-  display: flex;
-  padding: 10px 4px;
-  border-top: 1px solid #334155;
-  z-index: 100;
-}
-.bottomNav div {
-  flex: 1;
-  text-align: center;
-  font-size: 11px;
-  cursor: pointer;
-  color: #cbd5e1;
-}
-.bottomNav div.active {
-  color: #22c55e;
-  font-weight: 800;
-}
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial, Helvetica, sans-serif; }
+body { background:#0f172a; color:#fff; padding-bottom:90px; }
+.top { background:#1e293b; padding:14px 15px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; border-bottom:1px solid #334155; }
+.logo { font-size:20px; font-weight:900; color:#22c55e; line-height:1.1; }
+.logo span { font-size:11px; color:#94a3b8; display:block; font-weight:400; }
+.topBal { background:#22c55e; color:#000; padding:7px 12px; border-radius:20px; font-size:13px; font-weight:800; }
+.topAvatar { width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid #22c55e; background:#334155; display:none; }
+.hero { background:linear-gradient(135deg,#1e293b,#0f172a); margin:12px; padding:16px; border-radius:16px; border:1px solid #334155; }
+.hero h1 { font-size:22px; line-height:1.35; }
+.hero h1 b { color:#22c55e; }
+.hero p { font-size:13px; color:#94a3b8; margin-top:6px; line-height:1.5; }
+.heroBtn { display:flex; gap:8px; margin-top:12px; }
+.heroBtn button { flex:1; padding:12px; border-radius:10px; border:none; font-weight:800; }
+.heroBtn .b1 { background:#22c55e; color:#000; }
+.heroBtn .b2 { background:#fff; color:#000; }
+.notifBar { background:#052e16; border:1px solid #22c55e; margin:12px; padding:12px; border-radius:12px; }
+.notifBar b { color:#22c55e; }
+.notifBar p { font-size:13px; margin-top:4px; color:#dcfce7; }
+.cards { display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:0 12px; margin-top:12px; }
+.card { background:#1e293b; padding:14px; border-radius:12px; text-align:center; border:1px solid #334155; }
+.card h2 { font-size:24px; color:#22c55e; }
+.card p { font-size:12px; color:#cbd5e1; margin-top:4px; }
+.tabs { display:flex; gap:6px; padding:12px; overflow-x:auto; }
+.tab { white-space:nowrap; background:#334155; padding:9px 13px; border-radius:20px; cursor:pointer; font-size:13px; }
+.tab.active { background:#22c55e; color:#000; font-weight:800; }
+.box { background:#1e293b; margin:0 12px 12px 12px; padding:14px; border-radius:14px; border:1px solid #334155; }
+.box h3 { font-size:16px; margin-bottom:6px; }
+.box p.desc { font-size:13px; color:#94a3b8; margin-bottom:10px; line-height:1.5; }
+input { width:100%; padding:11px; margin:6px 0; border-radius:9px; border:none; background:#0f172a; color:#fff; outline:none; font-size:14px; }
+select { width:100%; padding:11px; margin:6px 0; border-radius:9px; border:none; background:#0f172a; color:#fff; outline:none; font-size:14px; }
+textarea { width:100%; padding:11px; margin:6px 0; border-radius:9px; border:none; background:#0f172a; color:#fff; outline:none; font-size:14px; min-height:80px; }
+input[type="file"] { background:#334155; padding:10px; }
+button { width:100%; padding:12px; background:#22c55e; border:none; border-radius:9px; font-weight:800; cursor:pointer; margin-top:6px; font-size:14px; }
+button.blue { background:#0ea5e9; color:#fff; }
+button.red { background:#ef4444; color:#fff; }
+button.smallBtn { width:auto; padding:7px 11px; font-size:12px; margin-top:0; }
+.member { background:#0f172a; padding:12px; border-radius:10px; margin:8px 0; display:flex; justify-content:space-between; gap:8px; align-items:center; }
+.small { font-size:12px; color:#94a3b8; }
+.badge { padding:4px 8px; border-radius:20px; font-size:11px; background:#facc15; color:#000; font-weight:800; display:inline-block; margin-top:4px; }
+.badgeGreen { padding:4px 8px; border-radius:20px; font-size:11px; background:#22c55e; color:#000; font-weight:800; display:inline-block; margin-top:4px; }
+.task { background:#0f172a; padding:12px; border-radius:10px; margin:8px 0; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.detailRow { display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid #334155; font-size:13px; }
+.detailRow:last-child { border-bottom:none; }
+.levelBar { background:#0f172a; height:10px; border-radius:20px; overflow:hidden; margin:8px 0; }
+.levelFill { background:linear-gradient(90deg,#22c55e,#facc15); height:100%; width:10%; }
+.spinBox { text-align:center; padding:10px; }
+.lead { display:flex; align-items:center; gap:10px; background:#0f172a; padding:10px; border-radius:10px; margin:6px 0; }
+.rank { width:32px; height:32px; background:#facc15; color:#000; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; }
+.profileCard { background:linear-gradient(135deg,#0ea5e9,#22c55e); padding:16px; border-radius:14px; color:#000; text-align:center; }
+.profilePhoto { width:110px; height:110px; border-radius:50%; object-fit:cover; border:4px solid #fff; background:#fff; margin:0 auto 10px auto; display:block; }
+.photoUploadBox { background:#0f172a; padding:12px; border-radius:10px; margin:10px 0; text-align:center; border:1px dashed #22c55e; }
+.bottomNav { position:fixed; bottom:0; left:0; right:0; background:#1e293b; display:flex; padding:10px 4px; border-top:1px solid #334155; z-index:100; }
+.bottomNav div { flex:1; text-align:center; font-size:11px; cursor:pointer; color:#cbd5e1; }
+.bottomNav div.active { color:#22c55e; font-weight:800; }
+.adminOverlay { position:fixed; top:0; left:0; right:0; bottom:0; background:#070b14; z-index:999; display:none; padding:16px; overflow-y:auto; }
+.adminLoginBox { background:#1e293b; max-width:400px; margin:50px auto 0 auto; padding:20px; border-radius:16px; text-align:center; border:1px solid #ef4444; }
+.forgotBox { background:#0f172a; padding:12px; border-radius:10px; margin-top:10px; display:none; }
+.businessBox { background:linear-gradient(135deg,#facc15,#22c55e); color:#000; padding:14px; border-radius:12px; margin:12px; }
+.businessBox h3 { color:#000; }
 </style>
 </head>
 <body>
 
-<!-- ================= TOP ================= -->
+<!-- TOP -->
 <div class="top">
-  <div class="logo">
-    GlobalCashRewards
-    <span>Earn Money By Surveys Worldwide</span>
+  <div style="display:flex;align-items:center;gap:10px">
+    <img id="topAvatar" class="topAvatar" src="">
+    <div class="logo">GlobalCashRewards<span>Earn Money By Surveys Worldwide</span></div>
   </div>
   <div class="topBal" id="myBalTop">$ 0.00</div>
 </div>
 
-<!-- ================= NOTIFICATION ================= -->
 <div id="notifyArea"></div>
 
-<!-- ================= HERO ================= -->
 <div class="hero">
   <h1>Complete Surveys,<br><b>Earn Up To $10 Daily</b></h1>
-  <p>100% Trusted • Fast Payment via PayPal / Payoneer / bKash / Nagad • 12,500+ Members Already Earning</p>
+  <p>Trusted Platform • Fast Payment via PayPal / Payoneer / bKash / Nagad • 12,500+ Members Already Earning</p>
   <div class="heroBtn">
     <button class="b1" onclick="goTab('earn')">🚀 Start Earning</button>
     <button class="b2" onclick="goTab('refer')">👥 Invite Friends</button>
   </div>
 </div>
 
-<!-- ================= STATS ================= -->
+<div class="businessBox">
+  <h3>💼 Business With Us - Earn More</h3>
+  <p style="font-size:13px;margin-top:4px">Refer 50+ Friends = Become Business Partner. Get 10% Lifetime Commission + Monthly Bonus $20. Contact Admin on Telegram.</p>
+</div>
+
 <div class="cards">
   <div class="card"><h2 id="totalUser">0</h2><p>Total Members</p></div>
   <div class="card"><h2 id="todayUser">0</h2><p>Joined Today</p></div>
   <div class="card"><h2 id="totalPayReq">0</h2><p>Payment Requests</p></div>
   <div class="card"><h2 id="totalPaid">$ 0</h2><p>Total Paid</p></div>
-  <div class="card"><h2 id="totalPending">0</h2><p>Pending Payments</p></div>
-  <div class="card"><h2 id="totalEarn">$ 0</h2><p>Total Earnings</p></div>
 </div>
 
-<!-- ================= TABS ================= -->
+<!-- USER TABS ONLY - NO ADMIN TAB -->
 <div class="tabs">
-  <div class="tab active" data-t="home" onclick="goTab('home',this)">🏠 Home</div>
-  <div class="tab" data-t="earn" onclick="goTab('earn',this)">🎯 Earn</div>
-  <div class="tab" data-t="spin" onclick="goTab('spin',this)">🎡 Spin</div>
-  <div class="tab" data-t="refer" onclick="goTab('refer',this)">👥 Refer</div>
-  <div class="tab" data-t="leader" onclick="goTab('leader',this)">🏆 Leaderboard</div>
-  <div class="tab" data-t="pay" onclick="goTab('pay',this)">💸 Payment</div>
-  <div class="tab" data-t="profile" onclick="goTab('profile',this)">👤 Profile</div>
-  <div class="tab" data-t="admin" onclick="goTab('admin',this)">🛡️ Admin</div>
+  <div class="tab active" onclick="goTab('home',this)">🏠 Home</div>
+  <div class="tab" onclick="goTab('earn',this)">🎯 Earn</div>
+  <div class="tab" onclick="goTab('spin',this)">🎡 Spin</div>
+  <div class="tab" onclick="goTab('refer',this)">👥 Refer</div>
+  <div class="tab" onclick="goTab('leader',this)">🏆 Leaderboard</div>
+  <div class="tab" onclick="goTab('pay',this)">💸 Payment</div>
+  <div class="tab" onclick="goTab('account',this)">👤 My Profile</div>
 </div>
 
-<!-- ================= HOME ================= -->
+<!-- HOME -->
 <div id="home" class="box">
   <h3>👋 Join In 1 Minute - Get $0.20 Bonus</h3>
-  <p class="desc">Enter your Name and Email to join. You will get $0.20 Welcome Bonus instantly. Then go to Earn tab and start.</p>
+  <p class="desc">Enter Name and Email to join. You will get $0.20 Welcome Bonus instantly.</p>
   <input id="uName" placeholder="Enter your full name">
   <input id="uEmail" placeholder="Enter your Email">
   <input id="uPhone" placeholder="Enter your Phone Number (Optional)">
+  <input id="uPass" type="password" placeholder="Create Password">
   <input id="uRef" placeholder="Referral Code (If you have)">
   <button onclick="joinUser()">✅ Join / Login Now</button>
   <p class="small" id="joinMsg"></p>
+  <button class="blue" style="background:transparent;color:#0ea5e9;font-size:13px" onclick="toggleForgot()">Forgot Password? Click Here</button>
+  <div id="forgotBox" class="forgotBox">
+    <p style="font-size:13px">Enter your Email, we will show your account details to reset password.</p>
+    <input id="forgotEmail" placeholder="Enter your Email">
+    <button class="blue" onclick="forgotPass()">🔑 Reset Password</button>
+    <p class="small" id="forgotMsg"></p>
+  </div>
   <h3 style="margin-top:16px">📊 Your Level</h3>
   <p class="small" id="levelTxt">Level: Bronze - Earn $1 to become Silver</p>
   <div class="levelBar"><div class="levelFill" id="levelFill"></div></div>
-  <h3 style="margin-top:14px">📊 Live Details</h3>
   <div class="detailRow"><span>Surveys Available Today</span><b>14 Surveys</b></div>
   <div class="detailRow"><span>Minimum Withdraw</span><b>Only $1.00</b></div>
   <div class="detailRow"><span>Payment Methods</span><b>PayPal / Payoneer / bKash / Nagad</b></div>
   <div class="detailRow"><span>Payment Speed</span><b style="color:#22c55e">Within 1-2 Hours</b></div>
   <div class="detailRow"><span>Top Earner Today</span><b id="topEarner">Loading...</b></div>
   <div class="detailRow"><span>Support</span><b>Telegram - 24 Hours</b></div>
-  <h3 style="margin-top:16px">🏆 Payment Proof</h3>
+  <h3 style="margin-top:16px">🏆 Payment Proof - Who Got Paid</h3>
   <div id="proofList"></div>
 </div>
 
-<!-- ================= EARN ================= -->
+<!-- EARN -->
 <div id="earn" class="box" style="display:none">
   <h3>🎯 Survey Walls - 4 Companies</h3>
   <p class="desc">Complete surveys from 4 walls. Each wall has different surveys daily.</p>
   <div class="task"><div><b>1. CPX Research - Best ⭐</b><br><span class="small">$0.20 - $1.50 Per Survey | Pay Even If Fail | Rating 4.8/5</span></div><button class="smallBtn" onclick="openOffer('cpx')">Start →</button></div>
-  <div class="task"><div><b>2. TheoremReach</b><br><span class="small">$0.30 - $2.00 Per Survey | 10+ Daily Surveys | Rating 4.7/5</span></div><button class="smallBtn" onclick="openOffer('theorem')">Start →</button></div>
-  <div class="task"><div><b>3. AdGate Media</b><br><span class="small">App Install + Games | $0.50 - $3.00 Per Task | Rating 4.6/5</span></div><button class="smallBtn" onclick="openOffer('adgate')">Start →</button></div>
-  <div class="task"><div><b>4. OfferToro</b><br><span class="small">Complete Offers | $0.40 - $2.50 Per Offer | Rating 4.5/5</span></div><button class="smallBtn" onclick="openOffer('offertoro')">Start →</button></div>
+  <div class="task"><div><b>2. TheoremReach</b><br><span class="small">$0.30 - $2.00 Per Survey | 10+ Daily | Rating 4.7/5</span></div><button class="smallBtn" onclick="openOffer('theorem')">Start →</button></div>
+  <div class="task"><div><b>3. AdGate Media</b><br><span class="small">App Install + Games | $0.50 - $3.00 Per Task</span></div><button class="smallBtn" onclick="openOffer('adgate')">Start →</button></div>
+  <div class="task"><div><b>4. OfferToro</b><br><span class="small">Complete Offers | $0.40 - $2.50 Per Offer</span></div><button class="smallBtn" onclick="openOffer('offertoro')">Start →</button></div>
   <h3 style="margin-top:16px">📅 Daily Bonus Tasks</h3>
   <div class="task"><div><b>Daily Check-In</b><br><span class="small">$0.10 Daily Bonus</span></div><button class="smallBtn" onclick="dailyBonus()">Claim</button></div>
   <div class="task"><div><b>Complete 5 Surveys</b><br><span class="small">Bonus $0.50</span></div><button class="smallBtn" onclick="claimBonus(0.5)">Claim</button></div>
   <div class="task"><div><b>Refer 3 Friends</b><br><span class="small">Bonus $0.60</span></div><button class="smallBtn" onclick="claimBonus(0.6)">Claim</button></div>
   <div class="task"><div><b>Come 7 Days In A Row</b><br><span class="small">Bonus $1.00</span></div><button class="smallBtn" onclick="claimBonus(1)">Claim</button></div>
-  <p class="small" style="margin-top:10px">Keep screenshot after survey. Admin will add your balance after verification.</p>
+  <p class="small" style="margin-top:10px">Keep screenshot after survey. Admin will add balance after verification.</p>
 </div>
 
-<!-- ================= SPIN ================= -->
+<!-- SPIN -->
 <div id="spin" class="box" style="display:none">
   <div class="spinBox">
-    <div class="spinBig">🎡</div>
+    <div style="font-size:60px">🎡</div>
     <h3>Daily Lucky Spin</h3>
     <p class="small">Spin once daily, win $0.05 - $1.00</p>
     <button onclick="doSpin()">🎡 Spin Now</button>
     <p id="spinRes" style="margin-top:10px;font-weight:800"></p>
-    <p class="small" style="margin-top:8px">Prize List: $0.05, $0.10, $0.15, $0.20, $0.50, $1.00</p>
   </div>
 </div>
 
-<!-- ================= REFER ================= -->
+<!-- REFER -->
 <div id="refer" class="box" style="display:none">
   <h3>👥 Refer & Earn $0.20 Per Friend</h3>
   <p class="desc">Share your link. If someone joins with your link, you get $0.20, they get $0.20. Unlimited referrals.</p>
@@ -504,104 +177,133 @@ button.yellow {
   <button class="blue" onclick="copyRef()">📋 Copy My Refer Link</button>
   <div class="detailRow"><span>Total Referrals</span><b id="myRefCount">0 Friends</b></div>
   <div class="detailRow"><span>Earnings From Refer</span><b id="myRefEarn">$ 0.00</b></div>
-  <div class="detailRow"><span>Refer Bonus Per Friend</span><b>$0.20</b></div>
-  <p class="small">Share on WhatsApp / Facebook / Telegram / Instagram. More friends = more money.</p>
 </div>
 
-<!-- ================= LEADERBOARD ================= -->
+<!-- LEADERBOARD -->
 <div id="leader" class="box" style="display:none">
   <h3>🏆 Top 10 Earners - This Week</h3>
   <p class="desc">No.1 earner gets $5.00 Extra Bonus at month end.</p>
   <div id="leaderList"></div>
 </div>
 
-<!-- ================= PAYMENT ================= -->
+<!-- PAYMENT -->
 <div id="pay" class="box" style="display:none">
   <h3>💸 Withdraw Money</h3>
   <p class="desc">Minimum $1.00 to withdraw. Enter correct payment details.</p>
   <input id="pAmount" type="number" placeholder="How much? Example 5">
-  <select id="pMethod">
-    <option>PayPal</option>
-    <option>Payoneer</option>
-    <option>bKash</option>
-    <option>Nagad</option>
-    <option>Rocket</option>
-    <option>Binance</option>
-  </select>
+  <select id="pMethod"><option>PayPal</option><option>Payoneer</option><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Binance</option></select>
   <input id="pNumber" placeholder="Your PayPal Email / bKash Number">
   <button onclick="requestPay()">💸 Send Withdraw Request</button>
-  <h3 style="margin-top:16px">📜 My Payment History</h3>
+  <h3 style="margin-top:16px">📜 My Payment History - All Status</h3>
   <div id="myPays"></div>
   <h3 style="margin-top:14px">✅ Who Got Paid - Recent</h3>
   <div id="allPaysPublic"></div>
 </div>
 
-<!-- ================= PROFILE ================= -->
-<div id="profile" class="box" style="display:none">
+<!-- MY PROFILE - PHOTO + EDIT + FORGOT -->
+<div id="account" class="box" style="display:none">
   <div class="profileCard">
+    <img id="profilePhoto" class="profilePhoto" src="https://via.placeholder.com/110">
     <h2 id="profName">Guest User</h2>
     <p id="profEmail">Email: -</p>
     <p id="profLevel">Level: Bronze</p>
     <h1 id="profBal" style="margin-top:8px">$ 0.00</h1>
   </div>
+  <div class="photoUploadBox">
+    <p style="font-size:13px;font-weight:800">📸 Change Your Profile Photo</p>
+    <p class="small">Select photo from Gallery, it will show instantly</p>
+    <input type="file" id="photoInput" accept="image/*" onchange="uploadPhoto(event)">
+    <button class="blue" onclick="document.getElementById('photoInput').click()">📸 Upload Photo From Gallery</button>
+  </div>
+  <h3>✏️ Edit My Profile - All Details</h3>
+  <input id="editName" placeholder="Your Name">
+  <input id="editPhone" placeholder="Your Phone Number">
+  <input id="editPass" type="password" placeholder="New Password (If you want to change)">
+  <input id="editCountry" placeholder="Your Country">
+  <button onclick="saveProfile()">💾 Save My Profile</button>
   <div class="detailRow"><span>Join Date</span><b id="profDate">-</b></div>
   <div class="detailRow"><span>Total Earn</span><b id="profEarn">$ 0.00</b></div>
   <div class="detailRow"><span>Total Withdraw</span><b id="profWith">$ 0.00</b></div>
   <div class="detailRow"><span>Referral Count</span><b id="profRef">0</b></div>
   <div class="detailRow"><span>Account Status</span><b style="color:#22c55e">✅ Verified</b></div>
-  <div class="detailRow"><span>Country</span><b>International</b></div>
   <button class="blue" onclick="alert('Contact Support on Telegram')">💬 Contact Support</button>
+  <button class="red" onclick="logoutUser()">🚪 Logout</button>
 </div>
 
-<!-- ================= ADMIN ================= -->
-<div id="admin" class="box" style="display:none">
-  <h3>🛡️ Admin Panel - Full Details</h3>
-  <p class="desc">Only admin can see this. Control everything. How many joined, who requested payment, who got paid - all details here.</p>
-  <input id="search" placeholder="Search member by Name / Email..." oninput="renderAll()">
-  <select id="filterStatus" onchange="renderAll()">
-    <option value="">Show All Members</option>
-    <option value="high">High Balance ($1+)</option>
-    <option value="new">Joined Today</option>
-    <option value="low">Low Balance ($0 - $0.20)</option>
-  </select>
-  <h3 style="margin-top:16px">🔔 Send Notification To All Users</h3>
-  <p class="desc">What you write here will show on everyone's Home Page instantly.</p>
-  <input id="nTitle" placeholder="Title - Example: 2x Bonus Today!">
-  <textarea id="nMsg" placeholder="Write message... Example: Complete survey before 10 PM and get double money"></textarea>
-  <button onclick="sendNotify()">📢 Send To All Users</button>
-  <button class="blue" onclick="sendQuickNotify('Bonus Running Today','All surveys have double money today')">⚡ Quick: Bonus Notification</button>
-  <button class="blue" onclick="sendQuickNotify('Payments Sent','Today all payments have been sent, please check')">⚡ Quick: Payment Notification</button>
-  <button class="blue" onclick="sendQuickNotify('New Survey Available','New 10 surveys added today, go to Earn tab')">⚡ Quick: New Survey Notification</button>
-  <h3 style="margin-top:16px">👥 All Members List - With Full Details</h3>
-  <p class="desc">Name, Email, Phone, Join Date, Balance, Refer - all visible. +$0.50 to add balance.</p>
-  <div id="memberList"></div>
-  <h3 style="margin-top:16px">💸 All Payment Requests - With Full Details</h3>
-  <p class="desc">Who requested, how much, which number, which method, status - all. Click Paid to approve.</p>
-  <div id="payList"></div>
-  <h3 style="margin-top:16px">📝 Add New Member Manually</h3>
-  <input id="aName" placeholder="Name">
-  <input id="aEmail" placeholder="Email">
-  <button class="blue" onclick="adminAddUser()">Add Member</button>
-  <h3 style="margin-top:16px">⚙️ Admin Tools</h3>
-  <button class="blue" onclick="exportData()">📥 Download All Members (CSV)</button>
-  <button class="red" onclick="clearNotif()">🗑️ Delete All Notifications</button>
-</div>
-
-<!-- ================= BOTTOM NAV ================= -->
+<!-- BOTTOM NAV - USER ONLY -->
 <div class="bottomNav">
   <div class="active" onclick="goTab('home')">🏠<br>Home</div>
   <div onclick="goTab('earn')">🎯<br>Earn</div>
   <div onclick="goTab('spin')">🎡<br>Spin</div>
   <div onclick="goTab('pay')">💸<br>Payment</div>
-  <div onclick="goTab('admin')">🛡️<br>Admin</div>
+  <div onclick="goTab('account')">👤<br>My Profile</div>
+</div>
+
+<!-- SECRET ADMIN OVERLAY - NOT VISIBLE TO USERS -->
+<div id="adminOverlay" class="adminOverlay">
+  <div id="adminLoginBox" class="adminLoginBox">
+    <h2>🛡️ Secret Admin Login</h2>
+    <p class="small" style="margin:8px 0">Only Admin Can Enter Here</p>
+    <input id="adminEmail" placeholder="Admin Email">
+    <input id="adminPass" type="password" placeholder="Admin Password">
+    <button onclick="checkAdminLogin()">🔐 Login As Admin</button>
+    <button class="red" onclick="closeAdmin()">❌ Close</button>
+  </div>
+  <div id="adminPanel" style="display:none">
+    <h2 style="text-align:center">🛡️ Admin Panel - Full Control</h2>
+    <p style="text-align:center;font-size:13px;color:#94a3b8;margin:6px 0">Welcome Admin - You Can See Everything Here</p>
+    <div class="box">
+      <h3>📊 Admin Dashboard - Live Stats</h3>
+      <div class="detailRow"><span>Total Members</span><b id="aTotalUser">0</b></div>
+      <div class="detailRow"><span>Joined Today</span><b id="aTodayUser">0</b></div>
+      <div class="detailRow"><span>Total Payment Requests</span><b id="aTotalPay">0</b></div>
+      <div class="detailRow"><span>Total Paid Amount</span><b id="aTotalPaid">$ 0</b></div>
+      <div class="detailRow"><span>Pending Payments</span><b id="aPending">0</b></div>
+      <div class="detailRow"><span>Approved Payments</span><b id="aApproved">0</b></div>
+      <div class="detailRow"><span>Rejected Payments</span><b id="aRejected">0</b></div>
+      <div class="detailRow"><span>Total User Balance</span><b id="aTotalBal">$ 0</b></div>
+    </div>
+    <div class="box">
+      <h3>🔔 Send Notification To All Users</h3>
+      <p class="desc">What you write here will show on everyone's Home Page instantly.</p>
+      <input id="nTitle" placeholder="Title - Example: 2x Bonus Today!">
+      <textarea id="nMsg" placeholder="Write message..."></textarea>
+      <button onclick="sendNotify()">📢 Send To All Users</button>
+      <button class="blue" onclick="sendQuickNotify('Bonus Running Today','All surveys have double money today')">⚡ Quick: Bonus Notification</button>
+      <button class="blue" onclick="sendQuickNotify('Payments Sent','Today all payments have been sent, please check')">⚡ Quick: Payment Notification</button>
+      <button class="blue" onclick="sendQuickNotify('New Survey Available','New 10 surveys added today, go to Earn tab')">⚡ Quick: New Survey Notification</button>
+    </div>
+    <div class="box">
+      <h3>🔍 Search Members</h3>
+      <input id="search" placeholder="Search by Name / Email / Phone..." oninput="renderAll()">
+      <select id="filterStatus" onchange="renderAll()"><option value="">Show All Members</option><option value="high">High Balance ($1+)</option><option value="new">Joined Today</option><option value="low">Low Balance</option><option value="pending">Has Pending Payment</option></select>
+    </div>
+    <div class="box">
+      <h3>👥 All Members List - Full Details</h3>
+      <p class="desc">Name, Photo, Email, Phone, Password, Join Date, Balance, Refer, Country - All Details</p>
+      <div id="memberList"></div>
+    </div>
+    <div class="box">
+      <h3>💸 All Payment Requests - Full Details + Status</h3>
+      <p class="desc">Who requested, how much, which number, which method, date, status - All. Click Paid to approve.</p>
+      <div id="payList"></div>
+    </div>
+    <div class="box">
+      <h3>📝 Add New Member Manually</h3>
+      <input id="aName" placeholder="Name"><input id="aEmail" placeholder="Email">
+      <button class="blue" onclick="adminAddUser()">Add Member</button>
+      <h3 style="margin-top:14px">⚙️ Admin Tools</h3>
+      <button class="blue" onclick="exportData()">📥 Download All Members (CSV)</button>
+      <button class="red" onclick="clearNotif()">🗑️ Delete All Notifications</button>
+      <button class="red" onclick="closeAdmin()">❌ Close Admin Panel</button>
+    </div>
+  </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script>
-// =================================================
-// FIREBASE CONFIG - YOUR CONFIG
-// =================================================
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyAgGJl-0jc4qED36RjYjLJ_1-UHVpmmEIE",
   authDomain: "globalcashrewards-de405.firebaseapp.com",
@@ -615,126 +317,99 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
 
-// =================================================
-// GLOBAL DATA
-// =================================================
+// ADMIN CREDENTIALS - SECRET, ONLY YOU KNOW
+const ADMIN_EMAIL = "badonm153@gmail.com";
+const ADMIN_PASS = "PUT_YOUR_PASSWORD_HERE_IN_CODE"; // <-- তোমার পাসওয়ার্ড এখানে বসাও, কাউকে দেখাইও না
+
 let users = {};
 let pays = {};
 let notifs = {};
 let myEmail = localStorage.getItem('gcr_email') || '';
 
-// =================================================
-// TAB SWITCH
-// =================================================
+// SECRET ADMIN OPEN - ONLY ?admin=secret
+window.addEventListener('load', () => {
+  if (window.location.search.includes('admin=secret')) {
+    document.getElementById('adminOverlay').style.display = 'block';
+  }
+});
+function closeAdmin() { document.getElementById('adminOverlay').style.display = 'none'; }
+function checkAdminLogin() {
+  let e = document.getElementById('adminEmail').value.trim();
+  let p = document.getElementById('adminPass').value.trim();
+  if (e === ADMIN_EMAIL && p === ADMIN_PASS) {
+    document.getElementById('adminLoginBox').style.display = 'none';
+    document.getElementById('adminPanel').style.display = 'block';
+    alert('✅ Welcome Admin! Full Panel Open');
+    renderAll();
+  } else { alert('❌ Wrong Email or Password! Only Admin Can Enter'); }
+}
+
 function goTab(id, el) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   if (el) el.classList.add('active');
-  let all = ['home','earn','spin','refer','leader','pay','profile','admin'];
-  all.forEach(x => {
-    let d = document.getElementById(x);
-    if (d) d.style.display = 'none';
-  });
-  let show = document.getElementById(id);
-  if (show) show.style.display = 'block';
+  let all = ['home','earn','spin','refer','leader','pay','account'];
+  all.forEach(x => { let d = document.getElementById(x); if (d) d.style.display = 'none'; });
+  let show = document.getElementById(id); if (show) show.style.display = 'block';
   document.querySelectorAll('.bottomNav div').forEach(d => d.classList.remove('active'));
   window.scrollTo(0, 0);
 }
-function showTab(id, el) { goTab(id, el); }
 
-// =================================================
-// JOIN USER
-// =================================================
+function toggleForgot() {
+  let b = document.getElementById('forgotBox');
+  b.style.display = b.style.display === 'block' ? 'none' : 'block';
+}
+function forgotPass() {
+  let em = document.getElementById('forgotEmail').value.trim();
+  if (!em) { alert('Enter your Email'); return; }
+  let k = em.replace(/[^a-zA-Z0-9]/g, '_');
+  if (users[k]) {
+    document.getElementById('forgotMsg').innerText = '✅ Your account found: ' + users[k].name + '. Contact Admin on Telegram with this Email to reset password, or login with your Email and set new password from My Profile.';
+    alert('✅ Account Found! Check message below. You can also login and change password from My Profile.');
+  } else { document.getElementById('forgotMsg').innerText = '❌ No account found with this Email. Please Join first.'; }
+}
+function logoutUser() { localStorage.removeItem('gcr_email'); myEmail = ''; alert('Logged Out'); location.reload(); }
+
 function joinUser() {
   let n = document.getElementById('uName').value.trim();
   let e = document.getElementById('uEmail').value.trim();
   let ph = document.getElementById('uPhone').value.trim();
+  let pw = document.getElementById('uPass').value.trim();
   let ref = document.getElementById('uRef').value.trim();
-  if (!n || !e) {
-    alert('Please enter Name and Email');
-    return;
-  }
-  myEmail = e;
-  localStorage.setItem('gcr_email', e);
+  if (!n || !e) { alert('Please enter Name and Email'); return; }
+  myEmail = e; localStorage.setItem('gcr_email', e);
   let key = e.replace(/[^a-zA-Z0-9]/g, '_');
   let isNew = !users[key];
   let oldBal = users[key] ? users[key].balance || 0 : 0;
-  db.ref('users/' + key).set({
-    name: n,
-    email: e,
-    phone: ph,
-    ref: ref || 'Direct',
-    balance: isNew ? 0.20 : oldBal,
-    date: new Date().toLocaleDateString('en-US'),
-    time: Date.now(),
-    totalEarn: isNew ? 0.20 : (users[key].totalEarn || oldBal),
-    refCount: users[key] ? (users[key].refCount || 0) : 0
-  });
+  let oldPhoto = users[key] ? users[key].photo || '' : '';
+  db.ref('users/' + key).set({ name: n, email: e, phone: ph, pass: pw || (users[key] ? users[key].pass || '' : ''), ref: ref || 'Direct', balance: isNew ? 0.20 : oldBal, date: new Date().toLocaleDateString('en-US'), time: Date.now(), totalEarn: isNew ? 0.20 : (users[key].totalEarn || oldBal), refCount: users[key] ? (users[key].refCount || 0) : 0, photo: oldPhoto, country: users[key] ? (users[key].country || '') : '' });
   document.getElementById('joinMsg').innerText = isNew ? '✅ Joined! You got $0.20 Welcome Bonus' : '✅ Logged In!';
   if (isNew && ref) {
     let rk = ref.replace(/[^a-zA-Z0-9]/g, '_');
-    if (users[rk]) {
-      db.ref('users/' + rk + '/balance').set((users[rk].balance || 0) + 0.20);
-      db.ref('users/' + rk + '/refCount').set((users[rk].refCount || 0) + 1);
-    }
+    if (users[rk]) { db.ref('users/' + rk + '/balance').set((users[rk].balance || 0) + 0.20); db.ref('users/' + rk + '/refCount').set((users[rk].refCount || 0) + 1); }
   }
   renderAll();
 }
-
-// =================================================
-// ADMIN ADD USER
-// =================================================
 function adminAddUser() {
-  let n = document.getElementById('aName').value;
-  let e = document.getElementById('aEmail').value;
-  if (!n || !e) {
-    alert('Enter Name and Email');
-    return;
-  }
+  let n = document.getElementById('aName').value; let e = document.getElementById('aEmail').value;
+  if (!n || !e) { alert('Enter Name and Email'); return; }
   let key = e.replace(/[^a-zA-Z0-9]/g, '_');
-  db.ref('users/' + key).set({
-    name: n,
-    email: e,
-    balance: 0.20,
-    date: new Date().toLocaleDateString('en-US'),
-    time: Date.now(),
-    ref: 'Admin Added',
-    refCount: 0
-  });
+  db.ref('users/' + key).set({ name: n, email: e, balance: 0.20, date: new Date().toLocaleDateString('en-US'), time: Date.now(), ref: 'Admin Added', refCount: 0, photo: '' });
   alert('✅ Member Added');
 }
-
-// =================================================
-// OFFERS
-// =================================================
 function openOffer(type) {
-  if (!myEmail) {
-    alert('Please Join First From Home');
-    return;
-  }
-  let links = {
-    cpx: 'https://offers.cpx-research.com',
-    theorem: 'https://theoremreach.com',
-    adgate: 'https://adgatemedia.com',
-    offertoro: 'https://offertoro.com'
-  };
+  if (!myEmail) { alert('Please Join First From Home'); return; }
+  let links = { cpx: 'https://offers.cpx-research.com', theorem: 'https://theoremreach.com', adgate: 'https://adgatemedia.com', offertoro: 'https://offertoro.com' };
   window.open(links[type], '_blank');
 }
-
-// =================================================
-// BONUS / SPIN
-// =================================================
 function dailyBonus() {
   if (!myEmail) { alert('Please Join First'); return; }
   let k = myEmail.replace(/[^a-zA-Z0-9]/g, '_');
-  if (!users[k]) { alert('Please Join First'); return; }
-  db.ref('users/' + k + '/balance').set((users[k].balance || 0) + 0.10);
-  alert('✅ $0.10 Daily Bonus Added');
+  db.ref('users/' + k + '/balance').set((users[k].balance || 0) + 0.10); alert('✅ $0.10 Daily Bonus Added');
 }
 function claimBonus(amt) {
   if (!myEmail) { alert('Please Join First'); return; }
   let k = myEmail.replace(/[^a-zA-Z0-9]/g, '_');
-  db.ref('users/' + k + '/balance').set((users[k].balance || 0) + amt);
-  alert('✅ $' + amt + ' Bonus Added');
+  db.ref('users/' + k + '/balance').set((users[k].balance || 0) + amt); alert('✅ $' + amt + ' Bonus Added');
 }
 function doSpin() {
   if (!myEmail) { alert('Please Join First'); return; }
@@ -744,16 +419,39 @@ function doSpin() {
   db.ref('users/' + k + '/balance').set((users[k].balance || 0) + win);
   document.getElementById('spinRes').innerText = '🎉 You Won $ ' + win.toFixed(2);
 }
-function copyRef() {
-  let l = document.getElementById('myRefLink');
-  l.select();
-  document.execCommand('copy');
-  alert('Link Copied! Share it now');
+function copyRef() { let l = document.getElementById('myRefLink'); l.select(); document.execCommand('copy'); alert('Link Copied! Share it now'); }
+
+// PHOTO UPLOAD - FROM GALLERY
+function uploadPhoto(event) {
+  let file = event.target.files[0];
+  if (!file) return;
+  if (!myEmail) { alert('Please Join First'); return; }
+  let reader = new FileReader();
+  reader.onload = function(e) {
+    let k = myEmail.replace(/[^a-zA-Z0-9]/g, '_');
+    let photoUrl = e.target.result;
+    document.getElementById('profilePhoto').src = photoUrl;
+    document.getElementById('topAvatar').src = photoUrl;
+    document.getElementById('topAvatar').style.display = 'block';
+    db.ref('users/' + k + '/photo').set(photoUrl);
+    alert('✅ Photo Uploaded Successfully!');
+  };
+  reader.readAsDataURL(file);
+}
+function saveProfile() {
+  if (!myEmail) { alert('Please Join First'); return; }
+  let k = myEmail.replace(/[^a-zA-Z0-9]/g, '_');
+  let nn = document.getElementById('editName').value;
+  let pp = document.getElementById('editPhone').value;
+  let np = document.getElementById('editPass').value;
+  let cc = document.getElementById('editCountry').value;
+  if (nn) db.ref('users/' + k + '/name').set(nn);
+  if (pp) db.ref('users/' + k + '/phone').set(pp);
+  if (np) db.ref('users/' + k + '/pass').set(np);
+  if (cc) db.ref('users/' + k + '/country').set(cc);
+  alert('✅ Profile Saved Successfully!');
 }
 
-// =================================================
-// PAYMENT REQUEST
-// =================================================
 function requestPay() {
   let a = document.getElementById('pAmount').value;
   let m = document.getElementById('pMethod').value;
@@ -762,118 +460,54 @@ function requestPay() {
   if (!a || !num) { alert('Enter Amount and Number'); return; }
   if (Number(a) < 1) { alert('Minimum $1.00 Required'); return; }
   let me = users[myEmail.replace(/[^a-zA-Z0-9]/g, '_')];
-  db.ref('pays').push({
-    name: me ? me.name : 'User',
-    email: myEmail,
-    amount: Number(a),
-    method: m,
-    number: num,
-    status: 'Pending',
-    time: Date.now(),
-    date: new Date().toLocaleDateString('en-US')
-  });
+  db.ref('pays').push({ name: me ? me.name : 'User', email: myEmail, amount: Number(a), method: m, number: num, status: 'Pending', time: Date.now(), date: new Date().toLocaleDateString('en-US') });
   alert('✅ Request Sent, Admin will pay within 1-2 hours');
 }
-
-// =================================================
-// NOTIFICATION
-// =================================================
 function sendNotify() {
-  let t = document.getElementById('nTitle').value;
-  let msg = document.getElementById('nMsg').value;
+  let t = document.getElementById('nTitle').value; let msg = document.getElementById('nMsg').value;
   if (!t || !msg) { alert('Enter Title and Message'); return; }
-  db.ref('notifs').push({
-    title: t,
-    msg: msg,
-    time: new Date().toLocaleString('en-US')
-  });
+  db.ref('notifs').push({ title: t, msg: msg, time: new Date().toLocaleString('en-US') });
   alert('✅ Notification will show to all users');
 }
-function sendQuickNotify(t, msg) {
-  db.ref('notifs').push({
-    title: t,
-    msg: msg,
-    time: new Date().toLocaleString('en-US')
-  });
-  alert('✅ Quick Notification Sent');
-}
-function clearNotif() {
-  if (confirm('Delete all notifications?')) {
-    db.ref('notifs').remove();
-    document.getElementById('notifyArea').innerHTML = '';
-  }
-}
-
-// =================================================
-// ADMIN ACTIONS
-// =================================================
-function addBalance(key, amt) {
-  db.ref('users/' + key + '/balance').set((users[key].balance || 0) + amt);
-}
-function banUser(key) {
-  if (confirm('Ban this member?')) {
-    db.ref('users/' + key).remove();
-  }
-}
-function setPayStatus(id, st) {
-  db.ref('pays/' + id + '/status').set(st);
-}
+function sendQuickNotify(t, msg) { db.ref('notifs').push({ title: t, msg: msg, time: new Date().toLocaleString('en-US') }); alert('✅ Quick Notification Sent'); }
+function clearNotif() { if (confirm('Delete all notifications?')) { db.ref('notifs').remove(); document.getElementById('notifyArea').innerHTML = ''; } }
+function addBalance(key, amt) { db.ref('users/' + key + '/balance').set((users[key].balance || 0) + amt); }
+function banUser(key) { if (confirm('Ban this member?')) { db.ref('users/' + key).remove(); } }
+function setPayStatus(id, st) { db.ref('pays/' + id + '/status').set(st); }
 function exportData() {
-  let csv = 'Name,Email,Phone,Balance,Date,Ref\n';
-  Object.values(users).forEach(u => {
-    csv += (u.name + ',' + u.email + ',' + (u.phone || '') + ',' + (u.balance || 0) + ',' + (u.date || '') + ',' + (u.ref || '') + '\n');
-  });
-  let a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([csv]));
-  a.download = 'members.csv';
-  a.click();
+  let csv = 'Name,Email,Phone,Password,Balance,Date,Ref,Country\n';
+  Object.values(users).forEach(u => { csv += (u.name + ',' + u.email + ',' + (u.phone||'') + ',' + (u.pass||'') + ',' + (u.balance||0) + ',' + (u.date||'') + ',' + (u.ref||'') + ',' + (u.country||'') + '\n'); });
+  let a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv])); a.download = 'members.csv'; a.click();
 }
 
-// =================================================
-// FIREBASE LISTENERS
-// =================================================
-db.ref('users').on('value', s => {
-  users = s.val() || {};
-  renderAll();
-});
-db.ref('pays').on('value', s => {
-  pays = s.val() || {};
-  renderAll();
-});
+db.ref('users').on('value', s => { users = s.val() || {}; renderAll(); });
+db.ref('pays').on('value', s => { pays = s.val() || {}; renderAll(); });
 db.ref('notifs').on('value', s => {
   notifs = s.val() || {};
-  let arr = Object.values(notifs);
-  let last = arr[arr.length - 1];
-  if (last) {
-    document.getElementById('notifyArea').innerHTML =
-      '<div class="notifBar"><b>📢 ' + last.title + '</b><p>' + last.msg + '</p><p class="small">' + last.time + '</p></div>';
-  }
+  let arr = Object.values(notifs); let last = arr[arr.length - 1];
+  if (last) { document.getElementById('notifyArea').innerHTML = '<div class="notifBar"><b>📢 ' + last.title + '</b><p>' + last.msg + '</p><p class="small">' + last.time + '</p></div>'; }
   renderAll();
 });
 
-// =================================================
-// RENDER ALL - MAIN FUNCTION
-// =================================================
 function renderAll() {
-  let uArr = Object.entries(users);
-  let pArr = Object.entries(pays);
-  let today = new Date().toLocaleDateString('en-US');
-
-  // Top Stats
+  let uArr = Object.entries(users); let pArr = Object.entries(pays); let today = new Date().toLocaleDateString('en-US');
   document.getElementById('totalUser').innerText = uArr.length;
   document.getElementById('todayUser').innerText = uArr.filter(([k,v]) => v.date === today).length;
   document.getElementById('totalPayReq').innerText = pArr.length;
   document.getElementById('totalPaid').innerText = '$ ' + pArr.filter(([k,v]) => v.status === 'Approved').reduce((s,[k,v]) => s + Number(v.amount), 0).toFixed(2);
-  document.getElementById('totalPending').innerText = pArr.filter(([k,v]) => v.status === 'Pending').length;
-  document.getElementById('totalEarn').innerText = '$ ' + uArr.reduce((s,[k,v]) => s + Number(v.balance || 0), 0).toFixed(2);
-
-  // Sorted for leaderboard
   let sorted = [...uArr].sort((a,b) => (b[1].balance || 0) - (a[1].balance || 0));
-  if (sorted[0]) {
-    document.getElementById('topEarner').innerText = sorted[0][1].name + ' - $ ' + Number(sorted[0][1].balance).toFixed(2);
+  if (sorted[0]) { document.getElementById('topEarner').innerText = sorted[0][1].name + ' - $ ' + Number(sorted[0][1].balance).toFixed(2); }
+  // ADMIN DASHBOARD STATS
+  if (document.getElementById('aTotalUser')) {
+    document.getElementById('aTotalUser').innerText = uArr.length;
+    document.getElementById('aTodayUser').innerText = uArr.filter(([k,v]) => v.date === today).length;
+    document.getElementById('aTotalPay').innerText = pArr.length;
+    document.getElementById('aTotalPaid').innerText = '$ ' + pArr.filter(([k,v]) => v.status === 'Approved').reduce((s,[k,v]) => s + Number(v.amount), 0).toFixed(2);
+    document.getElementById('aPending').innerText = pArr.filter(([k,v]) => v.status === 'Pending').length;
+    document.getElementById('aApproved').innerText = pArr.filter(([k,v]) => v.status === 'Approved').length;
+    document.getElementById('aRejected').innerText = pArr.filter(([k,v]) => v.status === 'Rejected').length;
+    document.getElementById('aTotalBal').innerText = '$ ' + uArr.reduce((s,[k,v]) => s + Number(v.balance || 0), 0).toFixed(2);
   }
-
-  // My Profile
   if (myEmail) {
     let me = users[myEmail.replace(/[^a-zA-Z0-9]/g, '_')];
     if (me) {
@@ -887,57 +521,34 @@ function renderAll() {
       document.getElementById('myRefLink').value = 'https://globalcashrewards.github.io/?ref=' + me.email;
       document.getElementById('myRefCount').innerText = (me.refCount || 0) + ' Friends';
       document.getElementById('myRefEarn').innerText = '$ ' + ((me.refCount || 0) * 0.20).toFixed(2);
+      document.getElementById('editName').value = me.name;
+      document.getElementById('editPhone').value = me.phone || '';
+      document.getElementById('editCountry').value = me.country || '';
+      if (me.photo) { document.getElementById('profilePhoto').src = me.photo; document.getElementById('topAvatar').src = me.photo; document.getElementById('topAvatar').style.display = 'block'; }
       let lvl = (me.balance || 0) >= 5 ? 'Diamond 💎' : (me.balance || 0) >= 2 ? 'Gold 🥇' : (me.balance || 0) >= 1 ? 'Silver 🥈' : 'Bronze 🥉';
       document.getElementById('profLevel').innerText = 'Level: ' + lvl;
       document.getElementById('levelTxt').innerText = 'Level: ' + lvl;
       document.getElementById('levelFill').style.width = Math.min(100, (me.balance || 0) * 20) + '%';
     }
   }
-
-  // Leaderboard
-  document.getElementById('leaderList').innerHTML = sorted.slice(0,10).map(([k,v],i) => {
-    return '<div class="lead"><div class="rank">' + (i+1) + '</div><div style="flex:1"><b>' + v.name + '</b><br><span class="small">' + v.email + '</span></div><b style="color:#22c55e">$ ' + Number(v.balance || 0).toFixed(2) + '</b></div>';
-  }).join('') || '<p class="small">No members yet</p>';
-
-  // Admin Filter
+  document.getElementById('leaderList').innerHTML = sorted.slice(0,10).map(([k,v],i) => { return '<div class="lead"><div class="rank">' + (i+1) + '</div><img src="' + (v.photo || 'https://via.placeholder.com/40') + '" style="width:32px;height:32px;border-radius:50%;object-fit:cover"><div style="flex:1"><b>' + v.name + '</b><br><span class="small">' + v.email + '</span></div><b style="color:#22c55e">$ ' + Number(v.balance || 0).toFixed(2) + '</b></div>'; }).join('') || '<p class="small">No members yet</p>';
   let q = (document.getElementById('search') ? document.getElementById('search').value : '').toLowerCase();
   let f = document.getElementById('filterStatus') ? document.getElementById('filterStatus').value : '';
-  let filtered = uArr.filter(([k,v]) => (v.name + v.email).toLowerCase().includes(q));
+  let filtered = uArr.filter(([k,v]) => (v.name + ' ' + v.email + ' ' + (v.phone||'')).toLowerCase().includes(q));
   if (f === 'high') filtered = filtered.filter(([k,v]) => (v.balance || 0) >= 1);
   if (f === 'new') filtered = filtered.filter(([k,v]) => v.date === today);
   if (f === 'low') filtered = filtered.filter(([k,v]) => (v.balance || 0) <= 0.20);
-
-  // Member List - Admin
+  if (f === 'pending') filtered = filtered.filter(([k,v]) => pArr.some(([id,p]) => p.email === v.email && p.status === 'Pending'));
   document.getElementById('memberList').innerHTML = filtered.map(([k,v]) => {
-    return '<div class="member"><div><b>' + v.name + ' ' + ((v.balance||0) >= 5 ? '💎' : (v.balance||0) >= 2 ? '🥇' : '') + '</b><br><span class="small">' + v.email + '</span><br><span class="small">Phone: ' + (v.phone || 'N/A') + ' | Joined: ' + (v.date || '-') + ' | Ref: ' + (v.ref || 'Direct') + '</span><br><span class="badge">Balance: $ ' + Number(v.balance || 0).toFixed(2) + '</span> <span class="badgeGreen">' + ((v.balance||0) >= 5 ? 'VIP' : (v.balance||0) >= 2 ? 'Gold' : 'New') + '</span></div><div style="display:flex;flex-direction:column;gap:4px"><button class="smallBtn" onclick="addBalance(\'' + k + '\',0.50)">+ $0.50</button><button class="smallBtn" style="background:#0ea5e9;color:#fff" onclick="addBalance(\'' + k + '\',1)">+ $1.00</button><button class="smallBtn red" onclick="banUser(\'' + k + '\')">Ban</button></div></div>';
-  }).join('') || '<p class="small">No members yet. Join from Home.</p>';
-
-  // Payment List - Admin
+    return '<div class="member"><div style="display:flex;gap:8px;align-items:center"><img src="' + (v.photo || 'https://via.placeholder.com/40') + '" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><div><b>' + v.name + '</b><br><span class="small">' + v.email + '</span><br><span class="small">Phone: ' + (v.phone || 'N/A') + ' | Pass: ' + (v.pass || 'N/A') + ' | Joined: ' + (v.date || '-') + ' | Ref: ' + (v.ref || 'Direct') + ' | Country: ' + (v.country || 'N/A') + ' | Ref Count: ' + (v.refCount || 0) + '</span><br><span class="badge">Balance: $ ' + Number(v.balance || 0).toFixed(2) + '</span> <span class="badgeGreen">' + ((v.balance||0) >= 5 ? 'VIP' : (v.balance||0) >= 2 ? 'Gold' : 'New') + '</span></div></div><div style="display:flex;flex-direction:column;gap:4px"><button class="smallBtn" onclick="addBalance(\'' + k + '\',0.50)">+ $0.50</button><button class="smallBtn" style="background:#0ea5e9;color:#fff" onclick="addBalance(\'' + k + '\',1)">+ $1.00</button><button class="smallBtn red" onclick="banUser(\'' + k + '\')">Ban</button></div></div>';
+  }).join('') || '<p class="small">No members yet</p>';
   document.getElementById('payList').innerHTML = pArr.map(([id,p]) => {
-    return '<div class="member"><div><b>' + p.name + ' - $ ' + p.amount + '</b><br><span class="small">' + p.method + ' - ' + p.number + '</span><br><span class="small">Email: ' + p.email + ' | Date: ' + (p.date || '') + ' | Status: ' + p.status + '</span></div><div style="display:flex;flex-direction:column;gap:4px"><button class="smallBtn" onclick="setPayStatus(\'' + id + '\',\'Approved\')">✅ Paid</button><button class="smallBtn red" onclick="setPayStatus(\'' + id + '\',\'Rejected\')">❌ Reject</button></div></div>';
+    return '<div class="member"><div><b>' + p.name + ' - $ ' + p.amount + ' - ' + p.status + '</b><br><span class="small">' + p.method + ' - ' + p.number + '</span><br><span class="small">Email: ' + p.email + ' | Date: ' + (p.date || '') + '</span></div><div style="display:flex;flex-direction:column;gap:4px"><button class="smallBtn" onclick="setPayStatus(\'' + id + '\',\'Approved\')">✅ Paid</button><button class="smallBtn red" onclick="setPayStatus(\'' + id + '\',\'Rejected\')">❌ Reject</button></div></div>';
   }).join('') || '<p class="small">No Payment Requests</p>';
-
-  // My Pays
-  document.getElementById('myPays').innerHTML = pArr.filter(([id,p]) => p.email === myEmail).map(([id,p]) => {
-    return '<div class="member"><div><b>$ ' + p.amount + ' - ' + p.method + '</b><br><span class="small">' + p.number + ' | ' + p.status + '</span></div></div>';
-  }).join('') || '<p class="small">You have no requests yet</p>';
-
-  // Public Pays
-  document.getElementById('allPaysPublic').innerHTML = pArr.filter(([id,p]) => p.status === 'Approved').slice(0,8).map(([id,p]) => {
-    return '<div class="member"><div><b>' + p.name + ' got $ ' + p.amount + '</b><br><span class="small">' + p.method + ' - Paid ✅</span></div></div>';
-  }).join('') || '<p class="small">No one got payment yet</p>';
-
-  // Proof List
-  document.getElementById('proofList').innerHTML = pArr.filter(([id,p]) => p.status === 'Approved').slice(0,5).map(([id,p]) => {
-    return '<div class="member"><div><b>✅ ' + p.name + '</b><br><span class="small">Got payment $ ' + p.amount + ' - ' + p.method + '</span></div></div>';
-  }).join('') || '<p class="small">First payment proof will show here</p>';
-
-  // Profile Withdraw Total
-  if (myEmail) {
-    let myTotalPaid = pArr.filter(([id,p]) => p.email === myEmail && p.status === 'Approved').reduce((s,[k,v]) => s + Number(v.amount), 0);
-    let el = document.getElementById('profWith');
-    if (el) el.innerText = '$ ' + myTotalPaid.toFixed(2);
-  }
+  document.getElementById('myPays').innerHTML = pArr.filter(([id,p]) => p.email === myEmail).map(([id,p]) => { return '<div class="member"><div><b>$ ' + p.amount + ' - ' + p.method + ' - ' + p.status + '</b><br><span class="small">' + p.number + '</span></div></div>'; }).join('') || '<p class="small">You have no requests yet</p>';
+  document.getElementById('allPaysPublic').innerHTML = pArr.filter(([id,p]) => p.status === 'Approved').slice(0,8).map(([id,p]) => { return '<div class="member"><div><b>' + p.name + ' got $ ' + p.amount + '</b><br><span class="small">' + p.method + ' - Paid ✅</span></div></div>'; }).join('') || '<p class="small">No one got payment yet</p>';
+  document.getElementById('proofList').innerHTML = pArr.filter(([id,p]) => p.status === 'Approved').slice(0,5).map(([id,p]) => { return '<div class="member"><div><b>✅ ' + p.name + '</b><br><span class="small">Got payment $ ' + p.amount + ' - ' + p.method + '</span></div></div>'; }).join('') || '<p class="small">First payment proof will show here</p>';
+  if (myEmail) { let myTotalPaid = pArr.filter(([id,p]) => p.email === myEmail && p.status === 'Approved').reduce((s,[k,v]) => s + Number(v.amount), 0); let el = document.getElementById('profWith'); if (el) el.innerText = '$ ' + myTotalPaid.toFixed(2); }
 }
 </script>
 </body>
