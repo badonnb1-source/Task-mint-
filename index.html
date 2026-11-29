@@ -1,206 +1,135 @@
-<!-- FIREBASE REALTIME CONNECTION -->
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TaskMint Global | Powered by NH BADON WB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;color:#111}
+.top{background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px #0001}
+.logo{font-size:22px;font-weight:900;color:#0b5cff;letter-spacing:-0.5px}.logo span{color:#00b35c}
+.company-tag{font-size:10px;background:#eef3ff;color:#0b5cff;padding:2px 6px;border-radius:4px;font-weight:700;display:block;margin-top:-2px}
+.bell{font-size:24px;position:relative;cursor:pointer}.bell i{position:absolute;top:-6px;right:-6px;background:#ff2d55;color:#fff;font-size:11px;padding:2px 6px;border-radius:50%;font-style:normal}
+.ticker{background:linear-gradient(90deg,#0b5cff,#0044cc);color:#fff;padding:7px 12px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:8px;overflow:hidden}
+.ticker span{background:#ffc107;color:#000;padding:2px 6px;border-radius:4px;font-size:10px;font-weight:900;white-space:nowrap}
+.card{background:#fff;margin:14px;border-radius:16px;padding:18px;box-shadow:0 4px 15px #00000008;border:1px solid #eef0f4}
+h2{margin:6px 0;font-size:20px}h3{margin:8px 0;font-size:16px}
+input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #dce1e8;border-radius:10px;font-size:15px;background:#fafbfc}
+input:focus{outline:none;border-color:#0b5cff;background:#fff}
+.btn{width:100%;padding:13px;border:0;border-radius:10px;background:#0b5cff;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:6px;transition:0.2s}
+.btn:active{transform:scale(0.98)}
+.btn.green{background:#00b35c}.btn.gold{background:linear-gradient(45deg,#ffb300,#ffc107);color:#000}.btn.dark{background:#1a1d24}.btn.grey{background:#e9ecef;color:#333}.btn.red{background:#e53935}
+.small{font-size:12px;color:#666}.row{display:flex;gap:10px}.col{flex:1;background:#f4f7fe;border-radius:12px;padding:12px;text-align:center;border:1px solid #e3e9f8}
+.job{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #eef0f4;border-radius:12px;padding:12px;margin:10px 0;background:#fafbfc}
+.tag{background:#e6f9ee;color:#0a8a4a;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:800}
+.mini{padding:7px 10px;border-radius:8px;border:0;background:#0b5cff;color:#fff;font-weight:800;cursor:pointer;font-size:12px}
+.page{display:none}.page.active{display:block;padding-bottom:100px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:none;justify-content:space-around;padding:10px 0;border-top:1px solid #e5e8ef;z-index:20;box-shadow:0 -2px 10px #00000008}
+.bottom div{text-align:center;font-size:11px;cursor:pointer;color:#666}.bottom div.on{color:#0b5cff;font-weight:800}
+.notif{display:none;background:#fff;border:1px solid #ddd;margin:14px;border-radius:14px;padding:16px;box-shadow:0 8px 24px #0002}
+.notif div{padding:10px 0;border-bottom:1px solid #eee;cursor:pointer}
+.progress{height:10px;background:#e9ecef;border-radius:20px;overflow:hidden;margin:8px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,#00b35c,#00e676)}
+.center{text-align:center}.red{color:#e53935}.green{color:#0a8a4a}
+.lang{position:fixed;top:92px;right:14px;z-index:30;background:#1a1d24;color:#fff;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:bold;cursor:pointer;box-shadow:0 3px 8px #0003}
+.support-float{position:fixed;bottom:75px;right:16px;z-index:25;background:#0088cc;color:#fff;padding:10px 14px;border-radius:30px;font-size:12px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px #0088cc66;display:none;align-items:center;gap:6px}
+.lock{position:fixed;inset:0;background:#000000b3;display:none;align-items:center;justify-content:center;z-index:100}
+.lock div{background:#fff;padding:24px;border-radius:16px;text-align:center;margin:20px;max-width:360px}
+.demo-box{background:#eef3ff;border:1px dashed #0b5cff;border-radius:10px;padding:12px;text-align:center;margin:8px 0}
+.demo-code{font-size:28px;font-weight:900;letter-spacing:5px;color:#0b5cff}
 
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyAgGJl-0jc4qED36RjYjLJ_1-UHVpmmEIE",
-  authDomain: "://firebaseapp.com",
-  databaseURL: "https://firebaseio.com",
-  projectId: "globalcashrewards-de405",
-  storageBucket: "globalcashrewards-de405.firebasestorage.app",
-  messagingSenderId: "316931015642",
-  appId: "1:316931015642:web:296e8fc5e47b4a8da176e3"
-};
+/* Corporate Footer Style */
+.corp-footer{background:linear-gradient(180deg,#111827,#0b0f19);color:#e5e7eb;padding:24px 18px;margin:16px 14px;border-radius:18px;box-shadow:0 8px 20px #0002}
+.corp-brand{font-size:20px;font-weight:900;color:#fff;letter-spacing:0.5px;display:flex;align-items:center;gap:6px}
+.corp-badge{background:#00b35c;color:#fff;font-size:10px;padding:3px 8px;border-radius:20px;font-weight:700}
+.corp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0;font-size:12px;border-top:1px solid #1f2937;border-bottom:1px solid #1f2937;padding:14px 0}
+.corp-grid div{color:#9ca3af}.corp-grid b{color:#fff;display:block;margin-bottom:2px}
+.corp-links{display:flex;justify-content:center;gap:14px;font-size:12px;color:#60a5fa;margin-bottom:12px;cursor:pointer}
+</style>
+</head>
+<body>
 
-firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
+<div class="lang" onclick="toggleLang()" id="langBtn">🌐 বাংলা</div>
+<div class="support-float" id="supportBtn" onclick="alert('Official Support Email: badonm153@gmail.com\nContact NH BADON WB 24/7 Helpdesk for instant assistance!')">💬 24/7 Support</div>
 
-const ADMIN_EMAIL = 'badonm153@gmail.com';
-const CPX_APP_ID = 'YOUR_CPX_APP_ID';
-let curUser = null, curData = null;
+<div class="top">
+  <div>
+    <div class="logo">Task<span>Mint</span></div>
+    <span class="company-tag">BY NH BADON WB CORP.</span>
+  </div>
+  <div style="display:flex;gap:12px;align-items:center">
+    <div class="bell" id="bellBtn" onclick="toggleNotif()" style="display:none">🔔<i id="notifCount">0</i></div>
+    <span id="adminBtn" onclick="showPage('adminPage')" style="display:none;font-size:22px;cursor:pointer">🛡️</span>
+    <div id="topName" style="display:none;font-weight:bold;font-size:13px;background:#eef3ff;padding:5px 10px;border-radius:20px;color:#0b5cff">Guest</div>
+  </div>
+</div>
 
-const jobs = [
-  {id:1,title:'Survey: Consumer Preferences',pay:2.50,time:'10 min',cat:'CPX Survey'},
-  {id:2,title:'Product Image Categorization',pay:1.20,time:'5 min',cat:'CPX Data'},
-  {id:3,title:'Text Transcription - English',pay:3.00,time:'8 min',cat:'CPX Transcription'},
-  {id:4,title:'App Install & Test',pay:1.80,time:'12 min',cat:'CPX App'},
-  {id:5,title:'Game Play - Reach Level 10',pay:4.50,time:'20 min',cat:'CPX Game'},
-  {id:6,title:'Quiz: Shopping Habits',pay:0.80,time:'4 min',cat:'CPX Quiz'}
-];
+<!-- LIVE NEWS TICKER -->
+<div class="ticker">
+  <span>LIVE NEWS</span>
+  <marquee id="liveNewsText" scrollamount="5">Welcome to NH BADON WB Official Earning Platform! Instant Binance USDT Payouts Active 24/7.</marquee>
+</div>
 
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0,0);
-}
+<div id="notifBox" class="notif">
+  <b data-en="🔔 Company Notifications & News" data-bn="🔔 কোম্পানির খবর ও নোটিফিকেশন">🔔 Company Notifications & News</b>
+  <div id="notifList"><div onclick="openCPX()">✅ New CPX Survey - $2.50 - Start Now →</div></div>
+  <div id="adminNotifs"></div>
+  <button class="btn dark" onclick="toggleNotif()">Close</button>
+</div>
 
-function nav(id, el) {
-  if(!curUser) return showPage('loginPage');
-  if(curData && curData.status === 'pending') return showLock();
-  document.querySelectorAll('.bottom div').forEach(d => d.classList.remove('on'));
-  if(el) el.classList.add('on');
-  showPage(id);
-  if(id === 'homePage') updateUI();
-  if(id === 'leaderPage') loadLeaderboard();
-  if(id === 'payPage') loadWithdrawHistory();
-}
+<div id="lockBox" class="lock">
+  <div>
+    <h2>⏳ Account Verification</h2>
+    <p id="lockText">Your account is under 12h review by NH BADON WB Compliance Team.</p>
+    <button class="btn dark" onclick="closeLock()">OK</button>
+  </div>
+</div>
 
-function showLock() { document.getElementById('lockBox').style.display = 'flex'; }
-function closeLock() { document.getElementById('lockBox').style.display = 'none'; logout(); }
+<!-- SIGNUP PAGE -->
+<div id="signupPage" class="page active">
+  <div class="card">
+    <h2 data-en="🌟 Join TaskMint Global" data-bn="🌟 নতুন অ্যাকাউন্ট তৈরি করুন">🌟 Join TaskMint Global</h2>
+    <p class="small" data-en="Official Micro-Task Portal by NH BADON WB." data-bn="সাইন আপ করার পর ১২ ঘণ্টার মধ্যে অ্যাডমিন অ্যাপ্রুভ করবে।">Official Micro-Task Portal by NH BADON WB.</p>
+    <div id="refBadge" class="small green" style="font-weight:bold;display:none"></div>
+    <input id="rFirst" placeholder="First Name">
+    <input id="rLast" placeholder="Last Name">
+    <input id="rGmail" placeholder="Gmail - example@gmail.com">
+    <input id="rPass" type="password" placeholder="Password - 6+ characters">
+    <select id="rCountry">
+      <option>Bangladesh</option>
+      <option>India</option>
+      <option>Pakistan</option>
+      <option>Saudi Arabia</option>
+      <option>USA</option>
+      <option>Other</option>
+    </select>
+    <button class="btn" onclick="sendCode()" data-en="📧 Get Security Code" data-bn="📧 ভেরিফিকেশন কোড নিন">📧 Get Security Code</button>
+    <div class="demo-box">
+      <div class="small">Verification Code:</div>
+      <div class="demo-code" id="showDemoCode">------</div>
+    </div>
+    <input id="rCode" placeholder="Enter Verification Code">
+    <label style="font-size:13px"><input type="checkbox" id="rAgree" style="width:auto"> <span data-en="I agree to NH BADON WB Terms & Policies" data-bn="আমি কোম্পানির শর্তাবলীতে সম্মত">I agree to NH BADON WB Terms & Policies</span></label>
+    <button class="btn green" onclick="doSignUp()" data-en="✅ Create Official Account" data-bn="✅ অ্যাকাউন্ট তৈরি করুন">✅ Create Official Account</button>
+    <p class="center"><span data-en="Already a member?" data-bn="আগে থেকেই অ্যাকাউন্ট আছে?">Already a member?</span> <b style="color:#0b5cff;cursor:pointer" onclick="goLogin()">Login</b></p>
+  </div>
+  <div id="footerSlot1"></div>
+</div>
 
-async function doSignUp() {
-  const fn = document.getElementById('rFirst').value.trim();
-  const ln = document.getElementById('rLast').value.trim();
-  const email = document.getElementById('rGmail').value.trim().toLowerCase();
-  const pass = document.getElementById('rPass').value;
-  const country = document.getElementById('rCountry').value;
+<!-- LOGIN PAGE (Clean - Auto-Detects Admin Login) -->
+<div id="loginPage" class="page">
+  <div class="card">
+    <h2 data-en="🔐 Member Login" data-bn="🔐 মেম্বার লগইন">🔐 Member Login</h2>
+    <p class="small">Sign in to access your dashboard</p>
+    <input id="lGmail" placeholder="Enter Your Gmail">
+    <input id="lPass" type="password" placeholder="Enter Your Password">
+    <button class="btn" onclick="doLogin()" data-en="Login → Dashboard" data-bn="লগইন → ড্যাশবোর্ড">Login → Dashboard</button>
+    <p id="loginMsg" class="red center"></p>
+    <p class="center"><b style="color:#e53935;cursor:pointer" onclick="openForgot()" data-en="Forgot Password?" data-bn="পাসওয়ার্ড ভুলে গেছেন?">Forgot Password?</b></p>
+    <p class="center"><span data-en="New to NH BADON WB?" data-bn="নতুন ইউজার?">New to NH BADON WB?</span> <b style="color:#0b5cff;cursor:pointer" onclick="showPage('signupPage')">Register Now</b></p>
+  </div>
 
-  if(!fn || !ln || !email.includes('@') || pass.length < 6) return alert('সব তথ্য দিন (পাসওয়ার্ড ৬+ অক্ষর)');
-  if(!document.getElementById('rAgree').checked) return alert('Terms-এ টিক দিন');
-
-  try {
-    document.getElementById('signupBtn').innerText = 'Creating...';
-    const cred = await auth.createUserWithEmailAndPassword(email, pass);
-    await db.collection("users").doc(cred.user.uid).set({
-      uid: cred.user.uid,
-      name: fn + ' ' + ln,
-      email: email,
-      country: country,
-      balance: 0, pending: 0, earned: 0, done: 0,
-      status: email === ADMIN_EMAIL ? 'approved' : 'pending',
-      signupTime: Date.now()
-    });
-    alert('✅ Account Created! এখন Login করুন।');
-    await auth.signOut();
-    showPage('loginPage');
-  } catch (e) {
-    alert('Error: ' + e.message);
-  } finally {
-    document.getElementById('signupBtn').innerText = '✅ Create Account';
-  }
-}
-
-async function doLogin() {
-  const email = document.getElementById('lGmail').value.trim().toLowerCase();
-  const pass = document.getElementById('lPass').value;
-  try {
-    document.getElementById('loginBtn').innerText = 'Logging in...';
-    await auth.signInWithEmailAndPassword(email, pass);
-  } catch (e) {
-    alert('Login Error: ' + e.message);
-  } finally {
-    document.getElementById('loginBtn').innerText = 'Login → Dashboard';
-  }
-}
-
-async function doForgotPass() {
-  const email = document.getElementById('lGmail').value.trim();
-  if(!email) return alert('উপরের বক্সে জিমেইল লিখে তারপর চাপুন।');
-  try {
-    await auth.sendPasswordResetEmail(email);
-    alert('✅ পাসওয়ার্ড রিসেট লিংক জিমেইলে পাঠানো হয়েছে!');
-  } catch (e) { alert('Error: ' + e.message); }
-}
-
-async function logout() {
-  await auth.signOut();
-  curUser = null; curData = null;
-  document.getElementById('adminBtn').style.display = 'none';
-  document.getElementById('bellBtn').style.display = 'none';
-  document.getElementById('topName').style.display = 'none';
-  showPage('loginPage');
-}
-
-auth.onAuthStateChanged(async (user) => {
-  if (user) {
-    curUser = user;
-    const snap = await db.collection("users").doc(user.uid).get();
-    if (snap.exists) {
-      curData = snap.data();
-      if (user.email === ADMIN_EMAIL) {
-        document.getElementById('adminBtn').style.display = 'inline';
-        loadAdminPanel();
-        showPage('adminPage');
-        return;
-      }
-      if (curData.status === 'pending') { showLock(); return; }
-      if (curData.status === 'rejected') { alert('Account rejected.'); logout(); return; }
-      document.getElementById('bellBtn').style.display = 'block';
-      document.getElementById('topName').style.display = 'block';
-      document.getElementById('topName').innerText = curData.name;
-      updateUI(); loadNotifications(); showPage('homePage');
-    }
-  } else {
-    showPage('loginPage');
-  }
-});
-
-function updateUI() {
-  if(!curData) return;
-  document.getElementById('homeName').innerText = curData.name;
-  document.getElementById('bal').innerText = '$' + (curData.balance || 0).toFixed(2);
-  document.getElementById('pending').innerText = '$' + (curData.pending || 0).toFixed(2);
-  document.getElementById('btc').innerText = ((curData.balance || 0)/65000).toFixed(5) + ' BTC';
-  document.getElementById('doneCount').innerText = curData.done || 0;
-  document.getElementById('monthEarn').innerText = '$' + (curData.earned || 0).toFixed(2);
-  document.getElementById('payBal').innerText = '$' + (curData.balance || 0).toFixed(2);
-  document.getElementById('pName').innerText = curData.name;
-  document.getElementById('pGmail').innerText = curData.email;
-  document.getElementById('pCountry').innerText = curData.country;
-  document.getElementById('pEarned').innerText = '$' + (curData.earned || 0).toFixed(2);
-  document.getElementById('referLink').value = location.origin + '?ref=' + curData.uid;
-  let h = '';
-  jobs.forEach(j => { h += `<div class="job"><div><b>${j.title}</b><div class="small">${j.cat} • ${j.time} • <span class="tag">Real CPX</span></div></div><div style="text-align:right"><b style="color:#00b35c">$${j.pay.toFixed(2)}</b><br><button class="mini" onclick="openCPX()">Start Task</button></div></div>`; });
-  document.getElementById('jobList').innerHTML = h;
-  document.getElementById('jobList2').innerHTML = h;
-}
-
-function openCPX() { if(curUser) window.open(`https://cpx-research.com{CPX_APP_ID}&user_id=${curUser.uid}`); }
-function copyRefer() { navigator.clipboard.writeText(document.getElementById('referLink').value); alert('Refer Link Copied!'); }
-
-async function doWithdraw() {
-  const addr = document.getElementById('wAddr').value.trim();
-  const amt = parseFloat(document.getElementById('wAmt').value);
-  if(!addr.startsWith('T')) return alert('সঠিক Binance USDT TRC20 অ্যাড্রেস দিন');
-  if(!amt || amt < 10 || amt > curData.balance) return alert('সর্বনিম্ন $10 হতে হবে');
-  const newBal = curData.balance - amt, newPend = (curData.pending || 0) + amt;
-  await db.collection("users").doc(curUser.uid).update({ balance: newBal, pending: newPend });
-  await db.collection("withdraws").add({ uid: curUser.uid, email: curData.email, amount: amt, addr: addr, status: 'Pending', date: new Date().toLocaleString() });
-  curData.balance = newBal; curData.pending = newPend;
-  updateUI(); loadWithdrawHistory();
-  alert('✅ Withdraw Request Sent!');
-}
-
-async function loadWithdrawHistory() {
-  const snap = await db.collection("withdraws").where("uid", "==", curUser.uid).get();
-  let h = '';
-  snap.forEach(d => { const w = d.data(); h += `<div class="small" style="padding:8px 0;border-bottom:1px solid #eee">$${w.amount} • ${w.addr} • <b>${w.status}</b> (${w.date})</div>`; });
-  document.getElementById('payHist').innerHTML = h || '<p class="small">No payment yet.</p>';
-}
-
-async function loadLeaderboard() {
-  const snap = await db.collection("users").orderBy("earned", "desc").limit(10).get();
-  let h = '', i = 0;
-  snap.forEach(d => { const u = d.data(); const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1); h += `<div class="job"><div><b>${medal} ${u.name}</b><div class="small">${u.country}</div></div><b style="color:#00b35c">$${(u.earned||0).toFixed(2)}</b></div>`; i++; });
-  document.getElementById('leaderList').innerHTML = h;
-}
-
-function toggleNotif() { const b = document.getElementById('notifBox'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
-
-async function loadNotifications() {
-  const snap = await db.collection("notifications").get();
-  let h = '';
-  snap.forEach(d => { const n = d.data(); h += `<div onclick="openCPX()">${n.text}<br><span class="small">${n.time}</span></div>`; });
-  document.getElementById('adminNotifs').innerHTML = h;
-  document.getElementById('notifCount').innerText = snap.size;
-}
-
-async function loadAdminPanel() {
-  const uSnap = await db.collection("users").get();
-  let ph = '', mh = '', total = 0, pendCount = 0;
-  uSnap.forEach(d => {
-    const u = d.data(); total++;
-    if(u.status === 'pending') { pendCount++; ph += `<div class="job"><div><b>${u.name}</b><div class="small">${u.email} • ${u.country}</div></div><div><button class="mini" style="background:#00b35c" onclick="setStatus('${u.uid}','approved')">Approve ✅</button> <button class="mini" style="background:#d00" onclick="setStatus('${u.uid}','rejected')">Reject ❌</button></div></div>`; }
+  <div id="forgotBox" style="display:none" class="card">
+    <h2>🔑 Password Recovery</h2>
+    <input id="fGmail" placeholder="Registered Gmail">
+    <button class="btn" onclick="sendForgotCode()">📧 Get Recovery Code</button>
