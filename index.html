@@ -3,84 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GlobalCashRewards - Earn Money Online</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+<title>Global Cash Rewards</title>
 <style>
-body{font-family:Inter,system-ui;background:#f0fdf4}
-.card{background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
-.btn{background:#16a34a;color:#fff;padding:12px;border-radius:12px;font-weight:700;width:100%}
-.input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;outline:none}
-.input:focus{border-color:#16a34a}
+*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;margin:0;padding:0}
+body{background:#f0f2f5;color:#333;display:flex;justify-content:center}
+.app-container{width:100%;max-width:450px;background:#fff;min-height:100vh;box-shadow:0 0 15px rgba(0,0,0,.1);padding-bottom:30px;position:relative}
+.header{background:linear-gradient(135deg,#1e3c72,#2a5298);color:#fff;padding:18px 20px 20px;border-bottom-left-radius:20px;border-bottom-right-radius:20px;position:relative}
+.top-row{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:800}
+.bell{position:relative;background:rgba(255,255,255,.2);width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;border:none}
+.bell-dot{position:absolute;top:8px;right:9px;width:10px;height:10px;background:#ef4444;border-radius:50%;border:2px solid #fff}
+.news-ticker{background:#ffcc00;color:#111;font-size:13px;font-weight:700;padding:8px 10px;overflow:hidden;white-space:nowrap;margin:12px -20px -5px -20px}
+.news-ticker span{display:inline-block;animation:scroll 22s linear infinite}
+@keyframes scroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
+.balance-card{background:rgba(255,255,255,.15);padding:15px;border-radius:12px;margin-top:15px;text-align:center}
+.balance-amount{font-size:32px;font-weight:bold;margin-top:5px}
+.section{padding:20px}
+.card{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:15px;margin-bottom:15px}
+.card h3{font-size:16px;margin-bottom:8px;color:#1e3c72}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:14px}
+button{width:100%;padding:12px;background:#2a5298;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
+button.btn-green{background:#10b981}
+button.btn-red{background:#ef4444;margin-top:15px}
+button.btn-gray{background:#6b7280}
+.task-item{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:12px;border-radius:8px;border:1px solid #eee;margin-top:10px}
+.task-btn{width:auto;padding:8px 14px;font-size:13px;margin:0}
 .hidden{display:none}
+.nav-tabs{display:flex;justify-content:space-around;background:#eef2f6;padding:10px;border-radius:10px;margin-bottom:15px;flex-wrap:wrap}
+.nav-tabs button{width:23%;margin:0;padding:8px 2px;font-size:12px;background:transparent;color:#333}
+.nav-tabs button.active{background:#2a5298;color:#fff}
+.notif-panel{position:absolute;top:65px;right:15px;left:15px;background:#fff;color:#333;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:99;padding:15px}
+.notif-item{padding:10px;border-bottom:1px solid #eee;font-size:14px}
+.profile-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
+.profile-row:last-child{border:none}
+.live-dot{display:inline-block;width:8px;height:8px;background:#22c55e;border-radius:50%;margin-right:5px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
 </style>
 </head>
-<body class="p-4 max-w-md mx-auto">
-
-<!-- HEADER -->
-<div class="flex justify-between items-center py-3">
-  <div class="font-black text-xl">💰 Global<span class="text-green-600">Cash</span></div>
-  <div id="userBalance" class="bg-green-100 text-green-700 px-3 py-1 rounded-full font-bold text-sm">Balance: ৳0</div>
+<body>
+<div class="app-container">
+<div class="header">
+  <div class="top-row">
+    <div class="logo">💰 Global Cash Rewards</div>
+    <button class="bell" onclick="toggleNotif()">🔔<span class="bell-dot" id="bellDot"></span></button>
+  </div>
+  <div class="news-ticker"><span id="newsText">🔴 LIVE • Loading latest news...</span></div>
+  <div id="user-header-info" class="hidden">
+    <p id="user-email-display" style="font-size:13px;opacity:.9;text-align:center"></p>
+    <div class="balance-card"><span style="font-size:13px">Your Current Balance</span><div class="balance-amount">$<span id="user-balance">0.00</span></div></div>
+  </div>
+  <div id="notifPanel" class="notif-panel hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3>🔔 Notifications</h3><button onclick="toggleNotif()" style="width:auto;background:#eee;color:#333;padding:5px 10px;margin:0">X</button></div>
+    <div id="notifList"></div>
+    <button onclick="enablePush()" style="background:#10b981">Enable Push Notifications</button>
+  </div>
 </div>
 
-<!-- AUTH -->
-<div id="authBox" class="card p-5 mt-2">
-  <h2 class="text-xl font-black text-center">Login / Signup</h2>
-  <p class="text-center text-sm text-gray-500 mb-4">Earn money by completing tasks</p>
-  <input id="email" class="input mb-3" placeholder="Email address" type="email">
-  <input id="password" class="input mb-3" placeholder="Password (min 6 char)" type="password">
-  <input id="refCode" class="input mb-4" placeholder="Referral Code (optional)">
-  <button onclick="doLogin()" class="btn mb-2">Login</button>
-  <button onclick="doSignup()" class="btn" style="background:#111827">Create Account</button>
-  <p id="authMsg" class="text-center text-sm text-red-500 mt-3"></p>
+<div id="auth-section" class="section">
+  <div class="card">
+    <h3 id="auth-title">Login</h3>
+    <input type="text" id="name-input" class="hidden" placeholder="Your Full Name">
+    <input type="email" id="email-input" placeholder="Email Address">
+    <input type="password" id="password-input" placeholder="Password (min 6 characters)">
+    <input type="text" id="ref-input" class="hidden" placeholder="Referral Code (Optional)">
+    <button id="auth-submit-btn" onclick="handleAuth()">Login</button>
+    <p style="text-align:center;margin-top:12px;font-size:14px"><span id="auth-toggle-text">Don't have an account?</span> <a href="#" onclick="toggleAuthMode()" style="color:#2a5298;font-weight:bold">Register</a></p>
+  </div>
+  <div class="card" style="text-align:center"><p style="font-size:13px;color:#666"><span class="live-dot"></span><b>LIVE NEWS</b></p><p id="newsBox" style="font-size:14px;margin-top:8px">Loading news...</p></div>
 </div>
 
-<!-- DASHBOARD -->
-<div id="dashBox" class="hidden">
-  <div class="card p-5 mt-2 text-center">
-    <p class="text-gray-500 text-sm">Your Balance</p>
-    <h1 id="balText" class="text-4xl font-black text-green-600">৳0</h1>
-    <p id="userEmail" class="text-xs text-gray-400 mt-1"></p>
-    <div class="grid grid-cols-2 gap-3 mt-4">
-      <div class="bg-green-50 p-3 rounded-xl"><p class="text-xs">Total Earned</p><b id="totalEarned">৳0</b></div>
-      <div class="bg-blue-50 p-3 rounded-xl"><p class="text-xs">Referrals</p><b id="refCount">0</b></div>
+<div id="dashboard-section" class="section hidden">
+  <div class="nav-tabs">
+    <button id="tab-earn" class="active" onclick="switchTab('earn')">Earn</button>
+    <button id="tab-withdraw" onclick="switchTab('withdraw')">Withdraw</button>
+    <button id="tab-refer" onclick="switchTab('refer')">Refer</button>
+    <button id="tab-account" onclick="switchTab('account')">My Account</button>
+  </div>
+
+  <div id="view-earn">
+    <div class="card"><h3>Daily Check-in Bonus</h3><p style="font-size:13px;color:#555">Login daily and collect your bonus.</p><button class="btn-green" onclick="claimDailyBonus()">Claim Bonus (+$0.05)</button></div>
+    <div class="card"><h3>Micro Tasks & Surveys</h3>
+      <div class="task-item"><div><strong>Watch YouTube Video</strong><div style="font-size:12px;color:#10b981">Reward: $0.02</div></div><button class="task-btn" onclick="completeTask(0.02,'YouTube')">Do Task</button></div>
+      <div class="task-item"><div><strong>CPX Research Survey</strong><div style="font-size:12px;color:#10b981">Reward: Up to $0.50</div></div><button class="task-btn" onclick="completeTask(0.10,'CPX Survey')">Start</button></div>
+      <div class="task-item"><div><strong>Visit Website</strong><div style="font-size:12px;color:#10b981">Reward: $0.01</div></div><button class="task-btn" onclick="completeTask(0.01,'Visit')">Visit</button></div>
     </div>
   </div>
 
-  <div class="card p-5 mt-4">
-    <h3 class="font-bold mb-3">🔥 Daily Tasks</h3>
-    <div class="space-y-3">
-      <div class="flex justify-between items-center border p-3 rounded-xl"><span>📺 Watch Ad (30s)</span><button onclick="completeTask(10,'Watch Ad')" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-bold">+৳10</button></div>
-      <div class="flex justify-between items-center border p-3 rounded-xl"><span>👍 Like & Follow</span><button onclick="completeTask(15,'Like Task')" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-bold">+৳15</button></div>
-      <div class="flex justify-between items-center border p-3 rounded-xl"><span>📱 Install App</span><button onclick="completeTask(50,'Install App')" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-bold">+৳50</button></div>
-      <div class="flex justify-between items-center border p-3 rounded-xl"><span>📝 Survey</span><button onclick="completeTask(30,'Survey')" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-bold">+৳30</button></div>
+  <div id="view-withdraw" class="hidden">
+    <div class="card"><h3>Withdraw Money</h3><p style="font-size:12px;color:#666;margin-bottom:10px">Minimum Withdraw: $2.00</p>
+    <select id="withdraw-method"><option>Bkash</option><option>Nagad</option><option>Binance (USDT)</option><option>PayPal</option></select>
+    <input type="text" id="withdraw-account" placeholder="Account Number or Email">
+    <input type="number" id="withdraw-amount" placeholder="Amount ($ USD)" step="0.1">
+    <button class="btn-green" onclick="requestWithdraw()">Send Withdraw Request</button></div>
+  </div>
+
+  <div id="view-refer" class="hidden">
+    <div class="card"><h3>Refer Your Friends</h3><p style="font-size:13px;color:#555">Share your referral code and earn commission:</p>
+    <input type="text" id="my-ref-code" readonly style="font-weight:bold;text-align:center;background:#eef2f6">
+    <button onclick="copyRefCode()">Copy Code</button>
+    <p style="font-size:12px;color:#666;margin-top:10px;text-align:center">Your Referrals: <b id="ref-count">0</b></p></div>
+  </div>
+
+  <div id="view-account" class="hidden">
+    <div class="card">
+      <h3>👤 My Account</h3>
+      <div class="profile-row"><span>Full Name</span><b id="acc-name">-</b></div>
+      <div class="profile-row"><span>Email</span><b id="acc-email">-</b></div>
+      <div class="profile-row"><span>Referral Code</span><b id="acc-code" style="color:#2a5298">-</b></div>
+      <div class="profile-row"><span>Current Balance</span><b id="acc-balance" style="color:#10b981">$0.00</b></div>
+      <div class="profile-row"><span>Total Earned</span><b id="acc-earned">$0.00</b></div>
+      <div class="profile-row"><span>Total Withdrawn</span><b id="acc-withdrawn">$0.00</b></div>
+      <div class="profile-row"><span>Member Since</span><b id="acc-joined">-</b></div>
     </div>
+    <div class="card"><h3>Account Settings</h3>
+      <input type="text" id="edit-name" placeholder="Update Your Name">
+      <button onclick="updateName()">Update Name</button>
+      <button class="btn-gray" onclick="resetPassword()">Reset Password (Email)</button>
+    </div>
+    <button class="btn-red" onclick="logout()">Logout</button>
   </div>
-
-  <div class="card p-5 mt-4">
-    <h3 class="font-bold mb-2">👥 Refer & Earn ৳20</h3>
-    <p class="text-sm text-gray-500">Share your link, friend signup করলেই ৳20 পাবেন</p>
-    <input id="myRefLink" readonly class="input mt-3 text-sm bg-gray-50">
-    <button onclick="copyRef()" class="btn mt-3">Copy Refer Link</button>
-  </div>
-
-  <div class="card p-5 mt-4">
-    <h3 class="font-bold mb-3">💸 Withdraw</h3>
-    <select id="payMethod" class="input mb-3"><option>bKash</option><option>Nagad</option><option>Rocket</option></select>
-    <input id="payNumber" class="input mb-3" placeholder="bKash / Nagad Number">
-    <input id="payAmount" class="input mb-3" placeholder="Amount (Min ৳100)" type="number">
-    <button onclick="doWithdraw()" class="btn">Request Withdraw</button>
-    <p id="wdMsg" class="text-center text-sm mt-2"></p>
-  </div>
-
-  <button onclick="doLogout()" class="w-full text-center py-4 text-red-500 font-bold">Logout</button>
+</div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 <script>
-// YOUR FIREBASE CONFIG - CONNECTED
 const firebaseConfig = {
   apiKey: "AIzaSyAgGJl-0jc4qED36RjYjLJ_1-UHVpmmEIE",
   authDomain: "globalcashrewards-de405.firebaseapp.com",
@@ -92,96 +140,32 @@ const firebaseConfig = {
   measurementId: "G-7P81H9D89T"
 };
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
-const rtdb = firebase.database();
-
-let currentUser=null, userData={balance:0,totalEarned:0,referrals:0};
-
-function showMsg(id,txt){document.getElementById(id).innerText=txt;}
-
-async function doSignup(){
-  let email=document.getElementById('email').value.trim();
-  let pass=document.getElementById('password').value;
-  let ref=document.getElementById('refCode').value.trim();
-  if(!email||pass.length<6) return showMsg('authMsg','Email + 6 digit password den');
+const auth=firebase.auth(); const db=firebase.database();
+let isRegisterMode=false, currentUser=null, currentBalance=0, userData={};
+let notifications=[{title:"Welcome Bonus",text:"Welcome to Global Cash Rewards! Claim your daily bonus."},{title:"New Task Available",text:"New YouTube task added. Earn $0.02 now."},{title:"Payment Update",text:"Withdrawals are processed within 24 hours."}];
+function renderNotif(){ document.getElementById('notifList').innerHTML=notifications.map(n=>`<div class="notif-item"><b>${n.title}</b><br>${n.text}</div>`).join(''); }
+renderNotif();
+function toggleNotif(){ document.getElementById('notifPanel').classList.toggle('hidden'); document.getElementById('bellDot').style.display='none'; }
+function enablePush(){ if("Notification" in window){ Notification.requestPermission().then(p=>{ if(p==="granted"){ new Notification("Global Cash Rewards",{body:"Notifications Enabled!"}); alert("Notifications Enabled!"); } else alert("Please allow notifications."); }); } }
+function pushNotif(t,txt){ notifications.unshift({title:t,text:txt}); renderNotif(); document.getElementById('bellDot').style.display='block'; if(Notification.permission==="granted"){ new Notification(t,{body:txt}); } }
+async function loadLiveNews(){
   try{
-    let cred=await auth.createUserWithEmailAndPassword(email,pass);
-    let myCode='GC'+cred.user.uid.slice(0,6).toUpperCase();
-    await db.collection('users').doc(cred.user.uid).set({
-      email:email, balance:0, totalEarned:0, referrals:0, myCode:myCode, referredBy:ref||'', createdAt: new Date()
-    });
-    // Referral bonus to referrer
-    if(ref){
-      let q=await db.collection('users').where('myCode','==',ref).get();
-      q.forEach(async d=>{ await db.collection('users').doc(d.id).update({balance: firebase.firestore.FieldValue.increment(20), referrals: firebase.firestore.FieldValue.increment(1)}); });
-    }
-    showMsg('authMsg','Account created! Login hocche...');
-  }catch(e){ showMsg('authMsg', e.message); }
+    const res=await fetch("https://api.rss2json.com/v1/api.json?rss_url=https://feeds.bbci.co.uk/news/world/rss.xml");
+    const data=await res.json();
+    if(data.items && data.items.length){ const titles=data.items.slice(0,5).map(i=>i.title); document.getElementById('newsText').innerText="🔴 LIVE • "+titles.join("  •  "); document.getElementById('newsBox').innerText=titles[0]; let idx=0; setInterval(()=>{ idx=(idx+1)%titles.length; document.getElementById('newsBox').innerText=titles[idx]; },15000); return; }
+    throw new Error("no");
+  }catch(e){ const f=["🔴 LIVE • Bitcoin crosses new high as global markets rise","🔴 LIVE • New work-from-home earning apps trending in 2026","🔴 LIVE • Bangladesh mobile banking users cross 20 crore","🔴 LIVE • Global freelancing market grows - earn from home"]; document.getElementById('newsText').innerText=f.join("  •  "); document.getElementById('newsBox').innerText=f[0]; }
 }
-
-async function doLogin(){
-  let email=document.getElementById('email').value.trim();
-  let pass=document.getElementById('password').value;
-  try{ await auth.signInWithEmailAndPassword(email,pass); }
-  catch(e){ showMsg('authMsg', e.message); }
-}
-
-function doLogout(){ auth.signOut(); }
-
-auth.onAuthStateChanged(async user=>{
-  if(user){
-    currentUser=user;
-    document.getElementById('authBox').classList.add('hidden');
-    document.getElementById('dashBox').classList.remove('hidden');
-    document.getElementById('userEmail').innerText=user.email;
-    // Live balance from Firestore
-    db.collection('users').doc(user.uid).onSnapshot(doc=>{
-      if(doc.exists){
-        userData=doc.data();
-        document.getElementById('balText').innerText='৳'+(userData.balance||0);
-        document.getElementById('userBalance').innerText='Balance: ৳'+(userData.balance||0);
-        document.getElementById('totalEarned').innerText='৳'+(userData.totalEarned||0);
-        document.getElementById('refCount').innerText=userData.referrals||0;
-        let link=location.origin+location.pathname+'?ref='+(userData.myCode||'');
-        document.getElementById('myRefLink').value=link;
-      }
-    });
-    // Auto fill ref from URL
-    let urlRef=new URLSearchParams(location.search).get('ref');
-    if(urlRef) document.getElementById('refCode').value=urlRef;
-  }else{
-    document.getElementById('authBox').classList.remove('hidden');
-    document.getElementById('dashBox').classList.add('hidden');
-  }
-});
-
-async function completeTask(amount, name){
-  if(!currentUser) return alert('Age login koren');
-  await db.collection('users').doc(currentUser.uid).update({
-    balance: firebase.firestore.FieldValue.increment(amount),
-    totalEarned: firebase.firestore.FieldValue.increment(amount)
-  });
-  await db.collection('tasks').add({uid:currentUser.uid, task:name, amount:amount, time:new Date()});
-  alert('✅ +৳'+amount+' added! '+name);
-}
-
-async function doWithdraw(){
-  let amt=parseInt(document.getElementById('payAmount').value);
-  let method=document.getElementById('payMethod').value;
-  let num=document.getElementById('payNumber').value;
-  if(!amt||amt<100) return showMsg('wdMsg','Minimum ৳100 withdraw');
-  if(amt>(userData.balance||0)) return showMsg('wdMsg','Balance kom ache!');
-  if(!num) return showMsg('wdMsg','Number den');
-  await db.collection('withdraws').add({uid:currentUser.uid, email:currentUser.email, amount:amt, method:method, number:num, status:'pending', time:new Date()});
-  await db.collection('users').doc(currentUser.uid).update({balance: firebase.firestore.FieldValue.increment(-amt)});
-  showMsg('wdMsg','✅ Withdraw request pathano hoyeche! 24h er moddhe paben.');
-}
-
-function copyRef(){
-  let i=document.getElementById('myRefLink'); i.select(); document.execCommand('copy');
-  alert('Refer link copied!');
-}
-</script>
-</body>
-</html>
+loadLiveNews();
+function switchTab(t){ ['earn','withdraw','refer','account'].forEach(x=>{ document.getElementById('view-'+x).classList.toggle('hidden',x!==t); document.getElementById('tab-'+x).classList.toggle('active',x===t); }); }
+function toggleAuthMode(){ isRegisterMode=!isRegisterMode; document.getElementById('auth-title').innerText=isRegisterMode?"Create New Account":"Login"; document.getElementById('auth-submit-btn').innerText=isRegisterMode?"Register":"Login"; document.getElementById('name-input').classList.toggle('hidden',!isRegisterMode); document.getElementById('ref-input').classList.toggle('hidden',!isRegisterMode); document.getElementById('auth-toggle-text').innerText=isRegisterMode?"Already have an account?":"Don't have an account?"; }
+async function handleAuth(){
+  const email=document.getElementById('email-input').value.trim(); const password=document.getElementById('password-input').value.trim(); const name=document.getElementById('name-input').value.trim(); const referredBy=document.getElementById('ref-input').value.trim();
+  if(!email||!password) return alert("Enter Email and Password!");
+  try{
+    if(isRegisterMode){
+      const cred=await auth.createUserWithEmailAndPassword(email,password); const uid=cred.user.uid; const myCode="GCR"+uid.substring(0,5).toUpperCase();
+      await db.ref('users/'+uid).set({name:name||"User",email:email,balance:0,totalEarned:0,totalWithdrawn:0,referrals:0,referralCode:myCode,referredBy:referredBy||"none",lastDailyBonus:"",joined:new Date().toLocaleDateString()});
+      if(referredBy && referredBy!=="none"){ const snap=await db.ref('users').orderByChild('referralCode').equalTo(referredBy).once('value'); snap.forEach(child=>{ db.ref('users/'+child.key).update({balance:(child.val().balance||0)+0.20, referrals:(child.val().referrals||0)+1}); }); }
+      pushNotif("Account Created","Welcome "+(name||"User")+"! Your account is ready.");
+    } else {
