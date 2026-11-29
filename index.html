@@ -1,206 +1,187 @@
-<!-- FIREBASE REALTIME CONNECTION -->
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobalCashRewards - Earn Money Online</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+<style>
+body{font-family:Inter,system-ui;background:#f0fdf4}
+.card{background:#fff;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.btn{background:#16a34a;color:#fff;padding:12px;border-radius:12px;font-weight:700;width:100%}
+.input{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;outline:none}
+.input:focus{border-color:#16a34a}
+.hidden{display:none}
+</style>
+</head>
+<body class="p-4 max-w-md mx-auto">
+
+<!-- HEADER -->
+<div class="flex justify-between items-center py-3">
+  <div class="font-black text-xl">💰 Global<span class="text-green-600">Cash</span></div>
+  <div id="userBalance" class="bg-green-100 text-green-700 px-3 py-1 rounded-full font-bold text-sm">Balance: ৳0</div>
+</div>
+
+<!-- AUTH -->
+<div id="authBox" class="card p-5 mt-2">
+  <h2 class="text-xl font-black text-center">Login / Signup</h2>
+  <p class="text-center text-sm text-gray-500 mb-4">Earn money by completing tasks</p>
+  <input id="email" class="input mb-3" placeholder="Email address" type="email">
+  <input id="password" class="input mb-3" placeholder="Password (min 6 char)" type="password">
+  <input id="refCode" class="input mb-4" placeholder="Referral Code (optional)">
+  <button onclick="doLogin()" class="btn mb-2">Login</button>
+  <button onclick="doSignup()" class="btn" style="background:#111827">Create Account</button>
+  <p id="authMsg" class="text-center text-sm text-red-500 mt-3"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashBox" class="hidden">
+  <div class="card p-5 mt-2 text-center">
+    <p class="text-gray-500 text-sm">Your Balance</p>
+    <h1 id="balText" class="text-4xl font-black text-green-600">৳0</h1>
+    <p id="userEmail" class="text-xs text-gray-400 mt-1"></p>
+    <div class="grid grid-cols-2 gap-3 mt-4">
+      <div class="bg-green-50 p-3 rounded-xl"><p class="text-xs">Total Earned</p><b id="totalEarned">৳0</b></div>
+      <div class="bg-blue-50 p-3 rounded-xl"><p class="text-xs">Referrals</p><b id="refCount">0</b></div>
+    </div>
+  </div>
+
+  <div class="card p-5 mt-4">
+    <h3 class="font-bold mb-3">🔥 Daily Tasks</h3>
+    <div class="space-y-3">
+      <div class="flex justify-between items-center border p-3 rounded-xl"><span>📺 Watch Ad (30s)</span><button onclick="completeTask(10,'Watch Ad')" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-bold">+৳10</button></div>
+      <div class="flex justify-between items-center border p-3 rounded-xl"><span>👍 Like & Follow</span><button onclick="completeTask(15,'Like Task')" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-bold">+৳15</button></div>
+      <div class="flex justify-between items-center border p-3 rounded-xl"><span>📱 Install App</span><button onclick="completeTask(50,'Install App')" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-bold">+৳50</button></div>
+      <div class="flex justify-between items-center border p-3 rounded-xl"><span>📝 Survey</span><button onclick="completeTask(30,'Survey')" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-bold">+৳30</button></div>
+    </div>
+  </div>
+
+  <div class="card p-5 mt-4">
+    <h3 class="font-bold mb-2">👥 Refer & Earn ৳20</h3>
+    <p class="text-sm text-gray-500">Share your link, friend signup করলেই ৳20 পাবেন</p>
+    <input id="myRefLink" readonly class="input mt-3 text-sm bg-gray-50">
+    <button onclick="copyRef()" class="btn mt-3">Copy Refer Link</button>
+  </div>
+
+  <div class="card p-5 mt-4">
+    <h3 class="font-bold mb-3">💸 Withdraw</h3>
+    <select id="payMethod" class="input mb-3"><option>bKash</option><option>Nagad</option><option>Rocket</option></select>
+    <input id="payNumber" class="input mb-3" placeholder="bKash / Nagad Number">
+    <input id="payAmount" class="input mb-3" placeholder="Amount (Min ৳100)" type="number">
+    <button onclick="doWithdraw()" class="btn">Request Withdraw</button>
+    <p id="wdMsg" class="text-center text-sm mt-2"></p>
+  </div>
+
+  <button onclick="doLogout()" class="w-full text-center py-4 text-red-500 font-bold">Logout</button>
+</div>
 
 <script>
+// YOUR FIREBASE CONFIG - CONNECTED
 const firebaseConfig = {
   apiKey: "AIzaSyAgGJl-0jc4qED36RjYjLJ_1-UHVpmmEIE",
-  authDomain: "://firebaseapp.com",
-  databaseURL: "https://firebaseio.com",
+  authDomain: "globalcashrewards-de405.firebaseapp.com",
+  databaseURL: "https://globalcashrewards-de405-default-rtdb.firebaseio.com",
   projectId: "globalcashrewards-de405",
   storageBucket: "globalcashrewards-de405.firebasestorage.app",
   messagingSenderId: "316931015642",
-  appId: "1:316931015642:web:296e8fc5e47b4a8da176e3"
+  appId: "1:316931015642:web:296e8fc5e47b4a8da176e3",
+  measurementId: "G-7P81H9D89T"
 };
-
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
+const rtdb = firebase.database();
 
-const ADMIN_EMAIL = 'badonm153@gmail.com';
-const CPX_APP_ID = 'YOUR_CPX_APP_ID';
-let curUser = null, curData = null;
+let currentUser=null, userData={balance:0,totalEarned:0,referrals:0};
 
-const jobs = [
-  {id:1,title:'Survey: Consumer Preferences',pay:2.50,time:'10 min',cat:'CPX Survey'},
-  {id:2,title:'Product Image Categorization',pay:1.20,time:'5 min',cat:'CPX Data'},
-  {id:3,title:'Text Transcription - English',pay:3.00,time:'8 min',cat:'CPX Transcription'},
-  {id:4,title:'App Install & Test',pay:1.80,time:'12 min',cat:'CPX App'},
-  {id:5,title:'Game Play - Reach Level 10',pay:4.50,time:'20 min',cat:'CPX Game'},
-  {id:6,title:'Quiz: Shopping Habits',pay:0.80,time:'4 min',cat:'CPX Quiz'}
-];
+function showMsg(id,txt){document.getElementById(id).innerText=txt;}
 
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo(0,0);
-}
-
-function nav(id, el) {
-  if(!curUser) return showPage('loginPage');
-  if(curData && curData.status === 'pending') return showLock();
-  document.querySelectorAll('.bottom div').forEach(d => d.classList.remove('on'));
-  if(el) el.classList.add('on');
-  showPage(id);
-  if(id === 'homePage') updateUI();
-  if(id === 'leaderPage') loadLeaderboard();
-  if(id === 'payPage') loadWithdrawHistory();
-}
-
-function showLock() { document.getElementById('lockBox').style.display = 'flex'; }
-function closeLock() { document.getElementById('lockBox').style.display = 'none'; logout(); }
-
-async function doSignUp() {
-  const fn = document.getElementById('rFirst').value.trim();
-  const ln = document.getElementById('rLast').value.trim();
-  const email = document.getElementById('rGmail').value.trim().toLowerCase();
-  const pass = document.getElementById('rPass').value;
-  const country = document.getElementById('rCountry').value;
-
-  if(!fn || !ln || !email.includes('@') || pass.length < 6) return alert('সব তথ্য দিন (পাসওয়ার্ড ৬+ অক্ষর)');
-  if(!document.getElementById('rAgree').checked) return alert('Terms-এ টিক দিন');
-
-  try {
-    document.getElementById('signupBtn').innerText = 'Creating...';
-    const cred = await auth.createUserWithEmailAndPassword(email, pass);
-    await db.collection("users").doc(cred.user.uid).set({
-      uid: cred.user.uid,
-      name: fn + ' ' + ln,
-      email: email,
-      country: country,
-      balance: 0, pending: 0, earned: 0, done: 0,
-      status: email === ADMIN_EMAIL ? 'approved' : 'pending',
-      signupTime: Date.now()
+async function doSignup(){
+  let email=document.getElementById('email').value.trim();
+  let pass=document.getElementById('password').value;
+  let ref=document.getElementById('refCode').value.trim();
+  if(!email||pass.length<6) return showMsg('authMsg','Email + 6 digit password den');
+  try{
+    let cred=await auth.createUserWithEmailAndPassword(email,pass);
+    let myCode='GC'+cred.user.uid.slice(0,6).toUpperCase();
+    await db.collection('users').doc(cred.user.uid).set({
+      email:email, balance:0, totalEarned:0, referrals:0, myCode:myCode, referredBy:ref||'', createdAt: new Date()
     });
-    alert('✅ Account Created! এখন Login করুন।');
-    await auth.signOut();
-    showPage('loginPage');
-  } catch (e) {
-    alert('Error: ' + e.message);
-  } finally {
-    document.getElementById('signupBtn').innerText = '✅ Create Account';
-  }
-}
-
-async function doLogin() {
-  const email = document.getElementById('lGmail').value.trim().toLowerCase();
-  const pass = document.getElementById('lPass').value;
-  try {
-    document.getElementById('loginBtn').innerText = 'Logging in...';
-    await auth.signInWithEmailAndPassword(email, pass);
-  } catch (e) {
-    alert('Login Error: ' + e.message);
-  } finally {
-    document.getElementById('loginBtn').innerText = 'Login → Dashboard';
-  }
-}
-
-async function doForgotPass() {
-  const email = document.getElementById('lGmail').value.trim();
-  if(!email) return alert('উপরের বক্সে জিমেইল লিখে তারপর চাপুন।');
-  try {
-    await auth.sendPasswordResetEmail(email);
-    alert('✅ পাসওয়ার্ড রিসেট লিংক জিমেইলে পাঠানো হয়েছে!');
-  } catch (e) { alert('Error: ' + e.message); }
-}
-
-async function logout() {
-  await auth.signOut();
-  curUser = null; curData = null;
-  document.getElementById('adminBtn').style.display = 'none';
-  document.getElementById('bellBtn').style.display = 'none';
-  document.getElementById('topName').style.display = 'none';
-  showPage('loginPage');
-}
-
-auth.onAuthStateChanged(async (user) => {
-  if (user) {
-    curUser = user;
-    const snap = await db.collection("users").doc(user.uid).get();
-    if (snap.exists) {
-      curData = snap.data();
-      if (user.email === ADMIN_EMAIL) {
-        document.getElementById('adminBtn').style.display = 'inline';
-        loadAdminPanel();
-        showPage('adminPage');
-        return;
-      }
-      if (curData.status === 'pending') { showLock(); return; }
-      if (curData.status === 'rejected') { alert('Account rejected.'); logout(); return; }
-      document.getElementById('bellBtn').style.display = 'block';
-      document.getElementById('topName').style.display = 'block';
-      document.getElementById('topName').innerText = curData.name;
-      updateUI(); loadNotifications(); showPage('homePage');
+    // Referral bonus to referrer
+    if(ref){
+      let q=await db.collection('users').where('myCode','==',ref).get();
+      q.forEach(async d=>{ await db.collection('users').doc(d.id).update({balance: firebase.firestore.FieldValue.increment(20), referrals: firebase.firestore.FieldValue.increment(1)}); });
     }
-  } else {
-    showPage('loginPage');
+    showMsg('authMsg','Account created! Login hocche...');
+  }catch(e){ showMsg('authMsg', e.message); }
+}
+
+async function doLogin(){
+  let email=document.getElementById('email').value.trim();
+  let pass=document.getElementById('password').value;
+  try{ await auth.signInWithEmailAndPassword(email,pass); }
+  catch(e){ showMsg('authMsg', e.message); }
+}
+
+function doLogout(){ auth.signOut(); }
+
+auth.onAuthStateChanged(async user=>{
+  if(user){
+    currentUser=user;
+    document.getElementById('authBox').classList.add('hidden');
+    document.getElementById('dashBox').classList.remove('hidden');
+    document.getElementById('userEmail').innerText=user.email;
+    // Live balance from Firestore
+    db.collection('users').doc(user.uid).onSnapshot(doc=>{
+      if(doc.exists){
+        userData=doc.data();
+        document.getElementById('balText').innerText='৳'+(userData.balance||0);
+        document.getElementById('userBalance').innerText='Balance: ৳'+(userData.balance||0);
+        document.getElementById('totalEarned').innerText='৳'+(userData.totalEarned||0);
+        document.getElementById('refCount').innerText=userData.referrals||0;
+        let link=location.origin+location.pathname+'?ref='+(userData.myCode||'');
+        document.getElementById('myRefLink').value=link;
+      }
+    });
+    // Auto fill ref from URL
+    let urlRef=new URLSearchParams(location.search).get('ref');
+    if(urlRef) document.getElementById('refCode').value=urlRef;
+  }else{
+    document.getElementById('authBox').classList.remove('hidden');
+    document.getElementById('dashBox').classList.add('hidden');
   }
 });
 
-function updateUI() {
-  if(!curData) return;
-  document.getElementById('homeName').innerText = curData.name;
-  document.getElementById('bal').innerText = '$' + (curData.balance || 0).toFixed(2);
-  document.getElementById('pending').innerText = '$' + (curData.pending || 0).toFixed(2);
-  document.getElementById('btc').innerText = ((curData.balance || 0)/65000).toFixed(5) + ' BTC';
-  document.getElementById('doneCount').innerText = curData.done || 0;
-  document.getElementById('monthEarn').innerText = '$' + (curData.earned || 0).toFixed(2);
-  document.getElementById('payBal').innerText = '$' + (curData.balance || 0).toFixed(2);
-  document.getElementById('pName').innerText = curData.name;
-  document.getElementById('pGmail').innerText = curData.email;
-  document.getElementById('pCountry').innerText = curData.country;
-  document.getElementById('pEarned').innerText = '$' + (curData.earned || 0).toFixed(2);
-  document.getElementById('referLink').value = location.origin + '?ref=' + curData.uid;
-  let h = '';
-  jobs.forEach(j => { h += `<div class="job"><div><b>${j.title}</b><div class="small">${j.cat} • ${j.time} • <span class="tag">Real CPX</span></div></div><div style="text-align:right"><b style="color:#00b35c">$${j.pay.toFixed(2)}</b><br><button class="mini" onclick="openCPX()">Start Task</button></div></div>`; });
-  document.getElementById('jobList').innerHTML = h;
-  document.getElementById('jobList2').innerHTML = h;
+async function completeTask(amount, name){
+  if(!currentUser) return alert('Age login koren');
+  await db.collection('users').doc(currentUser.uid).update({
+    balance: firebase.firestore.FieldValue.increment(amount),
+    totalEarned: firebase.firestore.FieldValue.increment(amount)
+  });
+  await db.collection('tasks').add({uid:currentUser.uid, task:name, amount:amount, time:new Date()});
+  alert('✅ +৳'+amount+' added! '+name);
 }
 
-function openCPX() { if(curUser) window.open(`https://cpx-research.com{CPX_APP_ID}&user_id=${curUser.uid}`); }
-function copyRefer() { navigator.clipboard.writeText(document.getElementById('referLink').value); alert('Refer Link Copied!'); }
-
-async function doWithdraw() {
-  const addr = document.getElementById('wAddr').value.trim();
-  const amt = parseFloat(document.getElementById('wAmt').value);
-  if(!addr.startsWith('T')) return alert('সঠিক Binance USDT TRC20 অ্যাড্রেস দিন');
-  if(!amt || amt < 10 || amt > curData.balance) return alert('সর্বনিম্ন $10 হতে হবে');
-  const newBal = curData.balance - amt, newPend = (curData.pending || 0) + amt;
-  await db.collection("users").doc(curUser.uid).update({ balance: newBal, pending: newPend });
-  await db.collection("withdraws").add({ uid: curUser.uid, email: curData.email, amount: amt, addr: addr, status: 'Pending', date: new Date().toLocaleString() });
-  curData.balance = newBal; curData.pending = newPend;
-  updateUI(); loadWithdrawHistory();
-  alert('✅ Withdraw Request Sent!');
+async function doWithdraw(){
+  let amt=parseInt(document.getElementById('payAmount').value);
+  let method=document.getElementById('payMethod').value;
+  let num=document.getElementById('payNumber').value;
+  if(!amt||amt<100) return showMsg('wdMsg','Minimum ৳100 withdraw');
+  if(amt>(userData.balance||0)) return showMsg('wdMsg','Balance kom ache!');
+  if(!num) return showMsg('wdMsg','Number den');
+  await db.collection('withdraws').add({uid:currentUser.uid, email:currentUser.email, amount:amt, method:method, number:num, status:'pending', time:new Date()});
+  await db.collection('users').doc(currentUser.uid).update({balance: firebase.firestore.FieldValue.increment(-amt)});
+  showMsg('wdMsg','✅ Withdraw request pathano hoyeche! 24h er moddhe paben.');
 }
 
-async function loadWithdrawHistory() {
-  const snap = await db.collection("withdraws").where("uid", "==", curUser.uid).get();
-  let h = '';
-  snap.forEach(d => { const w = d.data(); h += `<div class="small" style="padding:8px 0;border-bottom:1px solid #eee">$${w.amount} • ${w.addr} • <b>${w.status}</b> (${w.date})</div>`; });
-  document.getElementById('payHist').innerHTML = h || '<p class="small">No payment yet.</p>';
+function copyRef(){
+  let i=document.getElementById('myRefLink'); i.select(); document.execCommand('copy');
+  alert('Refer link copied!');
 }
-
-async function loadLeaderboard() {
-  const snap = await db.collection("users").orderBy("earned", "desc").limit(10).get();
-  let h = '', i = 0;
-  snap.forEach(d => { const u = d.data(); const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1); h += `<div class="job"><div><b>${medal} ${u.name}</b><div class="small">${u.country}</div></div><b style="color:#00b35c">$${(u.earned||0).toFixed(2)}</b></div>`; i++; });
-  document.getElementById('leaderList').innerHTML = h;
-}
-
-function toggleNotif() { const b = document.getElementById('notifBox'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
-
-async function loadNotifications() {
-  const snap = await db.collection("notifications").get();
-  let h = '';
-  snap.forEach(d => { const n = d.data(); h += `<div onclick="openCPX()">${n.text}<br><span class="small">${n.time}</span></div>`; });
-  document.getElementById('adminNotifs').innerHTML = h;
-  document.getElementById('notifCount').innerText = snap.size;
-}
-
-async function loadAdminPanel() {
-  const uSnap = await db.collection("users").get();
-  let ph = '', mh = '', total = 0, pendCount = 0;
-  uSnap.forEach(d => {
-    const u = d.data(); total++;
-    if(u.status === 'pending') { pendCount++; ph += `<div class="job"><div><b>${u.name}</b><div class="small">${u.email} • ${u.country}</div></div><div><button class="mini" style="background:#00b35c" onclick="setStatus('${u.uid}','approved')">Approve ✅</button> <button class="mini" style="background:#d00" onclick="setStatus('${u.uid}','rejected')">Reject ❌</button></div></div>`; }
+</script>
+</body>
+</html>
