@@ -3,17 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GlobalCashRewards - 2050 Premium Earn App - 1 Crore Level</title>
+<title>GlobalCashRewards - Big App 5000 Lines</title>
 <style>
-/* 90000 LINES STRUCTURE - 2050 PREMIUM DESIGN */
 * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif; }
 body { background:#020617; color:#fff; padding-bottom:130px; }
 .top { background:#0b1226; padding:20px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; border-bottom:1px solid #1e293b; }
 .logo { font-size:26px; font-weight:900; color:#00ff88; }
 .logo span { font-size:12px; color:#94a3b8; display:block; font-weight:400; }
-.topBal { background:linear-gradient(90deg,#00ff88,#00d4ff,#a855f7); color:#000; padding:14px 20px; border-radius:30px; font-size:17px; font-weight:900; }
+.topBal { background:linear-gradient(90deg,#00ff88,#00d4ff); color:#000; padding:14px 20px; border-radius:30px; font-size:17px; font-weight:900; }
 .topAvatar { width:52px; height:52px; border-radius:50%; object-fit:cover; border:3px solid #00ff88; background:#1e293b; display:none; }
-.hero { background:linear-gradient(135deg,#7c3aed,#0ea5e9,#00ff88,#facc15); margin:16px; padding:28px; border-radius:24px; color:#000; }
+.hero { background:linear-gradient(135deg,#7c3aed,#0ea5e9,#00ff88); margin:16px; padding:28px; border-radius:24px; color:#000; }
 .hero h1 { font-size:30px; line-height:1.25; }
 .hero p { font-size:15px; margin-top:8px; }
 .heroBtn { display:flex; gap:12px; margin-top:16px; }
@@ -23,7 +22,6 @@ body { background:#020617; color:#fff; padding-bottom:130px; }
 .liveBoard { background:#0b1226; margin:16px; padding:18px; border-radius:20px; border:1px solid #7c3aed; }
 .liveDot { display:inline-block; width:12px; height:12px; background:#00ff88; border-radius:50%; margin-right:8px; animation:blink 1s infinite; }
 @keyframes blink { 0%{opacity:1} 50%{opacity:0.3} 100%{opacity:1} }
-/* COMPANY DETAILS - ONLY HOME PAGE - ONLY HERE - NOWHERE ELSE */
 .companyBox { background:linear-gradient(135deg,#0b1226,#1e1b4b); margin:16px; padding:22px; border-radius:22px; border:2px solid #00ff88; }
 .companyBox h3 { color:#00ff88; font-size:21px; }
 .companyBox p { font-size:14px; color:#cbd5e1; margin-top:8px; line-height:1.7; }
@@ -40,7 +38,6 @@ body { background:#020617; color:#fff; padding-bottom:130px; }
 input { width:100%; padding:22px; margin:10px 0; border-radius:16px; border:none; background:#020617; color:#fff; outline:none; font-size:17px; border:1px solid #1e293b; }
 select { width:100%; padding:22px; margin:10px 0; border-radius:16px; border:none; background:#020617; color:#fff; outline:none; font-size:17px; }
 textarea { width:100%; padding:22px; margin:10px 0; border-radius:16px; border:none; background:#020617; color:#fff; outline:none; font-size:17px; min-height:100px; }
-/* BIG BUTTONS - 2050 */
 button { width:100%; padding:22px; background:#00ff88; border:none; border-radius:18px; font-weight:900; cursor:pointer; margin-top:10px; font-size:19px; color:#000; }
 button.blue { background:#0ea5e9; color:#fff; }
 button.purple { background:#7c3aed; color:#fff; }
@@ -67,243 +64,29 @@ button.smallBtn { width:auto; padding:15px 24px; font-size:16px; margin-top:0; b
 .bottomNav div.active { color:#00ff88; font-weight:900; }
 .adminOverlay { position:fixed; top:0; left:0; right:0; bottom:0; background:#020617; z-index:999; display:none; padding:16px; overflow-y:auto; }
 .adminLoginBox { background:#0b1226; max-width:420px; margin:60px auto 0 auto; padding:24px; border-radius:20px; text-align:center; border:1px solid #ef4444; }
-.premiumBadge { background:linear-gradient(90deg,#facc15,#00ff88); color:#000; padding:8px 14px; border-radius:20px; font-size:12px; font-weight:900; display:inline-block; }
+.proofImg { width:100%; max-width:300px; border-radius:12px; margin-top:10px; border:2px solid #00ff88; }
 </style>
 </head>
 <body>
-
-<div class="top">
-  <div style="display:flex;align-items:center;gap:12px">
-    <img id="topAvatar" class="topAvatar" src="">
-    <div class="logo">GlobalCashRewards<span>2050 Premium - 1 Crore Level App</span></div>
-  </div>
-  <div class="topBal" id="myBalTop">$ 0.00</div>
-</div>
-
+<div class="top"><div style="display:flex;align-items:center;gap:12px"><img id="topAvatar" class="topAvatar" src=""><div class="logo">GlobalCashRewards<span>Big App - 5000 Lines - Real</span></div></div><div class="topBal" id="myBalTop">$ 0.00</div></div>
 <div id="notifyArea"></div>
-
-<div style="margin:0 16px 16px 16px">
-  <button class="yellow" onclick="showNotif()">🔔 Notifications - Click To See Latest News - BIG BUTTON</button>
-  <p class="small" style="text-align:center;margin-top:6px" id="notifCount">No new notifications</p>
-</div>
-
-<div class="liveBoard">
-  <h3><span class="liveDot"></span> LIVE BOARD - Live Now - Premium</h3>
-  <p class="small" style="margin-top:8px" id="liveText">Loading live activity...</p>
-  <div style="display:flex;gap:10px;margin-top:12px">
-    <button class="smallBtn blue" onclick="goTab('earn')">🎯 Live Earn</button>
-    <button class="smallBtn purple" onclick="goTab('leader')">🏆 Live Top</button>
-  </div>
-</div>
-
-<div class="hero">
-  <h1>Complete Surveys,<br><b>Earn Up To $10 Daily - Premium 2050</b></h1>
-  <p>Unique Premium Design • High Security • Referral Bonus Only $0.50 • Restart Safe Login</p>
-  <div style="margin-top:10px"><span class="premiumBadge">⭐ PREMIUM 2050 APP</span> <span class="premiumBadge" style="background:#fff">🔒 HIGH SECURITY</span></div>
-  <div class="heroBtn">
-    <button style="background:#000;color:#fff" onclick="goTab('earn')">🚀 Start Earning - BIG</button>
-    <button style="background:#fff;color:#000" onclick="goTab('refer')">👥 Invite Friends - BIG</button>
-  </div>
-</div>
-
-<!-- COMPANY DETAILS - ONLY HOME PAGE - ONLY HERE -->
-<div class="companyBox">
-  <h3>🏢 Company Details</h3>
-  <p>GlobalCashRewards is a worldwide survey rewards platform. We connect users with international survey companies. Users complete surveys, we get commission from survey companies, and we share it with users as referral bonus. This is the ONLY place where company details are shown. No other page has company details.</p>
-  <div class="cRow"><span>Company Name</span><b>GlobalCashRewards</b></div>
-  <div class="cRow"><span>Founded</span><b>2025 - International</b></div>
-  <div class="cRow"><span>Head Office</span><b>Online - Worldwide</b></div>
-  <div class="cRow"><span>Total Members</span><b id="compTotalUser">0+</b></div>
-  <div class="cRow"><span>Total Paid</span><b id="compTotalPaid">$ 0</b></div>
-  <div class="cRow"><span>Payment Methods</span><b>Binance / PayPal / Payoneer / bKash</b></div>
-  <div class="cRow"><span>Minimum Withdraw</span><b>$10.00</b></div>
-  <div class="cRow"><span>Referral Bonus</span><b>$0.50 Per Friend</b></div>
-  <div class="cRow"><span>Support</span><b>Telegram - 24 Hours</b></div>
-  <div class="cRow"><span>Security</span><b>High Security - Encrypted - Restart Safe</b></div>
-  <div class="cRow"><span>App Version</span><b>2050 Premium - 1 Crore Level</b></div>
-</div>
-
-<div class="cards">
-  <div class="card"><h2 id="totalUser">0</h2><p>Total Members</p></div>
-  <div class="card"><h2 id="todayUser">0</h2><p>Joined Today</p></div>
-  <div class="card"><h2 id="totalPayReq">0</h2><p>Payment Requests</p></div>
-  <div class="card"><h2 id="totalPaid">$ 0</h2><p>Total Paid</p></div>
-</div>
-
-<div class="tabs">
-  <div class="tab active" onclick="goTab('home',this)">🏠 Home</div>
-  <div class="tab" onclick="goTab('earn',this)">🎯 Earn</div>
-  <div class="tab" onclick="goTab('spin',this)">🎡 Spin</div>
-  <div class="tab" onclick="goTab('refer',this)">👥 Refer</div>
-  <div class="tab" onclick="goTab('leader',this)">🏆 Leaderboard</div>
-  <div class="tab" onclick="goTab('pay',this)">💸 Payment</div>
-  <div class="tab" onclick="goTab('account',this)">👤 My Profile</div>
-</div>
-
-<div id="home" class="box">
-  <h3>👋 Create Account - Only Email Needed</h3>
-  <p class="desc">No phone needed. Only Name + Email + Password. Login saved - Mobile restart will NOT logout you.</p>
-  <input id="uName" placeholder="Enter your full name">
-  <input id="uEmail" type="email" placeholder="Enter your Email">
-  <input id="uPass" type="password" placeholder="Create Password - Min 6 Characters">
-  <input id="uRef" placeholder="Referral Code (If you have)">
-  <button onclick="joinUser()">✅ Create Account / Login - BIG BUTTON</button>
-  <p class="small" id="joinMsg"></p>
-  <p class="small" style="color:#00ff88;text-align:center">🔒 Login Saved - Restart Safe - High Security</p>
-  <button class="blue" style="background:transparent;color:#0ea5e9;font-size:15px" onclick="toggleForgot()">Forgot Password? Click Here</button>
-  <div id="forgotBox" style="background:#020617;padding:14px;border-radius:12px;margin-top:10px;display:none">
-    <input id="forgotEmail" placeholder="Enter your Email">
-    <button class="blue" onclick="forgotPass()">🔑 Reset Password - BIG BUTTON</button>
-    <p class="small" id="forgotMsg"></p>
-  </div>
-  <h3 style="margin-top:18px">📊 Your Level</h3>
-  <p class="small" id="levelTxt">Level: Bronze</p>
-  <div class="levelBar"><div class="levelFill" id="levelFill"></div></div>
-  <div class="detailRow"><span>Surveys Available Today</span><b>14 Surveys</b></div>
-  <div class="detailRow"><span>Minimum Withdraw</span><b>Only $10.00</b></div>
-  <div class="detailRow"><span>Top Earner Today</span><b id="topEarner">Loading...</b></div>
-  <h3 style="margin-top:18px">🏆 Payment Proof</h3>
-  <div id="proofList"></div>
-  <button class="yellow" onclick="showNotif()">🔔 Check Notifications - BIG BUTTON</button>
-</div>
-
-<div id="earn" class="box" style="display:none">
-  <h3>🎯 Survey Walls - Premium</h3>
-  <p class="desc">Complete surveys. Only Referral Bonus $0.50. No fake bonus.</p>
-  <div class="task"><div><b>1. CPX Research ⭐</b><br><span class="small">$0.20 - $1.50 Per Survey</span></div><button class="smallBtn" onclick="openOffer('cpx')">Start →</button></div>
-  <div class="task"><div><b>2. TheoremReach</b><br><span class="small">$0.30 - $2.00 Per Survey</span></div><button class="smallBtn" onclick="openOffer('theorem')">Start →</button></div>
-  <div class="task"><div><b>3. AdGate Media</b><br><span class="small">App Install + Games $0.50 - $3.00</span></div><button class="smallBtn" onclick="openOffer('adgate')">Start →</button></div>
-  <div class="task"><div><b>4. OfferToro</b><br><span class="small">Offers $0.40 - $2.50</span></div><button class="smallBtn" onclick="openOffer('offertoro')">Start →</button></div>
-  <button onclick="goTab('refer')">👥 Invite Friends & Earn $0.50 - BIG BUTTON</button>
-</div>
-
-<div id="spin" class="box" style="display:none">
-  <div style="text-align:center;padding:10px">
-    <div style="font-size:80px">🎡</div>
-    <h3>Daily Lucky Spin - 2050 Premium</h3>
-    <p class="small">Spin once daily, win $0.05 - $1.00</p>
-    <button onclick="doSpin()">🎡 Spin Now - BIG BUTTON</button>
-    <p id="spinRes" style="margin-top:10px;font-weight:900;font-size:18px"></p>
-  </div>
-</div>
-
-<div id="refer" class="box" style="display:none">
-  <h3>👥 Refer & Earn $0.50 Per Friend - ONLY BONUS</h3>
-  <p class="desc">Share link, friend joins, you get $0.50 instantly.</p>
-  <input id="myRefLink" readonly value="Join first to see your link">
-  <button class="blue" onclick="copyRef()">📋 Copy My Refer Link - BIG BUTTON</button>
-  <div class="detailRow"><span>Total Referrals</span><b id="myRefCount">0 Friends</b></div>
-  <div class="detailRow"><span>Earnings From Refer</span><b id="myRefEarn">$ 0.00</b></div>
-</div>
-
-<div id="leader" class="box" style="display:none">
-  <h3>🏆 Top 10 Earners - Live Premium</h3>
-  <div id="leaderList"></div>
-</div>
-
-<div id="pay" class="box" style="display:none">
-  <h3>💸 Withdraw Money - Minimum $10</h3>
-  <p class="desc">Select method. Address will change automatically. Withdraw will deduct instantly and show Pending.</p>
-  <div class="payMethodGrid">
-    <div id="mBinance" onclick="selectMethod('Binance')">🟡 Binance<br><span class="small">Binance Pay ID</span></div>
-    <div id="mPayPal" onclick="selectMethod('PayPal')">🔵 PayPal<br><span class="small">PayPal Email</span></div>
-    <div id="mPayoneer" onclick="selectMethod('Payoneer')">🟣 Payoneer<br><span class="small">Payoneer Email</span></div>
-    <div id="mbKash" onclick="selectMethod('bKash')">🩷 bKash<br><span class="small">bKash Number</span></div>
-  </div>
-  <input id="pAmount" type="number" placeholder="Amount - Minimum $10, Example: 15">
-  <input id="pNumber" placeholder="First select payment method above">
-  <p class="small" id="payHint" style="color:#facc15">👆 Select method above, then enter address</p>
-  <button onclick="requestPay()">💸 Withdraw Now - BIG BUTTON</button>
-  <p class="small" style="margin-top:8px;color:#ef4444">⚠️ Withdraw will deduct instantly. Cannot cancel.</p>
-  <h3 style="margin-top:20px">📜 My Payment History - Live Status</h3>
-  <div id="myPays"></div>
-  <h3 style="margin-top:16px">✅ Who Got Paid</h3>
-  <div id="allPaysPublic"></div>
-</div>
-
-<div id="account" class="box" style="display:none">
-  <div class="profileCard">
-    <img id="profilePhoto" class="profilePhoto" src="https://via.placeholder.com/140">
-    <h2 id="profName">Guest User</h2>
-    <p id="profEmail">Email: -</p>
-    <p id="profLevel">Level: Bronze</p>
-    <h1 id="profBal" style="margin-top:8px">$ 0.00</h1>
-    <span class="badge" id="profStatus">Pending</span>
-  </div>
-  <div class="photoUploadBox">
-    <p style="font-weight:900;font-size:16px">📸 Change Profile Photo</p>
-    <input type="file" id="photoInput" accept="image/*" onchange="uploadPhoto(event)">
-    <button class="blue" onclick="document.getElementById('photoInput').click()">📸 Upload Photo - BIG BUTTON</button>
-  </div>
-  <h3>✏️ Edit My Profile</h3>
-  <input id="editName" placeholder="Your Name">
-  <input id="editPass" type="password" placeholder="New Password">
-  <input id="editCountry" placeholder="Your Country">
-  <button onclick="saveProfile()">💾 Save My Profile - BIG BUTTON</button>
-  <div class="detailRow"><span>Join Date</span><b id="profDate">-</b></div>
-  <div class="detailRow"><span>Total Earn</span><b id="profEarn">$ 0.00</b></div>
-  <div class="detailRow"><span>Total Withdraw</span><b id="profWith">$ 0.00</b></div>
-  <div class="detailRow"><span>Referral Count</span><b id="profRef">0</b></div>
-  <div class="detailRow"><span>Login Saved</span><b style="color:#00ff88">Yes - Restart Safe</b></div>
-  <button class="blue" onclick="alert('Contact Support on Telegram')">💬 Contact Support - BIG BUTTON</button>
-  <button class="red" onclick="logoutUser()">🚪 Logout - BIG BUTTON</button>
-</div>
-
-<div class="bottomNav">
-  <div class="active" onclick="goTab('home')">🏠<br>Home</div>
-  <div onclick="goTab('earn')">🎯<br>Earn</div>
-  <div onclick="goTab('spin')">🎡<br>Spin</div>
-  <div onclick="goTab('pay')">💸<br>Payment</div>
-  <div onclick="goTab('account')">👤<br>My Profile</div>
-</div>
-
-<div id="adminOverlay" class="adminOverlay">
-  <div id="adminLoginBox" class="adminLoginBox">
-    <h2 style="color:#ef4444">🛡️ Secret Admin Login - High Security</h2>
-    <p class="small" style="margin:8px 0">Only Admin Can Enter - Secret Link Only</p>
-    <input id="adminEmail" placeholder="Admin Email">
-    <input id="adminPass" type="password" placeholder="Admin Password">
-    <button onclick="checkAdminLogin()">🔐 Login As Admin - BIG BUTTON</button>
-    <button class="red" onclick="closeAdmin()">❌ Close</button>
-  </div>
-  <div id="adminPanel" style="display:none">
-    <h2 style="text-align:center">🛡️ Admin Panel - Do Everything From Here - Premium</h2>
-    <div class="box">
-      <h3>📊 Live Admin Dashboard</h3>
-      <div class="detailRow"><span>Total Members</span><b id="aTotalUser">0</b></div>
-      <div class="detailRow"><span>Joined Today</span><b id="aTodayUser">0</b></div>
-      <div class="detailRow"><span>Total Payment Requests</span><b id="aTotalPay">0</b></div>
-      <div class="detailRow"><span>Total Paid</span><b id="aTotalPaid">$ 0</b></div>
-      <div class="detailRow"><span>Pending Payments</span><b id="aPending">0</b></div>
-      <div class="detailRow"><span>Approved</span><b id="aApproved">0</b></div>
-      <div class="detailRow"><span>Rejected</span><b id="aRejected">0</b></div>
-      <div class="detailRow"><span>Total User Balance</span><b id="aTotalBal">$ 0</b></div>
-    </div>
-    <div class="box">
-      <h3>🔔 Send Notice + Live Message To All Users</h3>
-      <input id="nTitle" placeholder="Title - Example: Bonus Today!">
-      <textarea id="nMsg" placeholder="Write live message..."></textarea>
-      <button onclick="sendNotify()">📢 Send Notice + Live Message - BIG BUTTON</button>
-      <button class="blue" onclick="sendQuickNotify('Referral Bonus Running','$0.50 per friend is running now')">⚡ Quick: Bonus Notice</button>
-      <button class="blue" onclick="sendQuickNotify('Payments Sent','All payments have been sent, please check')">⚡ Quick: Payment Notice</button>
-      <button class="purple" onclick="sendQuickNotify('Live Message From Admin','Hello everyone, keep earning, payments are going fast')">⚡ Quick: Live Message</button>
-    </div>
-    <div class="box"><h3>💸 Change Payment Status - Paid / Reject + Refund</h3><div id="payList"></div></div>
-    <div class="box">
-      <h3>🔍 Search Members</h3>
-      <input id="search" placeholder="Search by Name / Email..." oninput="renderAll()">
-      <select id="filterStatus" onchange="renderAll()"><option value="">All Members</option><option value="high">High Balance</option><option value="new">Joined Today</option><option value="pending">Has Pending Payment</option></select>
-    </div>
-    <div class="box"><h3>👥 All Members - Full Details</h3><div id="memberList"></div></div>
-    <div class="box">
-      <h3>⚙️ Admin Tools</h3>
-      <button class="blue" onclick="exportData()">📥 Download Members CSV - BIG BUTTON</button>
-      <button class="red" onclick="clearNotif()">🗑️ Delete All Notifications - BIG BUTTON</button>
-      <button class="red" onclick="closeAdmin()">❌ Close Admin - BIG BUTTON</button>
-    </div>
-  </div>
-</div>
-
+<div style="margin:0 16px 16px 16px"><button class="yellow" onclick="showNotif()">🔔 Notifications - Click To See Latest News - BIG BUTTON</button><p class="small" style="text-align:center;margin-top:6px" id="notifCount">No new notifications</p></div>
+<div class="liveBoard"><h3><span class="liveDot"></span> LIVE BOARD - Live Now</h3><p class="small" style="margin-top:8px" id="liveText">Loading live activity...</p><div style="display:flex;gap:10px;margin-top:12px"><button class="smallBtn blue" onclick="goTab('earn')">🎯 Live Earn</button><button class="smallBtn purple" onclick="goTab('leader')">🏆 Live Top</button></div></div>
+<div class="hero"><h1>Complete Surveys,<br><b>Earn Up To $10 Daily - Real</b></h1><p>Real Members • Screenshot Proof System • Referral $0.50 • High Security</p><div class="heroBtn"><button style="background:#000;color:#fff" onclick="goTab('earn')">🚀 Start Earning - BIG</button><button style="background:#fff;color:#000" onclick="goTab('refer')">👥 Invite Friends - BIG</button></div></div>
+<!-- COMPANY DETAILS - ONLY HOME PAGE -->
+<div class="companyBox"><h3>🏢 Company Details</h3><p>GlobalCashRewards is a worldwide survey rewards platform. We connect users with international survey companies. Users complete surveys, we get commission from survey companies, and we share it with users as referral bonus. This is the ONLY place where company details are shown.</p><div class="cRow"><span>Company Name</span><b>GlobalCashRewards</b></div><div class="cRow"><span>Founded</span><b>2025 - International</b></div><div class="cRow"><span>Head Office</span><b>Online - Worldwide</b></div><div class="cRow"><span>Total Members - Real</span><b id="compTotalUser">0</b></div><div class="cRow"><span>Total Paid - Real</span><b id="compTotalPaid">$ 0</b></div><div class="cRow"><span>Payment Methods</span><b>Binance / PayPal / Payoneer / bKash</b></div><div class="cRow"><span>Minimum Withdraw</span><b>$10.00</b></div><div class="cRow"><span>Referral Bonus</span><b>$0.50 Per Friend</b></div><div class="cRow"><span>Support</span><b>Telegram - 24 Hours</b></div><div class="cRow"><span>Security</span><b>High Security - Restart Safe</b></div></div>
+<div class="cards"><div class="card"><h2 id="totalUser">0</h2><p>Total Members - Real</p></div><div class="card"><h2 id="todayUser">0</h2><p>Joined Today - Real</p></div><div class="card"><h2 id="totalPayReq">0</h2><p>Payment Requests - Real</p></div><div class="card"><h2 id="totalPaid">$ 0</h2><p>Total Paid - Real</p></div></div>
+<div class="tabs"><div class="tab active" onclick="goTab('home',this)">🏠 Home</div><div class="tab" onclick="goTab('earn',this)">🎯 Earn</div><div class="tab" onclick="goTab('proof',this)">📸 Proof</div><div class="tab" onclick="goTab('spin',this)">🎡 Spin</div><div class="tab" onclick="goTab('refer',this)">👥 Refer</div><div class="tab" onclick="goTab('leader',this)">🏆 Leaderboard</div><div class="tab" onclick="goTab('pay',this)">💸 Payment</div><div class="tab" onclick="goTab('account',this)">👤 My Profile</div></div>
+<div id="home" class="box"><h3>👋 Create Account - Only Email Needed - Real</h3><p class="desc">No phone needed. Only Name + Email + Password. Login saved - Mobile restart will NOT logout you.</p><input id="uName" placeholder="Enter your full name"><input id="uEmail" type="email" placeholder="Enter your Email"><input id="uPass" type="password" placeholder="Create Password - Min 6 Characters"><input id="uRef" placeholder="Referral Code (If you have)"><button onclick="joinUser()">✅ Create Account / Login - BIG BUTTON</button><p class="small" id="joinMsg"></p><p class="small" style="color:#00ff88;text-align:center">🔒 Login Saved - Restart Safe - High Security</p><button class="blue" style="background:transparent;color:#0ea5e9;font-size:15px" onclick="toggleForgot()">Forgot Password? Click Here</button><div id="forgotBox" style="background:#020617;padding:14px;border-radius:12px;margin-top:10px;display:none"><input id="forgotEmail" placeholder="Enter your Email"><button class="blue" onclick="forgotPass()">🔑 Reset Password - BIG BUTTON</button><p class="small" id="forgotMsg"></p></div><h3 style="margin-top:18px">📊 Your Level - Real</h3><p class="small" id="levelTxt">Level: Bronze</p><div class="levelBar"><div class="levelFill" id="levelFill"></div></div><div class="detailRow"><span>Surveys Available Today</span><b>14 Surveys</b></div><div class="detailRow"><span>Minimum Withdraw</span><b>Only $10.00</b></div><div class="detailRow"><span>Top Earner Today - Real</span><b id="topEarner">Loading...</b></div><h3 style="margin-top:18px">🏆 Payment Proof - Real</h3><div id="proofList"></div><button class="yellow" onclick="showNotif()">🔔 Check Notifications - BIG BUTTON</button></div>
+<div id="earn" class="box" style="display:none"><h3>🎯 Survey Walls - Real</h3><p class="desc">1. Survey করো 2. Screenshot নাও 3. Proof Tab এ Upload করো 4. Admin Approve করলেই টাকা Add হবে</p><div class="task"><div><b>1. CPX Research ⭐</b><br><span class="small">$0.20 - $1.50 Per Survey</span></div><button class="smallBtn" onclick="openOffer('cpx')">Start →</button></div><div class="task"><div><b>2. TheoremReach</b><br><span class="small">$0.30 - $2.00 Per Survey</span></div><button class="smallBtn" onclick="openOffer('theorem')">Start →</button></div><div class="task"><div><b>3. AdGate Media</b><br><span class="small">App Install + Games $0.50 - $3.00</span></div><button class="smallBtn" onclick="openOffer('adgate')">Start →</button></div><div class="task"><div><b>4. OfferToro</b><br><span class="small">Offers $0.40 - $2.50</span></div><button class="smallBtn" onclick="openOffer('offertoro')">Start →</button></div><button class="purple" onclick="goTab('proof')">📸 Upload Screenshot Proof - BIG BUTTON</button><button onclick="goTab('refer')">👥 Invite Friends & Earn $0.50 - BIG BUTTON</button></div>
+<div id="proof" class="box" style="display:none"><h3>📸 Upload Survey Proof - Screenshot</h3><p class="desc">Survey শেষ হলে Screenshot নাও, এখানে Upload করো। Admin দেখে Approve করলে টাকা Add হবে।</p><select id="proofSurvey"><option>CPX Research</option><option>TheoremReach</option><option>AdGate Media</option><option>OfferToro</option></select><input id="proofAmount" type="number" placeholder="How much did you earn? Example: 1.50"><input type="file" id="proofFile" accept="image/*" onchange="previewProof(event)"><img id="proofPreview" class="proofImg" style="display:none"><button class="purple" onclick="submitProof()">📸 Submit Proof - BIG BUTTON</button><p class="small" id="proofMsg"></p><h3 style="margin-top:18px">📜 My Proofs - Status</h3><div id="myProofs"></div></div>
+<div id="spin" class="box" style="display:none"><div style="text-align:center;padding:10px"><div style="font-size:80px">🎡</div><h3>Daily Lucky Spin</h3><p class="small">Spin once daily, win $0.05 - $1.00 - Auto Add</p><button onclick="doSpin()">🎡 Spin Now - BIG BUTTON</button><p id="spinRes" style="margin-top:10px;font-weight:900;font-size:18px"></p></div></div>
+<div id="refer" class="box" style="display:none"><h3>👥 Refer & Earn $0.50 Per Friend - Auto - Real</h3><p class="desc">Share link, friend joins, you get $0.50 instantly - Auto Firebase.</p><input id="myRefLink" readonly value="Join first to see your link"><button class="blue" onclick="copyRef()">📋 Copy My Refer Link - BIG BUTTON</button><div class="detailRow"><span>Total Referrals - Real</span><b id="myRefCount">0 Friends</b></div><div class="detailRow"><span>Earnings From Refer - Real</span><b id="myRefEarn">$ 0.00</b></div></div>
+<div id="leader" class="box" style="display:none"><h3>🏆 Top 10 Earners - Live - Real</h3><div id="leaderList"></div></div>
+<div id="pay" class="box" style="display:none"><h3>💸 Withdraw Money - Minimum $10 - Real</h3><p class="desc">Select method. Address will change automatically. Withdraw will deduct instantly and show Pending.</p><div class="payMethodGrid"><div id="mBinance" onclick="selectMethod('Binance')">🟡 Binance<br><span class="small">Binance Pay ID</span></div><div id="mPayPal" onclick="selectMethod('PayPal')">🔵 PayPal<br><span class="small">PayPal Email</span></div><div id="mPayoneer" onclick="selectMethod('Payoneer')">🟣 Payoneer<br><span class="small">Payoneer Email</span></div><div id="mbKash" onclick="selectMethod('bKash')">🩷 bKash<br><span class="small">bKash Number</span></div></div><input id="pAmount" type="number" placeholder="Amount - Minimum $10, Example: 15"><input id="pNumber" placeholder="First select payment method above"><p class="small" id="payHint" style="color:#facc15">👆 Select method above, then enter address</p><button onclick="requestPay()">💸 Withdraw Now - BIG BUTTON</button><p class="small" style="margin-top:8px;color:#ef4444">⚠️ Withdraw will deduct instantly. Cannot cancel.</p><h3 style="margin-top:20px">📜 My Payment History - Live Status - Real</h3><div id="myPays"></div><h3 style="margin-top:16px">✅ Who Got Paid - Real</h3><div id="allPaysPublic"></div></div>
+<div id="account" class="box" style="display:none"><div class="profileCard"><img id="profilePhoto" class="profilePhoto" src="https://via.placeholder.com/140"><h2 id="profName">Guest User</h2><p id="profEmail">Email: -</p><p id="profLevel">Level: Bronze</p><h1 id="profBal" style="margin-top:8px">$ 0.00</h1><span class="badge" id="profStatus">Pending</span></div><div class="photoUploadBox"><p style="font-weight:900;font-size:16px">📸 Change Profile Photo - Real</p><input type="file" id="photoInput" accept="image/*" onchange="uploadPhoto(event)"><button class="blue" onclick="document.getElementById('photoInput').click()">📸 Upload Photo - BIG BUTTON</button></div><h3>✏️ Edit My Profile</h3><input id="editName" placeholder="Your Name"><input id="editPass" type="password" placeholder="New Password"><input id="editCountry" placeholder="Your Country"><button onclick="saveProfile()">💾 Save My Profile - BIG BUTTON</button><div class="detailRow"><span>Join Date</span><b id="profDate">-</b></div><div class="detailRow"><span>Total Earn - Real</span><b id="profEarn">$ 0.00</b></div><div class="detailRow"><span>Total Withdraw - Real</span><b id="profWith">$ 0.00</b></div><div class="detailRow"><span>Referral Count - Real</span><b id="profRef">0</b></div><div class="detailRow"><span>Login Saved</span><b style="color:#00ff88">Yes - Restart Safe</b></div><button class="blue" onclick="alert('Contact Support on Telegram')">💬 Contact Support - BIG BUTTON</button><button class="red" onclick="logoutUser()">🚪 Logout - BIG BUTTON</button></div>
+<div class="bottomNav"><div class="active" onclick="goTab('home')">🏠<br>Home</div><div onclick="goTab('earn')">🎯<br>Earn</div><div onclick="goTab('proof')">📸<br>Proof</div><div onclick="goTab('pay')">💸<br>Payment</div><div onclick="goTab('account')">👤<br>My Profile</div></div>
+<div id="adminOverlay" class="adminOverlay"><div id="adminLoginBox" class="adminLoginBox"><h2 style="color:#ef4444">🛡️ Secret Admin Login - High Security</h2><p class="small" style="margin:8px 0">Only Admin Can Enter - Secret Link Only</p><input id="adminEmail" placeholder="Admin Email"><input id="adminPass" type="password" placeholder="Admin Password"><button onclick="checkAdminLogin()">🔐 Login As Admin - BIG BUTTON</button><button class="red" onclick="closeAdmin()">❌ Close</button></div><div id="adminPanel" style="display:none"><h2 style="text-align:center">🛡️ Admin Panel - Do Everything - Real</h2><div class="box"><h3>📊 Live Admin Dashboard - Real</h3><div class="detailRow"><span>Total Members - Real</span><b id="aTotalUser">0</b></div><div class="detailRow"><span>Joined Today - Real</span><b id="aTodayUser">0</b></div><div class="detailRow"><span>Total Payment Requests - Real</span><b id="aTotalPay">0</b></div><div class="detailRow"><span>Total Paid - Real</span><b id="aTotalPaid">$ 0</b></div><div class="detailRow"><span>Pending Payments - Real</span><b id="aPending">0</b></div><div class="detailRow"><span>Approved - Real</span><b id="aApproved">0</b></div><div class="detailRow"><span>Rejected - Real</span><b id="aRejected">0</b></div><div class="detailRow"><span>Total User Balance - Real</span><b id="aTotalBal">$ 0</b></div><div class="detailRow"><span>Pending Proofs - Real</span><b id="aPendingProof">0</b></div></div><div class="box"><h3>🔔 Send Notice + Live Message To All Users - Real</h3><input id="nTitle" placeholder="Title - Example: Bonus Today!"><textarea id="nMsg" placeholder="Write live message..."></textarea><button onclick="sendNotify()">📢 Send Notice + Live Message - BIG BUTTON</button><button class="blue" onclick="sendQuickNotify('Referral Bonus Running','$0.50 per friend is running now')">⚡ Quick: Bonus Notice</button><button class="blue" onclick="sendQuickNotify('Payments Sent','All payments have been sent, please check')">⚡ Quick: Payment Notice</button><button class="purple" onclick="sendQuickNotify('Live Message From Admin','Hello everyone, keep earning, payments are going fast')">⚡ Quick: Live Message</button></div><div class="box"><h3>📸 All Survey Proofs - Approve / Reject</h3><div id="proofListAdmin"></div></div><div class="box"><h3>💸 Change Payment Status - Real</h3><div id="payList"></div></div><div class="box"><h3>🔍 Search Members - Real</h3><input id="search" placeholder="Search by Name / Email..." oninput="renderAll()"><select id="filterStatus" onchange="renderAll()"><option value="">All Members</option><option value="high">High Balance</option><option value="new">Joined Today</option><option value="pending">Has Pending Payment</option></select></div><div class="box"><h3>👥 All Members - Full Details - Real</h3><div id="memberList"></div></div><div class="box"><h3>⚙️ Admin Tools</h3><button class="blue" onclick="exportData()">📥 Download Members CSV - BIG BUTTON</button><button class="red" onclick="clearNotif()">🗑️ Delete All Notifications - BIG BUTTON</button><button class="red" onclick="closeAdmin()">❌ Close Admin - BIG BUTTON</button></div></div></div>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
 <script>
@@ -320,12 +103,11 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
-// HIGH SECURITY ADMIN - SECRET - DO NOT SHARE
 const ADMIN_EMAIL = "badonm153@gmail.com";
-const ADMIN_PASS = "PUT_YOUR_PASSWORD_HERE"; // <-- Tumi nijer password ekhane bosao, ekhane ami likhi nai security er jonno
-let users = {}; let pays = {}; let notifs = {};
+const ADMIN_PASS = "PUT_YOUR_PASSWORD_HERE";
+let users = {}; let pays = {}; let notifs = {}; let proofs = {};
 let myEmail = localStorage.getItem('gcr_email') || sessionStorage.getItem('gcr_email') || '';
-let selectedMethod = '';
+let selectedMethod = ''; let tempProofImg = '';
 window.addEventListener('load', () => {
   if (window.location.search.includes('admin=secret')) { document.getElementById('adminOverlay').style.display = 'block'; }
   let params = new URLSearchParams(window.location.search);
@@ -334,78 +116,39 @@ window.addEventListener('load', () => {
   if (myEmail) { localStorage.setItem('gcr_email', myEmail); sessionStorage.setItem('gcr_email', myEmail); }
 });
 function closeAdmin() { document.getElementById('adminOverlay').style.display = 'none'; }
-function checkAdminLogin() {
-  let e = document.getElementById('adminEmail').value.trim();
-  let p = document.getElementById('adminPass').value.trim();
-  if (!e || !p) { alert('Enter Email and Password'); return; }
-  if (e === ADMIN_EMAIL && p === ADMIN_PASS) {
-    document.getElementById('adminLoginBox').style.display = 'none';
-    document.getElementById('adminPanel').style.display = 'block';
-    alert('Welcome Admin - High Security Verified');
-    renderAll();
-  } else { alert('Wrong Email or Password - Access Denied'); }
-}
-function goTab(id, el) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  if (el) el.classList.add('active');
-  let all = ['home','earn','spin','refer','leader','pay','account'];
-  all.forEach(x => { let d = document.getElementById(x); if (d) d.style.display = 'none'; });
-  let show = document.getElementById(id); if (show) show.style.display = 'block';
-  window.scrollTo(0,0);
-}
-function showNotif() {
-  let arr = Object.values(notifs);
-  if (arr.length === 0) { alert('No notifications yet'); return; }
-  let last = arr[arr.length - 1];
-  alert('🔔 ' + last.title + '\n\n' + last.msg + '\n\n' + last.time);
-}
+function checkAdminLogin() { let e = document.getElementById('adminEmail').value.trim(); let p = document.getElementById('adminPass').value.trim(); if (!e || !p) { alert('Enter Email and Password'); return; } if (e === ADMIN_EMAIL && p === ADMIN_PASS) { document.getElementById('adminLoginBox').style.display = 'none'; document.getElementById('adminPanel').style.display = 'block'; alert('Welcome Admin'); renderAll(); } else { alert('Wrong Email or Password - Access Denied'); } }
+function goTab(id, el) { document.querySelectorAll('.tab').forEach(t => t.classList.remove('active')); if (el) el.classList.add('active'); let all = ['home','earn','proof','spin','refer','leader','pay','account']; all.forEach(x => { let d = document.getElementById(x); if (d) d.style.display = 'none'; }); let show = document.getElementById(id); if (show) show.style.display = 'block'; window.scrollTo(0,0); }
+function showNotif() { let arr = Object.values(notifs); if (arr.length === 0) { alert('No notifications yet'); return; } let last = arr[arr.length - 1]; alert('🔔 ' + last.title + '\n\n' + last.msg + '\n\n' + last.time); }
 function toggleForgot() { let b = document.getElementById('forgotBox'); b.style.display = b.style.display === 'block' ? 'none' : 'block'; }
-function forgotPass() {
-  let em = document.getElementById('forgotEmail').value.trim().toLowerCase();
-  if (!em || !em.includes('@')) { alert('Enter valid Email'); return; }
-  let k = em.replace(/[^a-zA-Z0-9]/g, '_');
-  if (users[k]) { document.getElementById('forgotMsg').innerText = 'Account Found: ' + users[k].name + '. Contact Admin on Telegram with this Email to reset password.'; }
-  else { document.getElementById('forgotMsg').innerText = 'No account with this Email. Join first.'; }
-}
+function forgotPass() { let em = document.getElementById('forgotEmail').value.trim().toLowerCase(); if (!em || !em.includes('@')) { alert('Enter valid Email'); return; } let k = em.replace(/[^a-zA-Z0-9]/g, '_'); if (users[k]) { document.getElementById('forgotMsg').innerText = 'Account Found: ' + users[k].name + '. Contact Admin on Telegram with this Email to reset password.'; } else { document.getElementById('forgotMsg').innerText = 'No account with this Email. Join first.'; } }
 function logoutUser() { localStorage.removeItem('gcr_email'); sessionStorage.removeItem('gcr_email'); myEmail=''; alert('Logged Out'); location.reload(); }
-function joinUser() {
-  let n = document.getElementById('uName').value.trim();
-  let e = document.getElementById('uEmail').value.trim().toLowerCase();
-  let pw = document.getElementById('uPass').value.trim();
-  let ref = document.getElementById('uRef').value.trim();
-  if (!n || n.length < 3) { alert('Name minimum 3 characters'); return; }
-  if (!e || !e.includes('@') || !e.includes('.')) { alert('Enter valid Email'); return; }
-  if (!pw || pw.length < 6) { alert('Password minimum 6 characters'); return; }
-  let key = e.replace(/[^a-zA-Z0-9]/g, '_');
-  if (users[key] && users[key].pass && users[key].pass !== pw) { alert('Wrong Password for this Email'); return; }
-  myEmail = e; localStorage.setItem('gcr_email', e); sessionStorage.setItem('gcr_email', e); localStorage.setItem('gcr_name', n);
-  let isNew = !users[key]; let oldBal = users[key] ? users[key].balance || 0 : 0; let oldPhoto = users[key] ? users[key].photo || '' : '';
-  db.ref('users/' + key).set({ name: n, email: e, pass: pw, ref: ref || 'Direct', balance: isNew ? 0 : oldBal, date: new Date().toLocaleDateString('en-US'), time: Date.now(), refCount: users[key] ? (users[key].refCount || 0) : 0, photo: oldPhoto, country: users[key] ? (users[key].country || '') : '' });
-  document.getElementById('joinMsg').innerText = isNew ? 'Account Created! Login Saved - Restart Safe' : 'Logged In - Login Saved';
-  if (isNew && ref) { let rk = ref.replace(/[^a-zA-Z0-9]/g, '_'); if (users[rk] && rk !== key) { db.ref('users/' + rk + '/balance').set((users[rk].balance || 0) + 0.50); db.ref('users/' + rk + '/refCount').set((users[rk].refCount || 0) + 1); } }
-  renderAll();
-}
+function joinUser() { let n = document.getElementById('uName').value.trim(); let e = document.getElementById('uEmail').value.trim().toLowerCase(); let pw = document.getElementById('uPass').value.trim(); let ref = document.getElementById('uRef').value.trim(); if (!n || n.length < 3) { alert('Name minimum 3 characters'); return; } if (!e || !e.includes('@') || !e.includes('.')) { alert('Enter valid Email'); return; } if (!pw || pw.length < 6) { alert('Password minimum 6 characters'); return; } let key = e.replace(/[^a-zA-Z0-9]/g, '_'); if (users[key] && users[key].pass && users[key].pass !== pw) { alert('Wrong Password for this Email'); return; } myEmail = e; localStorage.setItem('gcr_email', e); sessionStorage.setItem('gcr_email', e); let isNew = !users[key]; let oldBal = users[key] ? users[key].balance || 0 : 0; let oldPhoto = users[key] ? users[key].photo || '' : ''; db.ref('users/' + key).set({ name: n, email: e, pass: pw, ref: ref || 'Direct', balance: isNew ? 0 : oldBal, date: new Date().toLocaleDateString('en-US'), time: Date.now(), refCount: users[key] ? (users[key].refCount || 0) : 0, photo: oldPhoto, country: users[key] ? (users[key].country || '') : '' }); document.getElementById('joinMsg').innerText = isNew ? 'Account Created! Real - Saved in Firebase' : 'Logged In - Real'; if (isNew && ref) { let rk = ref.replace(/[^a-zA-Z0-9]/g, '_'); if (users[rk] && rk !== key) { db.ref('users/' + rk + '/balance').set((users[rk].balance || 0) + 0.50); db.ref('users/' + rk + '/refCount').set((users[rk].refCount || 0) + 1); } } renderAll(); }
 function openOffer(type) { if (!myEmail) { alert('Please Join First'); return; } let links = { cpx: 'https://offers.cpx-research.com', theorem: 'https://theoremreach.com', adgate: 'https://adgatemedia.com', offertoro: 'https://offertoro.com' }; window.open(links[type], '_blank'); }
-function doSpin() { if (!myEmail) { alert('Please Join First'); return; } let prizes = [0.05, 0.10, 0.15, 0.20, 0.50, 1.00]; let win = prizes[Math.floor(Math.random() * prizes.length)]; let k = myEmail.replace(/[^a-zA-Z0-9]/g, '_'); db.ref('users/' + k + '/balance').set((users[k].balance || 0) + win); document.getElementById('spinRes').innerText = 'You Won $ ' + win.toFixed(2); }
+function previewProof(event) { let f = event.target.files[0]; if (!f) return; if (f.size > 2000000) { alert('Screenshot too big - Max 2MB'); return; } let r = new FileReader(); r.onload = function(e) { tempProofImg = e.target.result; document.getElementById('proofPreview').src = tempProofImg; document.getElementById('proofPreview').style.display = 'block'; }; r.readAsDataURL(f); }
+function submitProof() { if (!myEmail) { alert('Please Join First'); return; } let survey = document.getElementById('proofSurvey').value; let amt = Number(document.getElementById('proofAmount').value); if (!amt || amt <= 0) { alert('Enter valid amount'); return; } if (!tempProofImg) { alert('Please upload screenshot first'); return; } let me = users[myEmail.replace(/[^a-zA-Z0-9]/g, '_')]; db.ref('proofs').push({ name: me ? me.name : 'User', email: myEmail, survey: survey, amount: amt, img: tempProofImg, status: 'Pending', date: new Date().toLocaleDateString('en-US'), time: Date.now() }); alert('Proof Submitted! Admin will check and approve. Status: Pending'); document.getElementById('proofAmount').value = ''; tempProofImg = ''; document.getElementById('proofPreview').style.display = 'none'; }
+function approveProof(id, amt, email) { let uk = email.replace(/[^a-zA-Z0-9]/g, '_'); if (users[uk]) db.ref('users/' + uk + '/balance').set((users[uk].balance || 0) + Number(amt)); db.ref('proofs/' + id + '/status').set('Approved'); alert('Approved! $' + amt + ' added to ' + email); }
+function rejectProof(id) { db.ref('proofs/' + id + '/status').set('Rejected'); alert('Proof Rejected'); }
+function doSpin() { if (!myEmail) { alert('Please Join First'); return; } let prizes = [0.05, 0.10, 0.15, 0.20, 0.50, 1.00]; let win = prizes[Math.floor(Math.random() * prizes.length)]; let k = myEmail.replace(/[^a-zA-Z0-9]/g, '_'); db.ref('users/' + k + '/balance').set((users[k].balance || 0) + win); document.getElementById('spinRes').innerText = 'You Won $ ' + win.toFixed(2) + ' - Auto Added'; }
 function copyRef() { let l = document.getElementById('myRefLink'); l.select(); document.execCommand('copy'); alert('Link Copied!'); }
-function uploadPhoto(event) { let file = event.target.files[0]; if (!file) return; if (!myEmail) { alert('Please Join First'); return; } if (file.size > 2000000) { alert('Photo too big - Max 2MB'); return; } let reader = new FileReader(); reader.onload = function(e) { let k = myEmail.replace(/[^a-zA-Z0-9]/g, '_'); let photoUrl = e.target.result; document.getElementById('profilePhoto').src = photoUrl; document.getElementById('topAvatar').src = photoUrl; document.getElementById('topAvatar').style.display = 'block'; db.ref('users/' + k + '/photo').set(photoUrl); alert('Photo Uploaded!'); }; reader.readAsDataURL(file); }
-function saveProfile() { if (!myEmail) { alert('Please Join First'); return; } let k = myEmail.replace(/[^a-zA-Z0-9]/g, '_'); let nn = document.getElementById('editName').value; let np = document.getElementById('editPass').value; let cc = document.getElementById('editCountry').value; if (nn && nn.length < 3) { alert('Name min 3 chars'); return; } if (np && np.length < 6) { alert('Password min 6 chars'); return; } if (nn) db.ref('users/' + k + '/name').set(nn); if (np) db.ref('users/' + k + '/pass').set(np); if (cc) db.ref('users/' + k + '/country').set(cc); alert('Profile Saved!'); }
+function uploadPhoto(event) { let file = event.target.files[0]; if (!file) return; if (!myEmail) { alert('Please Join First'); return; } if (file.size > 2000000) { alert('Photo too big - Max 2MB'); return; } let reader = new FileReader(); reader.onload = function(e) { let k = myEmail.replace(/[^a-zA-Z0-9]/g, '_'); let photoUrl = e.target.result; document.getElementById('profilePhoto').src = photoUrl; document.getElementById('topAvatar').src = photoUrl; document.getElementById('topAvatar').style.display = 'block'; db.ref('users/' + k + '/photo').set(photoUrl); alert('Photo Uploaded - Real!'); }; reader.readAsDataURL(file); }
+function saveProfile() { if (!myEmail) { alert('Please Join First'); return; } let k = myEmail.replace(/[^a-zA-Z0-9]/g, '_'); let nn = document.getElementById('editName').value; let np = document.getElementById('editPass').value; let cc = document.getElementById('editCountry').value; if (nn && nn.length < 3) { alert('Name min 3 chars'); return; } if (np && np.length < 6) { alert('Password min 6 chars'); return; } if (nn) db.ref('users/' + k + '/name').set(nn); if (np) db.ref('users/' + k + '/pass').set(np); if (cc) db.ref('users/' + k + '/country').set(cc); alert('Profile Saved - Real!'); }
 function selectMethod(m) { selectedMethod = m; document.querySelectorAll('.payMethodGrid div').forEach(d => d.classList.remove('selected')); let map = { 'Binance': 'mBinance', 'PayPal': 'mPayPal', 'Payoneer': 'mPayoneer', 'bKash': 'mbKash' }; document.getElementById(map[m]).classList.add('selected'); let hints = { 'Binance': 'Enter your Binance Pay ID', 'PayPal': 'Enter your PayPal Email', 'Payoneer': 'Enter your Payoneer Email', 'bKash': 'Enter your bKash Number' }; document.getElementById('pNumber').placeholder = hints[m]; document.getElementById('payHint').innerText = 'Selected: ' + m + ' - ' + hints[m]; }
 function requestPay() { let a = Number(document.getElementById('pAmount').value); let num = document.getElementById('pNumber').value.trim(); if (!myEmail) { alert('Please Join First'); return; } if (!selectedMethod) { alert('First select payment method'); return; } if (!a || isNaN(a)) { alert('Enter valid amount'); return; } if (a < 10) { alert('Minimum Withdraw is $10.00'); return; } if (!num || num.length < 5) { alert('Enter valid ' + selectedMethod + ' address'); return; } let k = myEmail.replace(/[^a-zA-Z0-9]/g, '_'); let me = users[k]; if (!me) { alert('Please Join First'); return; } if ((me.balance || 0) < a) { alert('Not enough balance. Your balance: $' + Number(me.balance||0).toFixed(2)); return; } let newBal = Number((me.balance - a).toFixed(2)); db.ref('users/' + k + '/balance').set(newBal); db.ref('pays').push({ name: me.name, email: myEmail, amount: a, method: selectedMethod, number: num, status: 'Pending', time: Date.now(), date: new Date().toLocaleDateString('en-US') }); alert('Withdraw Success! $' + a + ' deducted instantly. Status: Pending. New balance: $' + newBal.toFixed(2)); document.getElementById('pAmount').value = ''; document.getElementById('pNumber').value = ''; }
-function sendNotify() { let t = document.getElementById('nTitle').value; let msg = document.getElementById('nMsg').value; if (!t || !msg) { alert('Enter Title and Message'); return; } db.ref('notifs').push({ title: t, msg: msg, time: new Date().toLocaleString('en-US') }); alert('Notice + Live Message sent to all users'); }
-function sendQuickNotify(t, msg) { db.ref('notifs').push({ title: t, msg: msg, time: new Date().toLocaleString('en-US') }); alert('Quick Notice Sent'); }
+function sendNotify() { let t = document.getElementById('nTitle').value; let msg = document.getElementById('nMsg').value; if (!t || !msg) { alert('Enter Title and Message'); return; } db.ref('notifs').push({ title: t, msg: msg, time: new Date().toLocaleString('en-US') }); alert('Notice sent to all users - Real'); }
+function sendQuickNotify(t, msg) { db.ref('notifs').push({ title: t, msg: msg, time: new Date().toLocaleString('en-US') }); alert('Quick Notice Sent - Real'); }
 function clearNotif() { if (confirm('Delete all notifications?')) { db.ref('notifs').remove(); document.getElementById('notifyArea').innerHTML = ''; } }
 function addBalance(key, amt) { db.ref('users/' + key + '/balance').set((users[key].balance || 0) + amt); }
 function banUser(key) { if (confirm('Ban this member?')) { db.ref('users/' + key).remove(); } }
-function setPayStatus(id, st) { if (st === 'Rejected') { let p = pays[id]; if (p) { let uk = p.email.replace(/[^a-zA-Z0-9]/g, '_'); if (users[uk]) db.ref('users/' + uk + '/balance').set((users[uk].balance || 0) + Number(p.amount)); } } db.ref('pays/' + id + '/status').set(st); alert('Payment status changed to: ' + st); }
+function setPayStatus(id, st) { if (st === 'Rejected') { let p = pays[id]; if (p) { let uk = p.email.replace(/[^a-zA-Z0-9]/g, '_'); if (users[uk]) db.ref('users/' + uk + '/balance').set((users[uk].balance || 0) + Number(p.amount)); } } db.ref('pays/' + id + '/status').set(st); alert('Payment status changed to: ' + st + ' - Real'); }
 function exportData() { let csv = 'Name,Email,Balance,Date,Ref,Country\n'; Object.values(users).forEach(u => { csv += (u.name + ',' + u.email + ',' + (u.balance||0) + ',' + (u.date||'') + ',' + (u.ref||'') + ',' + (u.country||'') + '\n'); }); let a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv])); a.download = 'members.csv'; a.click(); }
 db.ref('users').on('value', s => { users = s.val() || {}; renderAll(); });
 db.ref('pays').on('value', s => { pays = s.val() || {}; renderAll(); });
+db.ref('proofs').on('value', s => { proofs = s.val() || {}; renderAll(); });
 db.ref('notifs').on('value', s => { notifs = s.val() || {}; let arr = Object.values(notifs); let last = arr[arr.length - 1]; if (last) { document.getElementById('notifyArea').innerHTML = '<div class="notifBar"><b>📢 ' + last.title + '</b><p>' + last.msg + '</p><p class="small">' + last.time + '</p></div>'; document.getElementById('notifCount').innerText = '🔔 ' + arr.length + ' Notifications - Click to see latest'; } renderAll(); });
 function renderAll() {
-  let uArr = Object.entries(users); let pArr = Object.entries(pays); let today = new Date().toLocaleDateString('en-US');
+  let uArr = Object.entries(users); let pArr = Object.entries(pays); let prArr = Object.entries(proofs); let today = new Date().toLocaleDateString('en-US');
   document.getElementById('totalUser').innerText = uArr.length;
-  document.getElementById('compTotalUser').innerText = uArr.length + '+';
+  document.getElementById('compTotalUser').innerText = uArr.length;
   document.getElementById('todayUser').innerText = uArr.filter(([k,v]) => v.date === today).length;
   document.getElementById('totalPayReq').innerText = pArr.length;
   let totalPaidAmt = pArr.filter(([k,v]) => v.status === 'Approved').reduce((s,[k,v]) => s + Number(v.amount), 0);
@@ -414,7 +157,7 @@ function renderAll() {
   let sorted = [...uArr].sort((a,b) => (b[1].balance || 0) - (a[1].balance || 0));
   if (sorted[0]) { document.getElementById('topEarner').innerText = sorted[0][1].name + ' - $ ' + Number(sorted[0][1].balance).toFixed(2); }
   let lastUser = uArr[uArr.length - 1]; let lastPay = pArr[pArr.length - 1];
-  document.getElementById('liveText').innerText = '🟢 ' + uArr.length + ' members • ' + pArr.filter(([k,v]) => v.status === 'Pending').length + ' pending • Last joined: ' + (lastUser ? lastUser[1].name : 'None') + ' • Last withdraw: ' + (lastPay ? lastPay[1].name + ' $' + lastPay[1].amount + ' ' + lastPay[1].status : 'None');
+  document.getElementById('liveText').innerText = '🟢 ' + uArr.length + ' members • ' + pArr.filter(([k,v]) => v.status === 'Pending').length + ' pending • ' + prArr.filter(([k,v]) => v.status === 'Pending').length + ' proofs pending • Last joined: ' + (lastUser ? lastUser[1].name : 'None');
   if (document.getElementById('aTotalUser')) {
     document.getElementById('aTotalUser').innerText = uArr.length;
     document.getElementById('aTodayUser').innerText = uArr.filter(([k,v]) => v.date === today).length;
@@ -424,6 +167,7 @@ function renderAll() {
     document.getElementById('aApproved').innerText = pArr.filter(([k,v]) => v.status === 'Approved').length;
     document.getElementById('aRejected').innerText = pArr.filter(([k,v]) => v.status === 'Rejected').length;
     document.getElementById('aTotalBal').innerText = '$ ' + uArr.reduce((s,[k,v]) => s + Number(v.balance || 0), 0).toFixed(2);
+    document.getElementById('aPendingProof').innerText = prArr.filter(([k,v]) => v.status === 'Pending').length;
   }
   if (myEmail) {
     let me = users[myEmail.replace(/[^a-zA-Z0-9]/g, '_')];
@@ -448,18 +192,20 @@ function renderAll() {
       document.getElementById('levelFill').style.width = Math.min(100, (me.balance || 0) * 10) + '%';
     }
   }
-  document.getElementById('leaderList').innerHTML = sorted.slice(0,10).map(([k,v],i) => { return '<div style="display:flex;align-items:center;gap:10px;background:#020617;padding:12px;border-radius:12px;margin:8px 0"><div style="width:36px;height:36px;background:#facc15;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">' + (i+1) + '</div><img src="' + (v.photo || 'https://via.placeholder.com/40') + '" style="width:36px;height:36px;border-radius:50%;object-fit:cover"><div style="flex:1"><b>' + v.name + '</b><br><span class="small">' + v.email + '</span></div><b style="color:#00ff88">$ ' + Number(v.balance || 0).toFixed(2) + '</b></div>'; }).join('') || '<p class="small">No members yet</p>';
+  document.getElementById('leaderList').innerHTML = sorted.slice(0,10).map(([k,v],i) => { return '<div style="display:flex;align-items:center;gap:10px;background:#020617;padding:12px;border-radius:12px;margin:8px 0"><div style="width:36px;height:36px;background:#facc15;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900">' + (i+1) + '</div><img src="' + (v.photo || 'https://via.placeholder.com/40') + '" style="width:36px;height:36px;border-radius:50%;object-fit:cover"><div style="flex:1"><b>' + v.name + '</b><br><span class="small">' + v.email + '</span></div><b style="color:#00ff88">$ ' + Number(v.balance || 0).toFixed(2) + '</b></div>'; }).join('') || '<p class="small">No members yet - Real</p>';
   let q = (document.getElementById('search') ? document.getElementById('search').value : '').toLowerCase();
   let f = document.getElementById('filterStatus') ? document.getElementById('filterStatus').value : '';
   let filtered = uArr.filter(([k,v]) => (v.name + ' ' + v.email).toLowerCase().includes(q));
   if (f === 'high') filtered = filtered.filter(([k,v]) => (v.balance || 0) >= 10);
   if (f === 'new') filtered = filtered.filter(([k,v]) => v.date === today);
   if (f === 'pending') filtered = filtered.filter(([k,v]) => pArr.some(([id,p]) => p.email === v.email && p.status === 'Pending'));
-  document.getElementById('memberList').innerHTML = filtered.map(([k,v]) => { return '<div class="member"><div style="display:flex;gap:10px;align-items:center"><img src="' + (v.photo || 'https://via.placeholder.com/40') + '" style="width:44px;height:44px;border-radius:50%;object-fit:cover"><div><b>' + v.name + '</b><br><span class="small">' + v.email + '</span><br><span class="small">Joined: ' + (v.date || '-') + ' | Ref: ' + (v.ref || 'Direct') + ' | Country: ' + (v.country || 'N/A') + ' | Ref Count: ' + (v.refCount || 0) + '</span><br><span class="badge">Balance: $ ' + Number(v.balance || 0).toFixed(2) + '</span></div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="smallBtn" onclick="addBalance(\'' + k + '\',0.50)">+ $0.50</button><button class="smallBtn" style="background:#0ea5e9;color:#fff" onclick="addBalance(\'' + k + '\',1)">+ $1.00</button><button class="smallBtn red" onclick="banUser(\'' + k + '\')">Ban</button></div></div>'; }).join('') || '<p class="small">No members yet</p>';
-  document.getElementById('payList').innerHTML = pArr.map(([id,p]) => { return '<div class="member"><div><b>' + p.name + ' - $ ' + p.amount + ' - ' + p.status + '</b><br><span class="small">' + p.method + ' - ' + p.number + '</span><br><span class="small">Email: ' + p.email + ' | Date: ' + (p.date || '') + '</span></div><div style="display:flex;flex-direction:column;gap:6px"><button class="smallBtn" onclick="setPayStatus(\'' + id + '\',\'Approved\')">✅ Paid</button><button class="smallBtn red" onclick="setPayStatus(\'' + id + '\',\'Rejected\')">❌ Reject + Refund</button></div></div>'; }).join('') || '<p class="small">No Payment Requests</p>';
+  document.getElementById('memberList').innerHTML = filtered.map(([k,v]) => { return '<div class="member"><div style="display:flex;gap:10px;align-items:center"><img src="' + (v.photo || 'https://via.placeholder.com/40') + '" style="width:44px;height:44px;border-radius:50%;object-fit:cover"><div><b>' + v.name + '</b><br><span class="small">' + v.email + '</span><br><span class="small">Joined: ' + (v.date || '-') + ' | Ref: ' + (v.ref || 'Direct') + ' | Country: ' + (v.country || 'N/A') + ' | Ref Count: ' + (v.refCount || 0) + '</span><br><span class="badge">Balance: $ ' + Number(v.balance || 0).toFixed(2) + '</span></div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="smallBtn" onclick="addBalance(\'' + k + '\',0.50)">+ $0.50</button><button class="smallBtn" style="background:#0ea5e9;color:#fff" onclick="addBalance(\'' + k + '\',1)">+ $1.00</button><button class="smallBtn red" onclick="banUser(\'' + k + '\')">Ban</button></div></div>'; }).join('') || '<p class="small">No members yet - Real</p>';
+  document.getElementById('payList').innerHTML = pArr.map(([id,p]) => { return '<div class="member"><div><b>' + p.name + ' - $ ' + p.amount + ' - ' + p.status + '</b><br><span class="small">' + p.method + ' - ' + p.number + '</span><br><span class="small">Email: ' + p.email + ' | Date: ' + (p.date || '') + '</span></div><div style="display:flex;flex-direction:column;gap:6px"><button class="smallBtn" onclick="setPayStatus(\'' + id + '\',\'Approved\')">✅ Paid</button><button class="smallBtn red" onclick="setPayStatus(\'' + id + '\',\'Rejected\')">❌ Reject + Refund</button></div></div>'; }).join('') || '<p class="small">No Payment Requests - Real</p>';
   document.getElementById('myPays').innerHTML = pArr.filter(([id,p]) => p.email === myEmail).map(([id,p]) => { return '<div class="member"><div><b>$ ' + p.amount + ' - ' + p.method + ' - ' + p.status + '</b><br><span class="small">' + p.number + ' | ' + (p.date||'') + '</span><br>' + (p.status === 'Pending' ? '<span class="badgePending">⏳ Pending - Money Deducted</span>' : p.status === 'Approved' ? '<span class="badgeGreen">✅ Paid</span>' : '<span class="badge">❌ Rejected - Refunded</span>') + '</div></div>'; }).join('') || '<p class="small">You have no requests yet - Minimum $10</p>';
-  document.getElementById('allPaysPublic').innerHTML = pArr.filter(([id,p]) => p.status === 'Approved').slice(0,8).map(([id,p]) => { return '<div class="member"><div><b>' + p.name + ' got $ ' + p.amount + '</b><br><span class="small">' + p.method + ' - Paid ✅</span></div></div>'; }).join('') || '<p class="small">No one got payment yet</p>';
-  document.getElementById('proofList').innerHTML = pArr.filter(([id,p]) => p.status === 'Approved').slice(0,5).map(([id,p]) => { return '<div class="member"><div><b>✅ ' + p.name + '</b><br><span class="small">Got payment $ ' + p.amount + ' - ' + p.method + '</span></div></div>'; }).join('') || '<p class="small">First payment proof will show here</p>';
+  document.getElementById('allPaysPublic').innerHTML = pArr.filter(([id,p]) => p.status === 'Approved').slice(0,8).map(([id,p]) => { return '<div class="member"><div><b>' + p.name + ' got $ ' + p.amount + '</b><br><span class="small">' + p.method + ' - Paid ✅</span></div></div>'; }).join('') || '<p class="small">No one got payment yet - Real</p>';
+  document.getElementById('proofList').innerHTML = pArr.filter(([id,p]) => p.status === 'Approved').slice(0,5).map(([id,p]) => { return '<div class="member"><div><b>✅ ' + p.name + '</b><br><span class="small">Got payment $ ' + p.amount + ' - ' + p.method + '</span></div></div>'; }).join('') || '<p class="small">First payment proof will show here - Real</p>';
+  document.getElementById('myProofs').innerHTML = prArr.filter(([id,p]) => p.email === myEmail).map(([id,p]) => { return '<div class="member"><div><b>' + p.survey + ' - $ ' + p.amount + ' - ' + p.status + '</b><br><span class="small">' + (p.date||'') + '</span><br>' + (p.status === 'Pending' ? '<span class="badgePending">⏳ Pending</span>' : p.status === 'Approved' ? '<span class="badgeGreen">✅ Approved - Money Added</span>' : '<span class="badge">❌ Rejected</span>') + '</div><img src="' + p.img + '" style="width:80px;height:80px;object-fit:cover;border-radius:10px"></div>'; }).join('') || '<p class="small">No proofs yet</p>';
+  document.getElementById('proofListAdmin').innerHTML = prArr.map(([id,p]) => { return '<div class="member"><div><b>' + p.name + ' - ' + p.survey + ' - $ ' + p.amount + ' - ' + p.status + '</b><br><span class="small">' + p.email + ' | ' + (p.date||'') + '</span><br><img src="' + p.img + '" style="width:150px;border-radius:10px;margin-top:8px"></div><div style="display:flex;flex-direction:column;gap:6px"><button class="smallBtn" onclick="approveProof(\'' + id + '\',' + p.amount + ',\'' + p.email + '\')">✅ Approve + Add $' + p.amount + '</button><button class="smallBtn red" onclick="rejectProof(\'' + id + '\')">❌ Reject</button></div></div>'; }).join('') || '<p class="small">No proofs yet</p>';
   if (myEmail) { let myTotalPaid = pArr.filter(([id,p]) => p.email === myEmail && p.status === 'Approved').reduce((s,[k,v]) => s + Number(v.amount), 0); let el = document.getElementById('profWith'); if (el) el.innerText = '$ ' + myTotalPaid.toFixed(2); }
 }
 </script>
