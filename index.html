@@ -1,162 +1,487 @@
-<!DOCTYPE html>
-<html lang="en">
+ <!DOCTYPE html>
+<html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GlobalCashRewards - Mini App</title>
-<style>
-* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', system-ui, sans-serif; }
-body { background:#f8fafc; color:#0f172a; padding-bottom:110px; }
-.top { background:#fff; padding:16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; box-shadow:0 2px 15px rgba(0,0,0,0.06); }
-.logo { font-size:24px; font-weight:900; color:#4f46e5; line-height:1; }
-.logo span { font-size:11px; color:#64748b; display:block; font-weight:600; letter-spacing:1px; margin-top:3px; }
-.topBal { background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; padding:14px 22px; border-radius:50px; font-size:19px; font-weight:900; box-shadow:0 4px 15px rgba(79,70,229,0.35); min-width:115px; text-align:center; }
-.hero { background:linear-gradient(135deg,#4f46e5,#7c3aed,#06b6d4); margin:16px; padding:30px 22px; border-radius:24px; color:#fff; box-shadow:0 10px 30px rgba(79,70,229,0.25); }
-.hero h1 { font-size:31px; line-height:1.2; font-weight:900; }
-.hero p { font-size:15px; margin-top:10px; opacity:0.92; line-height:1.5; }
-.btn { width:100%; padding:22px 16px; border-radius:18px; border:none; font-weight:900; font-size:19px; cursor:pointer; margin-top:12px; display:flex; align-items:center; justify-content:center; gap:10px; transition:0.2s; box-shadow:0 4px 12px rgba(0,0,0,0.08); }
-.btn:active { transform:scale(0.97); }
-.btn-primary { background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; box-shadow:0 6px 18px rgba(79,70,229,0.35); }
-.btn-green { background:linear-gradient(135deg,#16a34a,#22c55e); color:#fff; box-shadow:0 6px 18px rgba(22,163,74,0.3); }
-.btn-dark { background:#0f172a; color:#fff; }
-.btn-white { background:#fff; color:#0f172a; border:2px solid #e2e8f0; }
-.btn-yellow { background:linear-gradient(135deg,#facc15,#f59e0b); color:#111; }
-.btn-red { background:linear-gradient(135deg,#dc2626,#ef4444); color:#fff; }
-.btn-purple { background:linear-gradient(135deg,#7c3aed,#a855f7); color:#fff; }
-.btn-blue { background:linear-gradient(135deg,#0284c7,#0ea5e9); color:#fff; }
-.btn-outline { background:#fff; color:#4f46e5; border:2px solid #4f46e5; box-shadow:none; }
-.smallBtn { width:auto; padding:16px 26px; font-size:16px; margin-top:0; border-radius:14px; border:none; font-weight:900; cursor:pointer; color:#fff; background:linear-gradient(135deg,#4f46e5,#7c3aed); box-shadow:0 4px 12px rgba(79,70,229,0.3); }
-.smallBtn.green { background:linear-gradient(135deg,#16a34a,#22c55e); }
-.smallBtn.red { background:linear-gradient(135deg,#dc2626,#ef4444); }
-.smallBtn.purple { background:linear-gradient(135deg,#7c3aed,#a855f7); }
-.smallBtn.blue { background:linear-gradient(135deg,#0284c7,#0ea5e9); }
-.companyBox { background:#fff; margin:16px; padding:24px; border-radius:22px; border:1px solid #e2e8f0; box-shadow:0 4px 15px rgba(0,0,0,0.04); }
-.companyBox h3 { color:#4f46e5; font-size:22px; display:flex; align-items:center; gap:8px; }
-.companyBox p { font-size:14px; color:#475569; margin-top:10px; line-height:1.7; }
-.companyBox .cRow { display:flex; justify-content:space-between; align-items:center; padding:13px 0; border-bottom:1px solid #f1f5f9; font-size:15px; }
-.companyBox .cRow b { text-align:right; }
-.companyBadge { display:inline-block; padding:6px 12px; border-radius:20px; background:#dcfce7; color:#166534; font-size:12px; font-weight:800; }
-.cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:0 16px; }
-.card { background:#fff; padding:22px 10px; border-radius:18px; text-align:center; border:1px solid #e2e8f0; box-shadow:0 2px 10px rgba(0,0,0,0.03); }
-.card h2 { font-size:29px; color:#4f46e5; }
-.card p { font-size:13px; color:#64748b; margin-top:4px; font-weight:600; }
-.tabs { display:flex; gap:8px; padding:16px; overflow-x:auto; }
-.tab { white-space:nowrap; background:#fff; padding:15px 24px; border-radius:50px; cursor:pointer; font-size:15px; font-weight:800; border:1px solid #e2e8f0; box-shadow:0 2px 8px rgba(0,0,0,0.03); }
-.tab.active { background:#4f46e5; color:#fff; border-color:#4f46e5; box-shadow:0 4px 12px rgba(79,70,229,0.3); }
-.box { background:#fff; margin:0 16px 16px 16px; padding:24px; border-radius:22px; border:1px solid #e2e8f0; box-shadow:0 4px 15px rgba(0,0,0,0.03); }
-.box h3 { font-size:21px; margin-bottom:10px; }
-.box p.desc { font-size:14px; color:#64748b; margin-bottom:12px; line-height:1.6; }
-input, select, textarea { width:100%; padding:20px; margin:10px 0; border-radius:16px; border:1.5px solid #e2e8f0; background:#f8fafc; outline:none; font-size:17px; }
-input:focus { border-color:#4f46e5; background:#fff; }
-.member { background:#f8fafc; padding:18px; border-radius:16px; margin:12px 0; display:flex; justify-content:space-between; gap:12px; align-items:center; }
-.small { font-size:13px; color:#64748b; }
-.badge { padding:7px 12px; border-radius:20px; font-size:12px; background:#fef3c7; color:#92400e; font-weight:800; display:inline-block; margin-top:6px; }
-.badgeGreen { padding:7px 12px; border-radius:20px; font-size:12px; background:#dcfce7; color:#166534; font-weight:800; display:inline-block; margin-top:6px; }
-.task { background:#f8fafc; padding:18px; border-radius:16px; margin:12px 0; display:flex; justify-content:space-between; align-items:center; gap:12px; border-left:5px solid #4f46e5; }
-.detailRow { display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #f1f5f9; font-size:15px; }
-.profileCard { background:linear-gradient(135deg,#4f46e5,#7c3aed,#06b6d4); padding:26px; border-radius:22px; color:#fff; text-align:center; }
-.profilePhoto { width:130px; height:130px; border-radius:50%; object-fit:cover; border:5px solid #fff; background:#fff; margin:0 auto 12px auto; display:block; }
-.payMethodGrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
-.payMethodGrid div { background:#f8fafc; padding:26px 10px; border-radius:18px; text-align:center; cursor:pointer; border:2.5px solid #e2e8f0; font-weight:900; font-size:18px; transition:0.2s; }
-.payMethodGrid div.selected { border-color:#4f46e5; background:#eef2ff; transform:scale(1.02); }
-.bottomNav { position:fixed; bottom:0; left:0; right:0; background:#fff; display:flex; padding:12px 4px 16px 4px; border-top:1px solid #e2e8f0; z-index:100; box-shadow:0 -4px 15px rgba(0,0,0,0.05); }
-.bottomNav div { flex:1; text-align:center; font-size:13px; cursor:pointer; color:#94a3b8; padding:8px; font-weight:800; }
-.bottomNav div.active { color:#4f46e5; }
-.bottomNav div span { font-size:22px; display:block; margin-bottom:2px; }
-.adminOverlay { position:fixed; top:0; left:0; right:0; bottom:0; background:#f8fafc; z-index:999; display:none; padding:16px; overflow-y:auto; }
-.catBtn { background:#fff; border:1.5px solid #e2e8f0; padding:15px 22px; border-radius:50px; font-size:14px; font-weight:800; cursor:pointer; white-space:nowrap; }
-.catBtn.active { background:#4f46e5; color:#fff; border-color:#4f46e5; }
-.jobCard { background:#f8fafc; padding:20px; border-radius:18px; margin:12px 0; border:1px solid #e2e8f0; }
-.jobCard h4 { font-size:18px; }
-.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:14px 0; }
-.grid2 div { background:#f8fafc; padding:22px 10px; border-radius:18px; text-align:center; cursor:pointer; border:2px solid #e2e8f0; font-weight:900; font-size:16px; }
-.grid2 div:active { border-color:#4f46e5; background:#eef2ff; }
-.noLoginBanner { background:linear-gradient(135deg,#dcfce7,#bbf7d0); padding:16px; border-radius:16px; text-align:center; font-weight:800; color:#166534; font-size:15px; margin-bottom:14px; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BD FF Arena - বাংলাদেশ ফ্রি ফায়ার টুর্নামেন্ট</title>
+    <script src="https://tailwindcss.com"></script>
+    <link href="https://cloudflare.com" rel="stylesheet">
+    <style>
+        body { background-color: #0b0e14; color: #ffffff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .gold-gradient { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .card-bg { background-color: #151a23; border: 1px solid #262f3f; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        @keyframes pulse-red {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .live-dot { animation: pulse-red 1.5s infinite; }
+    </style>
 </head>
-<body>
-<div class="top"><div class="logo">GlobalCashRewards<span>MINI APP • NO LOGIN NEEDED</span></div><div class="topBal" id="myBalTop">$ 0.00</div></div>
-<div id="notifyArea"></div>
-<div class="hero"><h1>Earn Money By<br>Doing Small Tasks</h1><p>No Login • No Account • Open App & Start Working. Work = Pay. No Bonus.</p><div style="display:flex;gap:12px;margin-top:18px"><button class="btn btn-white" onclick="goTab('tasks')">🚀 START EARNING</button><button class="btn btn-dark" onclick="goTab('company')">🏢 COMPANY</button></div></div>
-<div class="noLoginBanner" style="margin:0 16px 16px 16px">✅ NO LOGIN NEEDED • NO ACCOUNT NEEDED • JUST ENTER YOUR NAME & PAYMENT INFO WHEN YOU WITHDRAW</div>
-<div class="cards"><div class="card"><h2 id="totalUser">0</h2><p>Total Workers</p></div><div class="card"><h2 id="todayUser">0</h2><p>Joined Today</p></div><div class="card"><h2 id="totalPayReq">0</h2><p>Payment Requests</p></div><div class="card"><h2 id="totalPaid">$ 0</h2><p>Total Paid</p></div></div>
-<div class="tabs"><div class="tab active" onclick="goTab('home',this)">🏠 HOME</div><div class="tab" onclick="goTab('tasks',this)">📋 TASKS</div><div class="tab" onclick="goTab('mytasks',this)">📦 MY TASKS</div><div class="tab" onclick="goTab('proof',this)">📸 PROOF</div><div class="tab" onclick="goTab('company',this)">🏢 COMPANY</div><div class="tab" onclick="goTab('leader',this)">🏆 LEADERBOARD</div><div class="tab" onclick="goTab('pay',this)">💸 PAYMENT</div><div class="tab" onclick="goTab('profile',this)">👤 PROFILE</div></div>
-<div id="home" class="box"><h3>👋 Welcome - No Login Needed</h3><p class="desc">You do NOT need to create an account. Just enter your name once, start working. When you withdraw, we will ask your payment info.</p><input id="guestName" placeholder="Enter Your Name - Example: Rahim Uddin"><input id="guestEmail" placeholder="Enter Your Email For Payment - Example: rahim@gmail.com"><button class="btn btn-primary" onclick="saveGuest()">💾 SAVE MY NAME - START WORKING</button><p class="small" id="guestMsg" style="text-align:center;margin-top:8px;color:#16a34a;font-weight:800"></p><h3 style="margin-top:20px">Earn Methods - TimeBucks Style</h3><div class="grid2"><div onclick="goTab('tasks')">📊<br>Surveys</div><div onclick="goTab('tasks')">🎬<br>Watch Videos</div><div onclick="goTab('tasks')">🖱️<br>Click Ads</div><div onclick="goTab('tasks')">📱<br>App Install</div><div onclick="goTab('tasks')">🎮<br>Play Games</div><div onclick="goTab('tasks')">❤️<br>Social Tasks</div><div onclick="goTab('tasks')">📝<br>Sign-up Tasks</div><div onclick="goTab('tasks')">🔎<br>Search Tasks</div></div><button class="btn btn-green" onclick="goTab('tasks')">🚀 BROWSE ALL TASKS</button><h3 style="margin-top:18px">Payment Proof - Real</h3><div id="proofList"></div></div>
-<div id="tasks" class="box" style="display:none"><h3>📋 All Tasks - No Login Needed</h3><p class="desc">Choose category, take task, complete it, upload proof, get paid.</p><div style="display:flex;gap:8px;overflow-x:auto;padding:6px 0"><button class="catBtn active" onclick="filterJobs('All',this)">ALL</button><button class="catBtn" onclick="filterJobs('Survey',this)">📊 SURVEY</button><button class="catBtn" onclick="filterJobs('Video',this)">🎬 VIDEO</button><button class="catBtn" onclick="filterJobs('Click',this)">🖱️ CLICK</button><button class="catBtn" onclick="filterJobs('App',this)">📱 APP</button><button class="catBtn" onclick="filterJobs('Game',this)">🎮 GAME</button><button class="catBtn" onclick="filterJobs('Social',this)">❤️ SOCIAL</button><button class="catBtn" onclick="filterJobs('Data',this)">⌨️ DATA</button><button class="catBtn" onclick="filterJobs('SignUp',this)">📝 SIGN-UP</button><button class="catBtn" onclick="filterJobs('Search',this)">🔎 SEARCH</button></div><div id="jobsList"></div><h3 style="margin-top:16px">Survey Walls</h3><div class="task"><div><b>CPX Research</b><br><span class="small">$0.20 - $1.50 Per Survey</span></div><button class="smallBtn" onclick="openOffer('cpx')">START</button></div><div class="task"><div><b>TheoremReach</b><br><span class="small">$0.30 - $2.00 Per Survey</span></div><button class="smallBtn" onclick="openOffer('theorem')">START</button></div><div class="task"><div><b>AdGate Media</b><br><span class="small">$0.50 - $3.00 Apps + Games</span></div><button class="smallBtn" onclick="openOffer('adgate')">START</button></div><div class="task"><div><b>OfferToro</b><br><span class="small">$0.40 - $2.50 Offers</span></div><button class="smallBtn" onclick="openOffer('offertoro')">START</button></div></div>
-<div id="mytasks" class="box" style="display:none"><h3>📦 My Tasks</h3><div id="myJobsList"></div></div>
-<div id="proof" class="box" style="display:none"><h3>📸 Submit Task Proof</h3><p class="desc">After completing task, take screenshot and upload. Admin will approve and add money to your balance.</p><input id="proofName" placeholder="Your Name - For Proof"><select id="proofSurvey"><option>Survey Task</option><option>Video Watch Task</option><option>Click Ad Task</option><option>App Install Task</option><option>Game Task</option><option>Social Task</option><option>Data Entry Task</option><option>Sign-up Task</option><option>Search Task</option></select><input id="proofAmount" type="number" placeholder="Amount Example: 0.50"><input type="file" id="proofFile" accept="image/*" onchange="previewProof(event)"><img id="proofPreview" style="width:100%;max-width:320px;border-radius:14px;display:none;margin-top:12px"><button class="btn btn-purple" onclick="submitProof()">📸 SUBMIT PROOF</button><h3 style="margin-top:18px">My Proofs - Status</h3><div id="myProofs"></div></div>
-<div id="company" class="box" style="display:none"><div class="companyBox" style="margin:0;border:none;box-shadow:none;padding:0"><h3>🏢 Company Details</h3><span class="companyBadge">✅ VERIFIED COMPANY • TRUSTED</span><p>GlobalCashRewards is a worldwide micro-task platform like TimeBucks. Companies post small tasks, workers complete them and get paid. We take commission from companies and share it with workers. No investment needed. No login needed. Work and earn.</p><div class="cRow"><span>Company Name</span><b>GlobalCashRewards</b></div><div class="cRow"><span>Founded</span><b>2025 - International</b></div><div class="cRow"><span>Head Office</span><b>Online - Worldwide</b></div><div class="cRow"><span>Business Model</span><b>Micro Tasks + Surveys</b></div><div class="cRow"><span>Total Workers</span><b id="compTotalUser">0</b></div><div class="cRow"><span>Total Paid</span><b id="compTotalPaid">$ 0</b></div><div class="cRow"><span>Jobs Available</span><b id="compJobs">0</b></div><div class="cRow"><span>Minimum Withdraw</span><b>$10.00</b></div><div class="cRow"><span>Bonus System</span><b style="color:#dc2626">NO BONUS - ONLY WORK PAY</b></div><div class="cRow"><span>Login Required?</span><b style="color:#16a34a">NO - NO LOGIN NEEDED</b></div><div class="cRow"><span>Account Needed?</span><b style="color:#16a34a">NO - NO ACCOUNT NEEDED</b></div><div class="cRow"><span>Payment Methods</span><b>Binance / PayPal / Payoneer / bKash</b></div><div class="cRow"><span>Payment Time</span><b>24 - 48 Hours</b></div><div class="cRow"><span>Support</span><b>Telegram - 24 Hours</b></div><div class="cRow"><span>Security</span><b>High Security</b></div></div><button class="btn btn-primary" onclick="goTab('tasks')">🚀 START WORKING NOW</button></div>
-<div id="leader" class="box" style="display:none"><h3>🏆 Top 10 Workers - Real</h3><div id="leaderList"></div></div>
-<div id="pay" class="box" style="display:none"><h3>💸 Withdraw Money - Minimum $10</h3><p class="desc">No login needed. Just enter your name, email and payment address. Money will be deducted instantly and show Pending.</p><input id="pName" placeholder="Your Full Name"><input id="pEmail" placeholder="Your Email"><div class="payMethodGrid"><div id="mBinance" onclick="selectMethod('Binance')">🟡 BINANCE<br><span class="small">Binance Pay ID</span></div><div id="mPayPal" onclick="selectMethod('PayPal')">🔵 PAYPAL<br><span class="small">PayPal Email</span></div><div id="mPayoneer" onclick="selectMethod('Payoneer')">🟣 PAYONEER<br><span class="small">Payoneer Email</span></div><div id="mbKash" onclick="selectMethod('bKash')">🩷 BKASH<br><span class="small">bKash Number</span></div></div><input id="pAmount" type="number" placeholder="Amount - Minimum $10, Example: 15"><input id="pNumber" placeholder="First Select Payment Method Above"><p class="small" id="payHint" style="color:#f59e0b;font-weight:800">Select Method Above, Then Enter Address</p><button class="btn btn-green" onclick="requestPay()">💸 WITHDRAW NOW</button><p class="small" style="color:#dc2626;margin-top:8px">Withdraw Will Deduct Instantly. Cannot Cancel.</p><h3 style="margin-top:20px">My Payment History</h3><div id="myPays"></div><h3 style="margin-top:16px">Who Got Paid - Real</h3><div id="allPaysPublic"></div></div>
-<div id="profile" class="box" style="display:none"><div class="profileCard"><img id="profilePhoto" class="profilePhoto" src="https://via.placeholder.com/130"><h2 id="profName">Guest Worker</h2><p id="profEmail">No Login Needed</p><h1 id="profBal" style="margin-top:8px">$ 0.00</h1><span class="badgeGreen" style="background:#fff;color:#111">NO LOGIN • NO ACCOUNT</span></div><input id="editName" placeholder="Your Name"><input id="editEmail" placeholder="Your Email"><button class="btn btn-primary" onclick="saveGuestFromProfile()">💾 SAVE MY INFO</button><div class="detailRow"><span>Your Balance</span><b id="profEarn">$ 0.00</b></div><div class="detailRow"><span>Total Withdraw</span><b id="profWith">$ 0.00</b></div><div class="detailRow"><span>Login Required</span><b style="color:#16a34a">NO</b></div><div class="detailRow"><span>Account Required</span><b style="color:#16a34a">NO</b></div><button class="btn btn-blue" onclick="alert('Contact Support On Telegram')">💬 CONTACT SUPPORT</button></div>
-<div class="bottomNav"><div class="active" onclick="goTab('home')"> <span>🏠</span>HOME</div><div onclick="goTab('tasks')"> <span>📋</span>TASKS</div><div onclick="goTab('proof')"> <span>📸</span>PROOF</div><div onclick="goTab('pay')"> <span>💸</span>PAYMENT</div><div onclick="goTab('profile')"> <span>👤</span>PROFILE</div></div>
-<div id="adminOverlay" class="adminOverlay"><div style="background:#fff;max-width:440px;margin:50px auto;padding:24px;border-radius:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.1)"><h2>🛡️ Secret Admin Login</h2><input id="adminEmail" placeholder="Admin Email"><input id="adminPass" type="password" placeholder="Admin Password"><button class="btn btn-primary" onclick="checkAdminLogin()">🔐 LOGIN AS ADMIN</button><button class="btn btn-red" onclick="closeAdmin()">❌ CLOSE</button></div><div id="adminPanel" style="display:none"><h2 style="text-align:center">🛡️ Admin Panel - Professional</h2><div class="box"><h3>📊 Live Dashboard</h3><div class="detailRow"><span>Total Workers</span><b id="aTotalUser">0</b></div><div class="detailRow"><span>Joined Today</span><b id="aTodayUser">0</b></div><div class="detailRow"><span>Total Payment Requests</span><b id="aTotalPay">0</b></div><div class="detailRow"><span>Total Paid</span><b id="aTotalPaid">$ 0</b></div><div class="detailRow"><span>Pending Payments</span><b id="aPending">0</b></div><div class="detailRow"><span>Pending Proofs</span><b id="aPendingProof">0</b></div><div class="detailRow"><span>Total Balance</span><b id="aTotalBal">$ 0</b></div></div><div class="box"><h3>📢 Send Notice To All Users</h3><input id="nTitle" placeholder="Title - Example: New Tasks Added!"><textarea id="nMsg" placeholder="Write Message..."></textarea><button class="btn btn-primary" onclick="sendNotify()">📢 SEND NOTICE</button></div><div class="box"><h3>➕ Add New Task</h3><input id="jobTitle" placeholder="Task Title Example: Like Facebook Page"><select id="jobCat"><option>Survey</option><option>Video</option><option>Click</option><option>App</option><option>Game</option><option>Social</option><option>Data</option><option>SignUp</option><option>Search</option></select><input id="jobAmount" type="number" placeholder="Pay Example: 0.50"><textarea id="jobDesc" placeholder="Task Instructions - Step By Step..."></textarea><input id="jobLink" placeholder="Task Link - https://..."><button class="btn btn-purple" onclick="addJob()">➕ ADD TASK</button></div><div class="box"><h3>All Tasks - Admin</h3><div id="adminJobs"></div></div><div class="box"><h3>All Proofs - Approve / Reject</h3><div id="proofListAdmin"></div></div><div class="box"><h3>Change Payment Status</h3><div id="payList"></div></div><div class="box"><h3>All Workers</h3><input id="search" placeholder="Search By Name / Email..." oninput="renderAll()"><div id="memberList"></div></div><div class="box"><button class="btn btn-blue" onclick="exportData()">📥 DOWNLOAD MEMBERS CSV</button><button class="btn btn-red" onclick="closeAdmin()">❌ CLOSE ADMIN</button></div></div></div>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-<script>
-const firebaseConfig = { apiKey: "AIzaSyAgGJl-0jc4qED36RjYjLJ_1-UHVpmmEIE", authDomain: "globalcashrewards-de405.firebaseapp.com", databaseURL: "https://globalcashrewards-de405-default-rtdb.firebaseio.com", projectId: "globalcashrewards-de405", storageBucket: "globalcashrewards-de405.firebasestorage.app", messagingSenderId: "316931015642", appId: "1:316931015642:web:296e8fc5e47b4a8da176e3", measurementId: "G-7P81H9D89T" };
-firebase.initializeApp(firebaseConfig); const db = firebase.database();
-const ADMIN_EMAIL = "badonm153@gmail.com"; const ADMIN_PASS = "PUT_YOUR_PASSWORD_HERE";
-let users={}, pays={}, notifs={}, proofs={}, jobs={}, myJobs={};
-let myName = localStorage.getItem('gcr_name') || '';
-let myEmail = localStorage.getItem('gcr_email') || '';
-let selectedMethod=''; let tempProofImg=''; let currentFilter='All';
-function getMyKey(){ return (myEmail || myName || 'guest').replace(/[^a-zA-Z0-9]/g,'_') || 'guest'; }
-window.addEventListener('load',()=>{ if(location.search.includes('admin=secret')) document.getElementById('adminOverlay').style.display='block'; if(myName) document.getElementById('guestName').value=myName; if(myEmail) document.getElementById('guestEmail').value=myEmail; if(myName) document.getElementById('profName').innerText=myName; });
-function closeAdmin(){ document.getElementById('adminOverlay').style.display='none'; }
-function checkAdminLogin(){ let e=document.getElementById('adminEmail').value.trim(); let p=document.getElementById('adminPass').value.trim(); if(e===ADMIN_EMAIL && p===ADMIN_PASS){ document.querySelector('#adminOverlay > div').style.display='none'; document.getElementById('adminPanel').style.display='block'; alert('Welcome Admin'); renderAll(); } else alert('Wrong Email or Password'); }
-function goTab(id,el){ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); if(el) el.classList.add('active'); let all=['home','tasks','mytasks','proof','company','leader','pay','profile']; all.forEach(x=>{let d=document.getElementById(x); if(d) d.style.display='none';}); let s=document.getElementById(id); if(s) s.style.display='block'; window.scrollTo(0,0); document.querySelectorAll('.bottomNav div').forEach(d=>d.classList.remove('active')); }
-function saveGuest(){ let n=document.getElementById('guestName').value.trim(); let e=document.getElementById('guestEmail').value.trim().toLowerCase(); if(!n||n.length<3){alert('Enter Your Name - Minimum 3 Characters');return;} if(e && !e.includes('@')){alert('Enter Valid Email');return;} myName=n; if(e) myEmail=e; localStorage.setItem('gcr_name',n); if(e) localStorage.setItem('gcr_email',e); let key=getMyKey(); if(!users[key]){ db.ref('users/'+key).set({name:n,email:e||'No Email',balance:0,date:new Date().toLocaleDateString('en-US'),time:Date.now()}); } document.getElementById('guestMsg').innerText='Saved! Welcome '+n+' - You Can Start Working Now, No Login Needed!'; document.getElementById('profName').innerText=n; renderAll(); }
-function saveGuestFromProfile(){ let n=document.getElementById('editName').value.trim(); let e=document.getElementById('editEmail').value.trim().toLowerCase(); if(!n){alert('Enter Name');return;} myName=n; if(e) myEmail=e; localStorage.setItem('gcr_name',n); if(e) localStorage.setItem('gcr_email',e); alert('Saved! No Login Needed'); renderAll(); }
-function filterJobs(cat,el){ currentFilter=cat; document.querySelectorAll('.catBtn').forEach(b=>b.classList.remove('active')); if(el) el.classList.add('active'); renderAll(); }
-function takeJob(id){ if(!myName){alert('Please Enter Your Name First On Home Page'); goTab('home'); return;} let j=jobs[id]; db.ref('myJobs').push({jobId:id,title:j.title,cat:j.cat,amount:j.amount,email:myEmail||'No Email',name:myName,status:'Taken',date:new Date().toLocaleDateString('en-US')}); if(j.link) window.open(j.link,'_blank'); alert('Task Taken! Complete It And Upload Proof'); goTab('mytasks'); }
-function openOffer(type){ let links={cpx:'https://offers.cpx-research.com',theorem:'https://theoremreach.com',adgate:'https://adgatemedia.com',offertoro:'https://offertoro.com'}; window.open(links[type],'_blank'); }
-function addJob(){ let t=document.getElementById('jobTitle').value; let c=document.getElementById('jobCat').value; let a=Number(document.getElementById('jobAmount').value); let d=document.getElementById('jobDesc').value; let l=document.getElementById('jobLink').value; if(!t||!a){alert('Enter Title + Amount');return;} db.ref('jobs').push({title:t,cat:c,amount:a,desc:d,link:l,time:Date.now(),status:'Active'}); alert('Task Added Successfully!'); document.getElementById('jobTitle').value=''; }
-function deleteJob(id){ if(confirm('Delete This Task?')) db.ref('jobs/'+id).remove(); }
-function previewProof(e){ let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(ev){ tempProofImg=ev.target.result; document.getElementById('proofPreview').src=tempProofImg; document.getElementById('proofPreview').style.display='block'; }; r.readAsDataURL(f); }
-function submitProof(){ let pn=document.getElementById('proofName').value.trim() || myName; if(!pn){alert('Enter Your Name First');return;} let s=document.getElementById('proofSurvey').value; let amt=Number(document.getElementById('proofAmount').value); if(!amt||amt<=0){alert('Enter Valid Amount');return;} if(!tempProofImg){alert('Please Upload Screenshot First');return;} db.ref('proofs').push({name:pn,email:myEmail||'No Email',survey:s,amount:amt,img:tempProofImg,status:'Pending',date:new Date().toLocaleDateString('en-US'),time:Date.now()}); alert('Proof Submitted! Admin Will Check And Approve.'); document.getElementById('proofAmount').value=''; tempProofImg=''; document.getElementById('proofPreview').style.display='none'; }
-function approveProof(id,amt,email){ let uk=(email||'guest').replace(/[^a-zA-Z0-9]/g,'_'); let foundKey=Object.keys(users).find(k=> users[k].email===email || users[k].name===email); let useKey=foundKey||uk; if(users[useKey]) db.ref('users/'+useKey+'/balance').set((users[useKey].balance||0)+Number(amt)); else { db.ref('users/'+uk).set({name:email,balance:Number(amt),email:email,date:new Date().toLocaleDateString('en-US')}); } db.ref('proofs/'+id+'/status').set('Approved'); alert('Approved! $'+amt+' Added - Work Pay Only'); }
-function rejectProof(id){ db.ref('proofs/'+id+'/status').set('Rejected'); alert('Proof Rejected'); }
-function selectMethod(m){ selectedMethod=m; document.querySelectorAll('.payMethodGrid div').forEach(d=>d.classList.remove('selected')); let map={'Binance':'mBinance','PayPal':'mPayPal','Payoneer':'mPayoneer','bKash':'mbKash'}; document.getElementById(map[m]).classList.add('selected'); document.getElementById('pNumber').placeholder='Enter Your '+m+' Address'; document.getElementById('payHint').innerText='Selected: '+m+' - Enter Your '+m+' Address'; }
-function requestPay(){ let pn=document.getElementById('pName').value.trim() || myName; let pe=document.getElementById('pEmail').value.trim() || myEmail; let a=Number(document.getElementById('pAmount').value); let num=document.getElementById('pNumber').value.trim(); if(!pn){alert('Enter Your Name');return;} if(!selectedMethod){alert('First Select Payment Method');return;} if(!a||isNaN(a)){alert('Enter Valid Amount');return;} if(a<10){alert('Minimum Withdraw Is $10.00');return;} if(!num||num.length<5){alert('Enter Valid Address');return;} myName=pn; if(pe) myEmail=pe; localStorage.setItem('gcr_name',pn); if(pe) localStorage.setItem('gcr_email',pe); let key=getMyKey(); let me=users[key]; let bal=me? (me.balance||0) : 0; if(bal<a){alert('Not Enough Balance. Your Balance: $'+bal.toFixed(2));return;} let nb=Number((bal-a).toFixed(2)); db.ref('users/'+key+'/balance').set(nb); if(!me) db.ref('users/'+key).set({name:pn,email:pe||'No Email',balance:nb,date:new Date().toLocaleDateString('en-US')}); db.ref('pays').push({name:pn,email:pe||'No Email',amount:a,method:selectedMethod,number:num,status:'Pending',time:Date.now(),date:new Date().toLocaleDateString('en-US')}); alert('Withdraw Success! $'+a+' Deducted. Status: Pending. New Balance: $'+nb.toFixed(2)); document.getElementById('pAmount').value=''; document.getElementById('pNumber').value=''; }
-function sendNotify(){ let t=document.getElementById('nTitle').value; let m=document.getElementById('nMsg').value; if(!t||!m){alert('Enter Title + Message');return;} db.ref('notifs').push({title:t,msg:m,time:new Date().toLocaleString('en-US')}); alert('Notice Sent To All Users!'); }
-function addBalance(k,a){ db.ref('users/'+k+'/balance').set((users[k].balance||0)+a); }
-function setPayStatus(id,st){ if(st==='Rejected'){let p=pays[id]; if(p){let uk=(p.email||'guest').replace(/[^a-zA-Z0-9]/g,'_'); let fk=Object.keys(users).find(k=> users[k].email===p.email); let useKey=fk||uk; if(users[useKey]) db.ref('users/'+useKey+'/balance').set((users[useKey].balance||0)+Number(p.amount));}} db.ref('pays/'+id+'/status').set(st); alert('Payment Status: '+st); }
-function exportData(){ let csv='Name,Email,Balance,Date\n'; Object.values(users).forEach(u=>{csv+=(u.name+','+u.email+','+(u.balance||0)+','+(u.date||'')+'\n');}); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv])); a.download='members.csv'; a.click(); }
-db.ref('users').on('value',s=>{users=s.val()||{}; renderAll();});
-db.ref('pays').on('value',s=>{pays=s.val()||{}; renderAll();});
-db.ref('proofs').on('value',s=>{proofs=s.val()||{}; renderAll();});
-db.ref('jobs').on('value',s=>{jobs=s.val()||{}; renderAll();});
-db.ref('myJobs').on('value',s=>{myJobs=s.val()||{}; renderAll();});
-db.ref('notifs').on('value',s=>{notifs=s.val()||{}; let a=Object.values(notifs); let l=a[a.length-1]; if(l) document.getElementById('notifyArea').innerHTML='<div style="background:#dcfce7;margin:16px;padding:16px;border-radius:16px"><b>📢 '+l.title+'</b><p>'+l.msg+'</p></div>'; renderAll();});
-function renderAll(){
-  let uArr=Object.entries(users); let pArr=Object.entries(pays); let prArr=Object.entries(proofs); let jArr=Object.entries(jobs); let mjArr=Object.entries(myJobs); let today=new Date().toLocaleDateString('en-US');
-  document.getElementById('totalUser').innerText=uArr.length; document.getElementById('compTotalUser').innerText=uArr.length;
-  document.getElementById('todayUser').innerText=uArr.filter(([k,v])=>v.date===today).length; document.getElementById('totalPayReq').innerText=pArr.length;
-  let totalPaid=pArr.filter(([k,v])=>v.status==='Approved').reduce((s,[k,v])=>s+Number(v.amount),0);
-  document.getElementById('totalPaid').innerText='$ '+totalPaid.toFixed(2); document.getElementById('compTotalPaid').innerText='$ '+totalPaid.toFixed(2);
-  document.getElementById('compJobs').innerText=jArr.length;
-  if(document.getElementById('aTotalUser')){ document.getElementById('aTotalUser').innerText=uArr.length; document.getElementById('aTodayUser').innerText=uArr.filter(([k,v])=>v.date===today).length; document.getElementById('aTotalPay').innerText=pArr.length; document.getElementById('aTotalPaid').innerText='$ '+totalPaid.toFixed(2); document.getElementById('aPending').innerText=pArr.filter(([k,v])=>v.status==='Pending').length; document.getElementById('aPendingProof').innerText=prArr.filter(([k,v])=>v.status==='Pending').length; document.getElementById('aTotalBal').innerText='$ '+uArr.reduce((s,[k,v])=>s+Number(v.balance||0),0).toFixed(2); }
-  let me=users[getMyKey()];
-  if(me){ document.getElementById('myBalTop').innerText='$ '+Number(me.balance||0).toFixed(2); document.getElementById('profName').innerText=me.name; document.getElementById('profEmail').innerText=me.email||'No Login Needed'; document.getElementById('profBal').innerText='$ '+Number(me.balance||0).toFixed(2); document.getElementById('profEarn').innerText='$ '+Number(me.balance||0).toFixed(2); }
-  else if(myName){ document.getElementById('profName').innerText=myName; }
-  let sorted=[...uArr].sort((a,b)=>(b[1].balance||0)-(a[1].balance||0));
-  document.getElementById('leaderList').innerHTML=sorted.slice(0,10).map(([k,v],i)=>{return '<div class="member"><div><b>'+(i+1)+'. '+v.name+'</b><br><span class="small">'+(v.email||'')+'</span></div><b style="color:#4f46e5">$ '+Number(v.balance||0).toFixed(2)+'</b></div>';}).join('')||'<p class="small">No Workers Yet - Be The First</p>';
-  let filteredJobs=jArr.filter(([id,j])=> currentFilter==='All' || j.cat===currentFilter);
-  document.getElementById('jobsList').innerHTML=filteredJobs.map(([id,j])=>{ return '<div class="jobCard"><h4>'+j.title+'</h4><div class="small">Category: '+j.cat+' | Pay: $'+j.amount+'</div><p style="font-size:14px;color:#475569;margin-top:6px">'+(j.desc||'Follow Instructions Carefully And Upload Proof')+'</p><div style="display:flex;gap:10px;margin-top:14px"><button class="smallBtn green" onclick="takeJob(\''+id+'\')">TAKE TASK - $'+j.amount+'</button>'+(j.link?'<button class="smallBtn blue" onclick="window.open(\''+j.link+'\',\'_blank\')">OPEN LINK</button>':'')+'</div></div>'; }).join('')||'<p class="small">No Tasks Yet - Admin Will Add Tasks</p><div class="jobCard"><h4>Demo: Like Facebook Page - $0.10</h4><p class="small">Category: Social | Pay: $0.10</p><button class="smallBtn green" onclick="goTab(\'proof\')">UPLOAD PROOF</button></div><div class="jobCard"><h4>Demo: Watch YouTube Video 1 Min - $0.05</h4><p class="small">Category: Video | Pay: $0.05</p><button class="smallBtn green" onclick="goTab(\'proof\')">UPLOAD PROOF</button></div><div class="jobCard"><h4>Demo: Sign-up On Website - $0.50</h4><p class="small">Category: SignUp | Pay: $0.50</p><button class="smallBtn green" onclick="goTab(\'proof\')">UPLOAD PROOF</button></div>';
-  document.getElementById('myJobsList').innerHTML=mjArr.filter(([id,j])=> j.name===myName || j.email===myEmail).map(([id,j])=>{ return '<div class="jobCard"><h4>'+j.title+'</h4><div class="small">'+j.cat+' | $'+j.amount+' | '+j.status+'</div><button class="smallBtn purple" onclick="goTab(\'proof\')">UPLOAD PROOF</button></div>'; }).join('')||'<p class="small">You Have Not Taken Any Task Yet. Go To TASKS Tab.</p>';
-  let q=(document.getElementById('search')?document.getElementById('search').value:'').toLowerCase();
-  let filtered=uArr.filter(([k,v])=>(v.name+' '+(v.email||'')).toLowerCase().includes(q));
-  document.getElementById('memberList').innerHTML=filtered.map(([k,v])=>{return '<div class="member"><div><b>'+v.name+'</b><br><span class="small">'+(v.email||'')+' | '+(v.date||'-')+'</span><br><span class="badge">Balance: $ '+Number(v.balance||0).toFixed(2)+'</span></div><div style="display:flex;flex-direction:column;gap:8px"><button class="smallBtn" onclick="addBalance(\''+k+'\',0.50)">+ $0.50</button><button class="smallBtn blue" onclick="addBalance(\''+k+'\',1)">+ $1.00</button></div></div>';}).join('')||'<p class="small">No Workers Yet</p>';
-  document.getElementById('payList').innerHTML=pArr.map(([id,p])=>{return '<div class="member"><div><b>'+p.name+' - $ '+p.amount+' - '+p.status+'</b><br><span class="small">'+p.method+' - '+p.number+' | '+p.email+'</span></div><div style="display:flex;flex-direction:column;gap:8px"><button class="smallBtn green" onclick="setPayStatus(\''+id+'\',\'Approved\')">PAID</button><button class="smallBtn red" onclick="setPayStatus(\''+id+'\',\'Rejected\')">REJECT + REFUND</button></div></div>';}).join('')||'<p class="small">No Payment Requests</p>';
-  document.getElementById('myPays').innerHTML=pArr.filter(([id,p])=> p.email===myEmail || p.name===myName).map(([id,p])=>{return '<div class="member"><div><b>$ '+p.amount+' - '+p.method+' - '+p.status+'</b><br><span class="small">'+p.number+'</span></div></div>';}).join('')||'<p class="small">You Have No Requests Yet - Minimum $10</p>';
-  document.getElementById('allPaysPublic').innerHTML=pArr.filter(([id,p])=>p.status==='Approved').slice(0,8).map(([id,p])=>{return '<div class="member"><div><b>'+p.name+' Got $ '+p.amount+'</b><br><span class="small">'+p.method+' - Paid</span></div></div>';}).join('')||'<p class="small">No One Got Payment Yet</p>';
-  document.getElementById('proofList').innerHTML=pArr.filter(([id,p])=>p.status==='Approved').slice(0,5).map(([id,p])=>{return '<div class="member"><div><b>'+p.name+' Got $ '+p.amount+'</b></div></div>';}).join('')||'<p class="small">First Payment Proof Will Show Here</p>';
-  document.getElementById('myProofs').innerHTML=prArr.filter(([id,p])=> p.email===myEmail || p.name===myName).map(([id,p])=>{return '<div class="member"><div><b>'+p.survey+' - $ '+p.amount+' - '+p.status+'</b></div><img src="'+p.img+'" style="width:80px;height:80px;object-fit:cover;border-radius:10px"></div>';}).join('')||'<p class="small">No Proofs Yet</p>';
-  document.getElementById('proofListAdmin').innerHTML=prArr.map(([id,p])=>{return '<div class="member"><div><b>'+p.name+' - '+p.survey+' - $ '+p.amount+' - '+p.status+'</b><br><span class="small">'+(p.email||'')+' | '+(p.date||'')+'</span><br><img src="'+p.img+'" style="width:150px;border-radius:10px;margin-top:8px"></div><div style="display:flex;flex-direction:column;gap:8px"><button class="smallBtn green" onclick="approveProof(\''+id+'\','+p.amount+',\''+(p.email||p.name)+'\')">APPROVE + $'+p.amount+'</button><button class="smallBtn red" onclick="rejectProof(\''+id+'\')">REJECT</button></div></div>';}).join('')||'<p class="small">No Proofs Yet</p>';
-  document.getElementById('adminJobs').innerHTML=jArr.map(([id,j])=>{return '<div class="member"><div><b>'+j.title+' - $'+j.amount+' - '+j.cat+'</b><br><span class="small">'+(j.desc||'')+'</span></div><button class="smallBtn red" onclick="deleteJob(\''+id+'\')">DELETE</button></div>';}).join('')||'<p class="small">No Tasks - Add Task Above</p>';
-  if(myEmail || myName){ let myPaid=pArr.filter(([id,p])=>p.email===myEmail || p.name===myName).filter(([id,p])=>p.status==='Approved').reduce((s,[k,v])=>s+Number(v.amount),0); let el=document.getElementById('profWith'); if(el) el.innerText='$ '+myPaid.toFixed(2); }
-}
-</script>
+<body class="pb-24">
+
+    <!-- Top Navbar -->
+    <nav class="sticky top-0 z-50 bg-[#111620]/95 backdrop-blur border-b border-gray-800 px-4 py-3 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <div onclick="openAdminNoticeModal()" title="Admin Notice Control" class="cursor-pointer w-9 h-9 rounded-xl gold-gradient flex items-center justify-center text-black font-black text-lg">
+                BD
+            </div>
+            <div>
+                <span class="font-extrabold text-base tracking-wide text-amber-500 block leading-none">FF ARENA BD</span>
+                <span class="text-[10px] text-gray-400">🇧🇩 Bangladesh Server</span>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2">
+            <button onclick="openChatModal()" class="relative bg-gray-800 border border-gray-700 p-2 rounded-full text-amber-400">
+                <i class="fas fa-comment-dots text-sm"></i>
+                <span class="absolute top-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border border-black"></span>
+            </button>
+            <button onclick="openWalletModal('add')" class="bg-gray-800/90 border border-amber-500/50 px-3 py-1.5 rounded-full flex items-center space-x-2 text-sm shadow">
+                <i class="fas fa-wallet text-amber-400"></i>
+                <span id="userBalance" class="font-bold text-amber-400">৳ 100</span>
+                <span class="bg-amber-500 text-black text-xs w-5 h-5 flex items-center justify-center rounded-full font-black">+</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Live Notice Board (Dynamic) -->
+    <div class="bg-gradient-to-r from-red-950/80 via-[#1a1215] to-amber-950/60 border-b border-amber-500/30 px-4 py-2.5 flex items-center justify-between">
+        <div class="flex items-center space-x-2 overflow-hidden w-full">
+            <span class="flex items-center space-x-1 bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded uppercase shrink-0">
+                <span class="w-1.5 h-1.5 bg-white rounded-full live-dot"></span>
+                <span>LIVE NOTICE</span>
+            </span>
+            <marquee id="liveNoticeText" scrollamount="4" class="text-xs font-semibold text-amber-200">
+                🔥 স্বাগতম BD FF ARENA-তে! আজ রাত ৯টার স্কোয়াড ম্যাচের রেজিস্ট্রেশন চলছে। যেকোনো প্রয়োজনে নিচের 'লাইভ চ্যাট' বাটনে মেসেজ দিন।
+            </marquee>
+        </div>
+        <button onclick="openAdminNoticeModal()" class="ml-2 text-[10px] bg-gray-800 hover:bg-gray-700 text-amber-400 px-2 py-1 rounded border border-amber-500/30 shrink-0">
+            <i class="fas fa-edit"></i> Edit
+        </button>
+    </div>
+
+    <!-- Hero Banner -->
+    <div class="p-4">
+        <div class="rounded-2xl p-5 gold-gradient text-black shadow-lg relative overflow-hidden">
+            <span class="bg-black text-amber-400 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase">🇧🇩 BD Pro League</span>
+            <h1 class="text-xl font-black mt-2">বাংলাদেশ ফ্রি ফায়ার চ্যাম্পিয়নশিপ</h1>
+            <p class="text-xs font-semibold mt-1 opacity-90">প্রতি কিলে ৳১০ টাকা + Booyah বোনাস! পেমেন্ট বিকাশ ও নগদে।</p>
+            <div class="mt-4 flex items-center justify-between bg-black/15 p-3 rounded-xl">
+                <div>
+                    <p class="text-[11px] uppercase font-bold opacity-80">সাপ্তাহিক মেগা প্রাইজ</p>
+                    <p class="text-xl font-black">৳ ১০,০০০ টাকা</p>
+                </div>
+                <button onclick="openWalletModal('withdraw')" class="bg-black text-amber-400 px-3.5 py-2 rounded-xl font-bold text-xs shadow">
+                    টাকা তুলুন (Withdraw)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div class="px-4 flex space-x-2 overflow-x-auto no-scrollbar pb-2">
+        <button onclick="filterMatches('all', this)" class="tab-btn bg-amber-500 text-black font-bold px-4 py-2 rounded-xl text-xs whitespace-nowrap">সব ম্যাচ (All)</button>
+        <button onclick="filterMatches('solo', this)" class="tab-btn bg-gray-800 text-gray-300 font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap">Solo (সোলো)</button>
+        <button onclick="filterMatches('duo', this)" class="tab-btn bg-gray-800 text-gray-300 font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap">Duo (ডুও)</button>
+        <button onclick="filterMatches('squad', this)" class="tab-btn bg-gray-800 text-gray-300 font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap">Squad (স্কোয়াড)</button>
+        <button onclick="filterMatches('craftland', this)" class="tab-btn bg-gray-800 text-gray-300 font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap">Craftland (4v4v4v4)</button>
+    </div>
+
+    <!-- Matches List -->
+    <div id="matchContainer" class="p-4 space-y-4">
+
+        <!-- 1. SOLO MATCH -->
+        <div class="card-bg rounded-2xl p-4 shadow-md match-card" data-category="solo">
+            <div class="flex justify-between items-start">
+                <div>
+                    <span class="text-[11px] bg-green-600/20 text-green-400 border border-green-500/30 px-2 py-0.5 rounded font-bold">SOLO • Bermuda</span>
+                    <h2 class="text-base font-bold mt-1.5">Daily Solo Survivor #101</h2>
+                    <p class="text-xs text-gray-400 mt-0.5"><i class="far fa-clock text-amber-500 mr-1"></i> আজ দুপুর ০২:০০ PM (BD Time)</p>
+                </div>
+                <span class="bg-gray-800 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-gray-700">৩৮/৪৮ জন</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 my-3.5 bg-[#0b0e14] p-3 rounded-xl text-center border border-gray-800/80">
+                <div>
+                    <p class="text-[11px] text-gray-400">এন্ট্রি ফি</p>
+                    <p class="font-extrabold text-amber-400 text-sm">৳ ২০</p>
+                </div>
+                <div class="border-x border-gray-800">
+                    <p class="text-[11px] text-gray-400">প্রতি কিল</p>
+                    <p class="font-extrabold text-green-400 text-sm">৳ ১০</p>
+                </div>
+                <div>
+                    <p class="text-[11px] text-gray-400">Booyah (১ম)</p>
+                    <p class="font-extrabold text-white text-sm">৳ ১৫০</p>
+                </div>
+            </div>
+
+            <button onclick="openJoinModal('Daily Solo Survivor #101', 20, 'Solo')" class="w-full gold-gradient text-black font-extrabold py-2.5 rounded-xl text-xs tracking-wide shadow">
+                জয়েন করুন (৳ ২০)
+            </button>
+        </div>
+
+        <!-- 2. DUO MATCH -->
+        <div class="card-bg rounded-2xl p-4 shadow-md match-card" data-category="duo">
+            <div class="flex justify-between items-start">
+                <div>
+                    <span class="text-[11px] bg-blue-600/20 text-blue-400 border border-blue-500/30 px-2 py-0.5 rounded font-bold">DUO • Purgatory</span>
+                    <h2 class="text-base font-bold mt-1.5">Duo Rush Battle #102</h2>
+                    <p class="text-xs text-gray-400 mt-0.5"><i class="far fa-clock text-amber-500 mr-1"></i> আজ বিকাল ০৪:০০ PM (BD Time)</p>
+                </div>
+                <span class="bg-gray-800 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-gray-700">১৯/২৪ টিম</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 my-3.5 bg-[#0b0e14] p-3 rounded-xl text-center border border-gray-800/80">
+                <div>
+                    <p class="text-[11px] text-gray-400">টিম এন্ট্রি ফি</p>
+                    <p class="font-extrabold text-amber-400 text-sm">৳ ৪০</p>
+                </div>
+                <div class="border-x border-gray-800">
+                    <p class="text-[11px] text-gray-400">প্রতি কিল</p>
+                    <p class="font-extrabold text-green-400 text-sm">৳ ১০</p>
+                </div>
+                <div>
+                    <p class="text-[11px] text-gray-400">Booyah (১ম)</p>
+                    <p class="font-extrabold text-white text-sm">৳ ২০০</p>
+                </div>
+            </div>
+
+            <button onclick="openJoinModal('Duo Rush Battle #102', 40, 'Duo')" class="w-full gold-gradient text-black font-extrabold py-2.5 rounded-xl text-xs tracking-wide shadow">
+                টিম জয়েন করুন (৳ ৪০)
+            </button>
+        </div>
+
+        <!-- 3. CRAFTLAND 4-TEAM MATCH -->
+        <div class="card-bg rounded-2xl p-4 shadow-md match-card" data-category="craftland">
+            <div class="flex justify-between items-start">
+                <div>
+                    <span class="text-[11px] bg-purple-600/20 text-purple-400 border border-purple-500/30 px-2 py-0.5 rounded font-bold">CRAFTLAND • 4v4v4v4 (৪ টিম)</span>
+                    <h2 class="text-base font-bold mt-1.5">4-Team Clash Arena #103</h2>
+[12/2, 1:00 AM] نايمول حسن باندن: <p class="text-xs text-gray-400 mt-0.5"><i class="far fa-clock text-amber-500 mr-1"></i> আজ সন্ধ্যা ০৬:০০ PM (BD Time)</p>
+                </div>
+                <span class="bg-gray-800 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-gray-700">৩/৪ টিম</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 my-3.5 bg-[#0b0e14] p-3 rounded-xl text-center border border-gray-800/80">
+                <div>
+                    <p class="text-[11px] text-gray-400">টিম এন্ট্রি ফি</p>
+                    <p class="font-extrabold text-amber-400 text-sm">৳ ৮০</p>
+                </div>
+                <div class="border-x border-gray-800">
+                    <p class="text-[11px] text-gray-400">মোড</p>
+                    <p class="font-extrabold text-purple-400 text-sm">৪ টিম ফাইট</p>
+                </div>
+                <div>
+                    <p class="text-[11px] text-gray-400">উইনার প্রাইজ</p>
+                    <p class="font-extrabold text-green-400 text-sm">৳ ২৫০</p>
+                </div>
+            </div>
+
+            <button onclick="openJoinModal('4-Team Clash Arena #103', 80, 'Craftland Squad')" class="w-full gold-gradient text-black font-extrabold py-2.5 rounded-xl text-xs tracking-wide shadow">
+                স্লট বুক করুন (৳ ৮০)
+            </button>
+        </div>
+
+        <!-- 4. SQUAD FULL MAP MATCH -->
+        <div class="card-bg rounded-2xl p-4 shadow-md match-card" data-category="squad">
+            <div class="flex justify-between items-start">
+                <div>
+                    <span class="text-[11px] bg-red-600/20 text-red-400 border border-red-500/30 px-2 py-0.5 rounded font-bold">SQUAD • Bermuda (১২ টিম)</span>
+                    <h2 class="text-base font-bold mt-1.5">BD Night Squad Cup #104</h2>
+                    <p class="text-xs text-gray-400 mt-0.5"><i class="far fa-clock text-amber-500 mr-1"></i> আজ রাত ০৯:০০ PM (BD Time)</p>
+                </div>
+                <span class="bg-gray-800 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-gray-700">১০/১২ টিম</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 my-3.5 bg-[#0b0e14] p-3 rounded-xl text-center border border-gray-800/80">
+                <div>
+                    <p class="text-[11px] text-gray-400">টিম এন্ট্রি ফি</p>
+                    <p class="font-extrabold text-amber-400 text-sm">৳ ৮০</p>
+                </div>
+                <div class="border-x border-gray-800">
+                    <p class="text-[11px] text-gray-400">প্রতি কিল</p>
+                    <p class="font-extrabold text-green-400 text-sm">৳ ১০</p>
+                </div>
+                <div>
+                    <p class="text-[11px] text-gray-400">Booyah (১ম)</p>
+                    <p class="font-extrabold text-white text-sm">৳ ২০০</p>
+                </div>
+            </div>
+
+            <button onclick="openJoinModal('BD Night Squad Cup #104', 80, 'Squad')" class="w-full gold-gradient text-black font-extrabold py-2.5 rounded-xl text-xs tracking-wide shadow">
+                স্কোয়াড জয়েন করুন (৳ ৮০)
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="fixed bottom-0 w-full bg-[#111620] border-t border-gray-800 flex justify-around py-2.5 text-[11px] text-gray-400 z-40">
+        <button onclick="window.scrollTo(0,0)" class="text-amber-500 flex flex-col items-center">
+            <i class="fas fa-fire text-base mb-1"></i>
+            <span>টুর্নামেন্ট</span>
+        </button>
+        <button onclick="showRoomBox()" class="flex flex-col items-center hover:text-white">
+            <i class="fas fa-key text-base mb-1"></i>
+            <span>Room ID</span>
+        </button>
+        <button onclick="openChatModal()" class="flex flex-col items-center text-green-400">
+            <i class="fas fa-headset text-base mb-1"></i>
+            <span>লাইভ চ্যাট</span>
+        </button>
+        <button onclick="openWalletModal('add')" class="flex flex-col items-center hover:text-white">
+            <i class="fas fa-wallet text-base mb-1"></i>
+            <span>ওয়ালেট</span>
+        </button>
+    </div>
+
+    <!-- Join Match Modal -->
+    <div id="joinModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+        <div class="card-bg rounded-2xl p-5 w-full max-w-md border border-amber-500/30">
+            <h3 id="modalMatchTitle" class="text-base font-bold text-amber-500">ম্যাচে জয়েন করুন</h3>
+            <p id="modalMatchSub" class="text-xs text-gray-400 mt-0.5">সঠিক গেম নেম ও UID দিন</p>
+            
+            <input id="playerName" type="text" placeholder="আপনার গেমের নাম / টিমের নাম" class="w-full mt-3 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
+            <input id="playerUid" type="number" placeholder="Free Fire UID (যেমন: 192837465)" class="w-full mt-2 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
+            
+            <div class="flex space-x-2 mt-4">
+                <button onclick="closeJoinModal()" class="w-1/2 bg-gray-800 py-2.5 rounded-xl text-xs font-bold">বাতিল</button>
+                <button onclick="confirmJoin()" class="w-1/2 gold-gradient text-black py-2.5 rounded-xl text-xs font-extrabold">কনফার্ম করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wallet Modal (Deposit & Withdraw) -->
+    <div id="walletModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+        <div class="card-bg rounded-2xl p-5 w-full max-w-md border border-amber-500/30">
+            <div class="flex justify-between items-center border-b border-gray-800 pb-2">
+                <h3 id="walletTitle" class="text-base font-bold text-amber-500">টাকা অ্যাড করুন (Deposit)</h3>
+                <button onclick="closeWalletModal()" class="text-gray-400 text-lg">&times;</button>
+            </div>
+
+            <!-- Add Money Form -->
+            <div id="addMoneySection" class="mt-3">
+                <div class="bg-[#0b0e14] p-3 rounded-xl text-xs space-y-1 border border-gray-800">
+                    <p class="text-pink-500 font-bold">বিকাশ পার্সোনাল: 017XXXXXXXX</p>
+                    <p class="text-orange-500 font-bold">নগদ পার্সোনাল: 018XXXXXXXX</p>
+                    <p class="text-gray-400 text-[11px]">উপরের নম্বরে Send Money করে নিচে তথ্য দিন:</p>
+                </div>
+                <select id="payMethod" class="w-full mt-2.5 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
+                    <option value="bKash">bKash (বিকাশ)</option>
+                    <option value="Nagad">Nagad (নগদ)</option>
+                </select>
+                <input id="depositAmount" type="number" placeholder="টাকার পরিমাণ (যেমন: 100)" class="w-full mt-2 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
+                <input id="trxId" type="text" placeholder="Transaction ID (TrxID) লিখুন" class="w-full mt-2 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
+                <button onclick="submitDeposit()" class="w-full mt-3 gold-gradient text-black font-extrabold py-2.5 rounded-xl text-xs">সাবমিট করুন</button>
+            </div>
+
+            <!-- Withdraw Form -->
+            <div id="withdrawSection" class="hidden mt-3">
+                <p class="text-xs text-gray-400">সর্বনিম্ন উইথড্র ১০০ টাকা।</p>
+                <select id="withdrawMethod" class="w-full mt-2.5 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
+                    <option value="bKash">bKash (বিকাশ)</option>
+                    <option value="Nagad">Nagad (নগদ)</option>
+                </select>
+                <input id="withdrawNumber" type="number" placeholder="আপনার বিকাশ/নগদ নম্বর দিন" class="w-full mt-2 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
+                <input id="withdrawAmount" type="number" placeholder="কত টাকা তুলবেন (যেমন: 150)" class="w-full mt-2 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
+                <button onclick="submitWithdraw()" class="w-full mt-3 bg-green-500 text-black font-extrabold py-2.5 rounded-xl text-xs">উইথড্র রিকোয়েস্ট পাঠান</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Chat / Support Modal -->
+    <div id="chatModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+        <div class="card-bg rounded-2xl w-full max-w-md border border-amber-500/30 flex flex-col h-[75vh]">
+            <div class="p-4 border-b border-gray-800 flex justify-between items-center bg-[#111620] rounded-t-2xl">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2.5 h-2.5 bg-green-500 rounded-full live-dot"></span>
+                    <h3 class="text-sm font-bold text-white">লাইভ সাপোর্ট ও কমিউনিটি চ্যাট</h3>
+                </div>
+                <button onclick="closeChatModal()" class="text-gray-400 text-xl">&times;</button>
+            </div>
+            
+            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs">
+                <div class="bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl">
+                    <span class="text-[10px] font-bold text-amber-400 block mb-1">👑 Admin (BD FF Arena)</span>
+                    <p class="text-gray-200">আসসালামু আলাইকুম! টুর্নামেন্ট, পেমেন্ট বা রুম আইডি নিয়ে কোনো প্রশ্ন থাকলে এখানে মেসেজ লিখুন।</p>
+                </div>
+            </div>
+
+            <div class="p-3 border-t border-gray-800 flex space-x-2 bg-[#111620] rounded-b-2xl">
+                <input id="chatInput" type="text" placeholder="আপনার মেসেজ লিখুন..." class="flex-1 bg-[#0b0e14] border border-gray-700 rounded-xl px-3 py-2 text-xs text-white">
+[12/2, 1:01 AM] نايمول حسن باندن: <!-- Firebase Realtime SDK -->
+    <script type="module">
+        import { initializeApp } from "https://gstatic.com";
+        import { getDatabase, ref, set, push, onValue } from "https://gstatic.com";
+
+        // এখানে ধাপ ১-এ পাওয়া আপনার Firebase Database URL বসান:
+        const firebaseConfig = {
+            databaseURL: "https://firebaseio.com"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // ১. রিয়েল-টাইম লাইভ নোটিশ লোড (সবার ফোনে অটো আপডেট হবে)
+        onValue(ref(db, 'live_notice'), (snapshot) => {
+            const data = snapshot.val();
+            if (data && data.text) {
+                document.getElementById('liveNoticeText').innerText = "📢 " + data.text;
+            }
+        });
+
+        // ২. অ্যাডমিন লাইভ নোটিশ আপডেট ফাংশন
+        window.updateLiveNotice = function() {
+            const pass = document.getElementById('adminPassInput').value;
+            const text = document.getElementById('newNoticeInput').value.trim();
+            if (pass !== "1234") {
+                alert("ভুল অ্যাডমিন পাসওয়ার্ড!");
+                return;
+            }
+            if (!text) return;
+
+            set(ref(db, 'live_notice'), {
+                text: text,
+                updatedAt: Date.now()
+            }).then(() => {
+                closeAdminNoticeModal();
+                alert("লাইভ নোটিশ এখন বাংলাদেশের সব প্লেয়ারের স্ক্রিনে চলে গেছে!");
+            });
+        };
+
+        // ৩. রিয়েল-টাইম লাইভ চ্যাট লোড
+        onValue(ref(db, 'public_chat'), (snapshot) => {
+            const chatBox = document.getElementById('chatMessages');
+            chatBox.innerHTML = `
+                <div class="bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl">
+                    <span class="text-[10px] font-bold text-amber-400 block mb-1">👑 Admin (BD FF Arena)</span>
+                    <p class="text-gray-200">আসসালামু আলাইকুম! যেকোনো প্রশ্ন বা সমস্যার কথা এখানে লিখুন।</p>
+                </div>`;
+            
+            snapshot.forEach((child) => {
+                const msgData = child.val();
+                const div = document.createElement('div');
+                div.className = msgData.isAdmin 
+                    ? "bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl mr-6" 
+                    : "bg-gray-800 p-3 rounded-xl ml-6 border border-gray-700";
+                div.innerHTML = `<span class="text-[10px] font-bold text-amber-400 block mb-0.5">${msgData.sender}</span><p class="text-white">${msgData.message}</p>`;
+                chatBox.appendChild(div);
+            });
+            chatBox.scrollTop = chatBox.scrollHeight;
+        });
+
+        // ৪. লাইভ চ্যাটে মেসেজ পাঠানো
+        window.sendChatMessage = function() {
+            const input = document.getElementById('chatInput');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            // অ্যাডমিন যদি 'admin:' লিখে মেসেজ দেয় তবে এডমিন ব্যাজ দেখাবে
+            const isAdmin = msg.startsWith("admin:");
+            const cleanMsg = isAdmin ? msg.replace("admin:", "").trim() : msg;
+
+            push(ref(db, 'public_chat'), {
+                sender: isAdmin ? "👑 Admin" : "🎮 Player",
+                message: cleanMsg,
+                isAdmin: isAdmin,
+                time: Date.now()
+            });
+            input.value = "";
+        };
+
+        // ৫. ডিপোজিট রিকোয়েস্ট ডাটাবেসে সেভ করা
+        window.submitDeposit = function() {
+            const method = document.getElementById('payMethod').value;
+            const amt = document.getElementById('depositAmount').value;
+            const trx = document.getElementById('trxId').value;
+            if (!amt || !trx) {
+                alert("টাকার পরিমাণ এবং TrxID দিন!");
+                return;
+            }
+            push(ref(db, 'deposits'), {
+                method: method,
+                amount: amt,
+                trxId: trx,
+                status: "Pending",
+                time: new Date().toLocaleString()
+            }).then(() => {
+                closeWalletModal();
+                alert("আপনার ৳" + amt + " ডিপোজিট রিকোয়েস্ট অ্যাডমিন প্যানেলে জমা হয়েছে!");
+            });
+        };
+    </script>
+
+    <!-- সাধারণ UI বাটন ফাংশন -->
+    <script>
+        let balance = 100;
+        let selectedFee = 0;
+        let joinedMatch = "";
+
+        function filterMatches(category, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => {
+                b.classList.remove('bg-amber-500', 'text-black', 'font-bold');
+                b.classList.add('bg-gray-800', 'text-gray-300');
+            });
+            btn.classList.remove('bg-gray-800', 'text-gray-300');
+            btn.classList.add('bg-amber-500', 'text-black', 'font-bold');
+
+            document.querySelectorAll('.match-card').forEach(card => {
+                card.style.display = (category === 'all' || card.dataset.category === category) ? 'block' : 'none';
+            });
+        }
+
+        function openJoinModal(title, fee, mode) {
+            if (balance < fee) {
+                alert("পর্যাপ্ত ব্যালেন্স নেই! টাকা অ্যাড করুন।");
+                openWalletModal('add');
+                return;
+            }
+            selectedFee = fee;
+            joinedMatch = title;
+            document.getElementById('modalMatchTitle').innerText = title;
+            document.getElementById('modalMatchSub').innerText = mode + " মোড • এন্ট্রি ফি: ৳" + fee;
+            document.getElementById('joinModal').classList.remove('hidden');
+        }
+
+        function closeJoinModal() { document.getElementById('joinModal').classList.add('hidden'); }
+
+        function confirmJoin() {
+            const name = document.getElementById('playerName').value;
+            const uid = document.getElementById('playerUid').value;
+            if (!name || !uid) { alert("গেমের নাম এবং UID দিন!"); return; }
+            balance -= selectedFee;
+            document.getElementById('userBalance').innerText = "৳ " + balance;
+            closeJoinModal();
+            alert("স্লট বুক হয়েছে! ম্যাচের ১০ মিনিট আগে Room ID পাবেন।");
+        }
+
+        function showRoomBox() {
+            alert(joinedMatch ? "ম্যাচ: " + joinedMatch + "\nRoom ID: ম্যাচের ১০ মিনিট আগে দেওয়া হবে।" : "আগে একটি ম্যাচে জয়েন করুন!");
+        }
+
+        function openWalletModal(type) {
+            document.getElementById('walletModal').classList.remove('hidden');
+            document.getElementById('walletTitle').innerText = type === 'add' ? "টাকা অ্যাড করুন (Deposit)" : "টাকা উত্তোলন (Withdraw)";
+            document.getElementById('addMoneySection').classList.toggle('hidden', type !== 'add');
+            document.getElementById('withdrawSection').classList.toggle('hidden', type === 'add');
+        }
+
+        function closeWalletModal() { document.getElementById('walletModal').classList.add('hidden'); }
+        function openChatModal() { document.getElementById('chatModal').classList.remove('hidden'); }
+        function closeChatModal() { document.getElementById('chatModal').classList.add('hidden'); }
+        function openAdminNoticeModal() { document.getElementById('adminNoticeModal').classList.remove('hidden'); }
+        function closeAdminNoticeModal() { document.getElementById('adminNoticeModal').classList.add('hidden'); }
+
+        function submitWithdraw() {
+            const num = document.getElementById('withdrawNumber').value;
+            const amt = parseInt(document.getElementById('withdrawAmount').value);
+            if (!num || !amt || amt < 100 || amt > balance) { alert("সঠিক তথ্য ও ব্যালেন্স দিন!"); return; }
+            balance -= amt;
+            document.getElementById('userBalance').innerText = "৳ " + balance;
+            closeWalletModal();
+            alert("৳" + amt + " উইথড্র রিকোয়েস্ট সফল হয়েছে!");
+        }
+    </script>
 </body>
 </html>
