@@ -1,487 +1,244 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BD FF Arena - বাংলাদেশ ফ্রি ফায়ার টুর্নামেন্ট</title>
-    <script src="https://tailwindcss.com"></script>
-    <link href="https://cloudflare.com" rel="stylesheet">
-    <style>
-        body { background-color: #0b0e14; color: #ffffff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        .gold-gradient { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
-        .card-bg { background-color: #151a23; border: 1px solid #262f3f; }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        @keyframes pulse-red {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
-        .live-dot { animation: pulse-red 1.5s infinite; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BD FF ARENA - Free Fire Tournament</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  body{background:#0b0e14;color:#fff;font-family:'Hind Siliguri',system-ui,sans-serif}
+  .gold{background:linear-gradient(135deg,#fbbf24,#d97706)}
+  .card{background:#151a23;border:1px solid #262f3f}
+  .no-scrollbar::-webkit-scrollbar{display:none}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+  .live-dot{animation:blink 1.4s infinite}
+  input,select{outline:none}
+  input:focus,select:focus{border-color:#f59e0b!important}
+</style>
 </head>
 <body class="pb-24">
 
-    <!-- Top Navbar -->
-    <nav class="sticky top-0 z-50 bg-[#111620]/95 backdrop-blur border-b border-gray-800 px-4 py-3 flex justify-between items-center">
-        <div class="flex items-center space-x-2">
-            <div onclick="openAdminNoticeModal()" title="Admin Notice Control" class="cursor-pointer w-9 h-9 rounded-xl gold-gradient flex items-center justify-center text-black font-black text-lg">
-                BD
-            </div>
-            <div>
-                <span class="font-extrabold text-base tracking-wide text-amber-500 block leading-none">FF ARENA BD</span>
-                <span class="text-[10px] text-gray-400">🇧🇩 Bangladesh Server</span>
-            </div>
-        </div>
-        <div class="flex items-center space-x-2">
-            <button onclick="openChatModal()" class="relative bg-gray-800 border border-gray-700 p-2 rounded-full text-amber-400">
-                <i class="fas fa-comment-dots text-sm"></i>
-                <span class="absolute top-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border border-black"></span>
-            </button>
-            <button onclick="openWalletModal('add')" class="bg-gray-800/90 border border-amber-500/50 px-3 py-1.5 rounded-full flex items-center space-x-2 text-sm shadow">
-                <i class="fas fa-wallet text-amber-400"></i>
-                <span id="userBalance" class="font-bold text-amber-400">৳ 100</span>
-                <span class="bg-amber-500 text-black text-xs w-5 h-5 flex items-center justify-center rounded-full font-black">+</span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Live Notice Board (Dynamic) -->
-    <div class="bg-gradient-to-r from-red-950/80 via-[#1a1215] to-amber-950/60 border-b border-amber-500/30 px-4 py-2.5 flex items-center justify-between">
-        <div class="flex items-center space-x-2 overflow-hidden w-full">
-            <span class="flex items-center space-x-1 bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded uppercase shrink-0">
-                <span class="w-1.5 h-1.5 bg-white rounded-full live-dot"></span>
-                <span>LIVE NOTICE</span>
-            </span>
-            <marquee id="liveNoticeText" scrollamount="4" class="text-xs font-semibold text-amber-200">
-                🔥 স্বাগতম BD FF ARENA-তে! আজ রাত ৯টার স্কোয়াড ম্যাচের রেজিস্ট্রেশন চলছে। যেকোনো প্রয়োজনে নিচের 'লাইভ চ্যাট' বাটনে মেসেজ দিন।
-            </marquee>
-        </div>
-        <button onclick="openAdminNoticeModal()" class="ml-2 text-[10px] bg-gray-800 hover:bg-gray-700 text-amber-400 px-2 py-1 rounded border border-amber-500/30 shrink-0">
-            <i class="fas fa-edit"></i> Edit
-        </button>
+<!-- NAVBAR -->
+<nav class="sticky top-0 z-50 bg-[#111620]/95 backdrop-blur border-b border-gray-800 px-4 py-3 flex justify-between items-center">
+  <div class="flex items-center gap-2">
+    <div onclick="openAdminModal()" class="cursor-pointer w-10 h-10 rounded-xl gold flex items-center justify-center text-black font-black">BD</div>
+    <div>
+      <p class="font-extrabold text-amber-500 leading-none">FF ARENA BD</p>
+      <p class="text-[10px] text-gray-400">🇧🇩 Bangladesh Server • 100% Fair Play</p>
     </div>
+  </div>
+  <div class="flex items-center gap-2">
+    <button onclick="openChat()" class="relative bg-gray-800 border border-gray-700 p-2.5 rounded-full text-amber-400"><i class="fa-solid fa-comment-dots"></i><span class="absolute top-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border border-black"></span></button>
+    <button onclick="openWallet('add')" class="bg-gray-800 border border-amber-500/50 px-3 py-1.5 rounded-full flex items-center gap-2 text-sm">
+      <i class="fa-solid fa-coins text-amber-400"></i>
+      <span id="userBalance" class="font-bold text-amber-400">100 কয়েন</span>
+      <span class="bg-amber-500 text-black text-xs w-5 h-5 flex items-center justify-center rounded-full font-black">+</span>
+    </button>
+  </div>
+</nav>
 
-    <!-- Hero Banner -->
-    <div class="p-4">
-        <div class="rounded-2xl p-5 gold-gradient text-black shadow-lg relative overflow-hidden">
-            <span class="bg-black text-amber-400 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase">🇧🇩 BD Pro League</span>
-            <h1 class="text-xl font-black mt-2">বাংলাদেশ ফ্রি ফায়ার চ্যাম্পিয়নশিপ</h1>
-            <p class="text-xs font-semibold mt-1 opacity-90">প্রতি কিলে ৳১০ টাকা + Booyah বোনাস! পেমেন্ট বিকাশ ও নগদে।</p>
-            <div class="mt-4 flex items-center justify-between bg-black/15 p-3 rounded-xl">
-                <div>
-                    <p class="text-[11px] uppercase font-bold opacity-80">সাপ্তাহিক মেগা প্রাইজ</p>
-                    <p class="text-xl font-black">৳ ১০,০০০ টাকা</p>
-                </div>
-                <button onclick="openWalletModal('withdraw')" class="bg-black text-amber-400 px-3.5 py-2 rounded-xl font-bold text-xs shadow">
-                    টাকা তুলুন (Withdraw)
-                </button>
-            </div>
-        </div>
+<!-- LIVE NOTICE -->
+<div class="bg-red-950/40 border-b border-amber-500/30 px-4 py-2.5 flex items-center gap-2">
+  <span class="flex items-center gap-1 bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded shrink-0"><span class="w-1.5 h-1.5 bg-white rounded-full live-dot"></span>LIVE</span>
+  <marquee id="liveNoticeText" scrollamount="4" class="text-xs font-semibold text-amber-200">🔥 স্বাগতম BD FF ARENA-তে! আজ রাত ৯টার স্কোয়াড ম্যাচের রেজিস্ট্রেশন চলছে।</marquee>
+  <button onclick="openAdminModal()" class="text-[10px] bg-gray-800 text-amber-400 px-2 py-1 rounded border border-amber-500/30 shrink-0"><i class="fa-solid fa-pen"></i> Edit</button>
+</div>
+
+<!-- HERO -->
+<div class="p-4">
+  <div class="rounded-2xl p-5 gold text-black relative overflow-hidden">
+    <span class="bg-black text-amber-400 text-[11px] font-bold px-2.5 py-1 rounded-full">🇧🇩 BD PRO LEAGUE</span>
+    <h1 class="text-[22px] font-black mt-2 leading-tight">বাংলাদেশ ফ্রি ফায়ার<br>চ্যাম্পিয়নশিপ</h1>
+    <p class="text-xs font-semibold mt-1 opacity-90">প্রতি কিলে ১০ কয়েন + Booyah বোনাস! ১০০% ফেয়ার রুম।</p>
+    <div class="mt-4 flex items-center justify-between bg-black/15 p-3 rounded-xl">
+      <div><p class="text-[11px] uppercase font-bold opacity-80">সাপ্তাহিক মেগা প্রাইজ</p><p class="text-xl font-black">১০,০০০ কয়েন</p></div>
+      <button onclick="openWallet('withdraw')" class="bg-black text-amber-400 px-3.5 py-2 rounded-xl font-bold text-xs">রিওয়ার্ড দেখুন</button>
     </div>
+  </div>
+</div>
 
-    <!-- Category Filter Tabs -->
-    <div class="px-4 flex space-x-2 overflow-x-auto no-scrollbar pb-2">
-        <button onclick="filterMatches('all', this)" class="tab-btn bg-amber-500 text-black font-bold px-4 py-2 rounded-xl text-xs whitespace-nowrap">সব ম্যাচ (All)</button>
-        <button onclick="filterMatches('solo', this)" class="tab-btn bg-gray-800 text-gray-300 font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap">Solo (সোলো)</button>
-        <button onclick="filterMatches('duo', this)" class="tab-btn bg-gray-800 text-gray-300 font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap">Duo (ডুও)</button>
-        <button onclick="filterMatches('squad', this)" class="tab-btn bg-gray-800 text-gray-300 font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap">Squad (স্কোয়াড)</button>
-        <button onclick="filterMatches('craftland', this)" class="tab-btn bg-gray-800 text-gray-300 font-semibold px-4 py-2 rounded-xl text-xs whitespace-nowrap">Craftland (4v4v4v4)</button>
+<!-- TABS -->
+<div class="px-4 flex gap-2 overflow-x-auto no-scrollbar pb-2">
+  <button onclick="filterMatches('all',this)" class="tab-btn bg-amber-500 text-black font-bold px-4 py-2 rounded-xl text-xs whitespace-nowrap">সব ম্যাচ</button>
+  <button onclick="filterMatches('solo',this)" class="tab-btn bg-gray-800 text-gray-300 px-4 py-2 rounded-xl text-xs whitespace-nowrap">Solo</button>
+  <button onclick="filterMatches('duo',this)" class="tab-btn bg-gray-800 text-gray-300 px-4 py-2 rounded-xl text-xs whitespace-nowrap">Duo</button>
+  <button onclick="filterMatches('squad',this)" class="tab-btn bg-gray-800 text-gray-300 px-4 py-2 rounded-xl text-xs whitespace-nowrap">Squad</button>
+  <button onclick="filterMatches('craftland',this)" class="tab-btn bg-gray-800 text-gray-300 px-4 py-2 rounded-xl text-xs whitespace-nowrap">Craftland 4v4v4v4</button>
+</div>
+
+<!-- MATCHES -->
+<div id="matchContainer" class="p-4 space-y-4">
+  <!-- SOLO -->
+  <div class="card rounded-2xl p-4 match-card" data-category="solo">
+    <div class="flex justify-between items-start">
+      <div><span class="text-[11px] bg-green-600/20 text-green-400 border border-green-500/30 px-2 py-0.5 rounded font-bold">SOLO • Bermuda</span><h2 class="font-bold mt-1.5">Daily Solo Survivor #101</h2><p class="text-xs text-gray-400 mt-0.5"><i class="fa-regular fa-clock text-amber-500"></i> আজ দুপুর ০২:০০ PM</p></div>
+      <span class="bg-gray-800 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg">৩৮/৪৮ জন</span>
     </div>
-
-    <!-- Matches List -->
-    <div id="matchContainer" class="p-4 space-y-4">
-
-        <!-- 1. SOLO MATCH -->
-        <div class="card-bg rounded-2xl p-4 shadow-md match-card" data-category="solo">
-            <div class="flex justify-between items-start">
-                <div>
-                    <span class="text-[11px] bg-green-600/20 text-green-400 border border-green-500/30 px-2 py-0.5 rounded font-bold">SOLO • Bermuda</span>
-                    <h2 class="text-base font-bold mt-1.5">Daily Solo Survivor #101</h2>
-                    <p class="text-xs text-gray-400 mt-0.5"><i class="far fa-clock text-amber-500 mr-1"></i> আজ দুপুর ০২:০০ PM (BD Time)</p>
-                </div>
-                <span class="bg-gray-800 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-gray-700">৩৮/৪৮ জন</span>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2 my-3.5 bg-[#0b0e14] p-3 rounded-xl text-center border border-gray-800/80">
-                <div>
-                    <p class="text-[11px] text-gray-400">এন্ট্রি ফি</p>
-                    <p class="font-extrabold text-amber-400 text-sm">৳ ২০</p>
-                </div>
-                <div class="border-x border-gray-800">
-                    <p class="text-[11px] text-gray-400">প্রতি কিল</p>
-                    <p class="font-extrabold text-green-400 text-sm">৳ ১০</p>
-                </div>
-                <div>
-                    <p class="text-[11px] text-gray-400">Booyah (১ম)</p>
-                    <p class="font-extrabold text-white text-sm">৳ ১৫০</p>
-                </div>
-            </div>
-
-            <button onclick="openJoinModal('Daily Solo Survivor #101', 20, 'Solo')" class="w-full gold-gradient text-black font-extrabold py-2.5 rounded-xl text-xs tracking-wide shadow">
-                জয়েন করুন (৳ ২০)
-            </button>
-        </div>
-
-        <!-- 2. DUO MATCH -->
-        <div class="card-bg rounded-2xl p-4 shadow-md match-card" data-category="duo">
-            <div class="flex justify-between items-start">
-                <div>
-                    <span class="text-[11px] bg-blue-600/20 text-blue-400 border border-blue-500/30 px-2 py-0.5 rounded font-bold">DUO • Purgatory</span>
-                    <h2 class="text-base font-bold mt-1.5">Duo Rush Battle #102</h2>
-                    <p class="text-xs text-gray-400 mt-0.5"><i class="far fa-clock text-amber-500 mr-1"></i> আজ বিকাল ০৪:০০ PM (BD Time)</p>
-                </div>
-                <span class="bg-gray-800 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-gray-700">১৯/২৪ টিম</span>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2 my-3.5 bg-[#0b0e14] p-3 rounded-xl text-center border border-gray-800/80">
-                <div>
-                    <p class="text-[11px] text-gray-400">টিম এন্ট্রি ফি</p>
-                    <p class="font-extrabold text-amber-400 text-sm">৳ ৪০</p>
-                </div>
-                <div class="border-x border-gray-800">
-                    <p class="text-[11px] text-gray-400">প্রতি কিল</p>
-                    <p class="font-extrabold text-green-400 text-sm">৳ ১০</p>
-                </div>
-                <div>
-                    <p class="text-[11px] text-gray-400">Booyah (১ম)</p>
-                    <p class="font-extrabold text-white text-sm">৳ ২০০</p>
-                </div>
-            </div>
-
-            <button onclick="openJoinModal('Duo Rush Battle #102', 40, 'Duo')" class="w-full gold-gradient text-black font-extrabold py-2.5 rounded-xl text-xs tracking-wide shadow">
-                টিম জয়েন করুন (৳ ৪০)
-            </button>
-        </div>
-
-        <!-- 3. CRAFTLAND 4-TEAM MATCH -->
-        <div class="card-bg rounded-2xl p-4 shadow-md match-card" data-category="craftland">
-            <div class="flex justify-between items-start">
-                <div>
-                    <span class="text-[11px] bg-purple-600/20 text-purple-400 border border-purple-500/30 px-2 py-0.5 rounded font-bold">CRAFTLAND • 4v4v4v4 (৪ টিম)</span>
-                    <h2 class="text-base font-bold mt-1.5">4-Team Clash Arena #103</h2>
-[12/2, 1:00 AM] نايمول حسن باندن: <p class="text-xs text-gray-400 mt-0.5"><i class="far fa-clock text-amber-500 mr-1"></i> আজ সন্ধ্যা ০৬:০০ PM (BD Time)</p>
-                </div>
-                <span class="bg-gray-800 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-gray-700">৩/৪ টিম</span>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2 my-3.5 bg-[#0b0e14] p-3 rounded-xl text-center border border-gray-800/80">
-                <div>
-                    <p class="text-[11px] text-gray-400">টিম এন্ট্রি ফি</p>
-                    <p class="font-extrabold text-amber-400 text-sm">৳ ৮০</p>
-                </div>
-                <div class="border-x border-gray-800">
-                    <p class="text-[11px] text-gray-400">মোড</p>
-                    <p class="font-extrabold text-purple-400 text-sm">৪ টিম ফাইট</p>
-                </div>
-                <div>
-                    <p class="text-[11px] text-gray-400">উইনার প্রাইজ</p>
-                    <p class="font-extrabold text-green-400 text-sm">৳ ২৫০</p>
-                </div>
-            </div>
-
-            <button onclick="openJoinModal('4-Team Clash Arena #103', 80, 'Craftland Squad')" class="w-full gold-gradient text-black font-extrabold py-2.5 rounded-xl text-xs tracking-wide shadow">
-                স্লট বুক করুন (৳ ৮০)
-            </button>
-        </div>
-
-        <!-- 4. SQUAD FULL MAP MATCH -->
-        <div class="card-bg rounded-2xl p-4 shadow-md match-card" data-category="squad">
-            <div class="flex justify-between items-start">
-                <div>
-                    <span class="text-[11px] bg-red-600/20 text-red-400 border border-red-500/30 px-2 py-0.5 rounded font-bold">SQUAD • Bermuda (১২ টিম)</span>
-                    <h2 class="text-base font-bold mt-1.5">BD Night Squad Cup #104</h2>
-                    <p class="text-xs text-gray-400 mt-0.5"><i class="far fa-clock text-amber-500 mr-1"></i> আজ রাত ০৯:০০ PM (BD Time)</p>
-                </div>
-                <span class="bg-gray-800 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg border border-gray-700">১০/১২ টিম</span>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2 my-3.5 bg-[#0b0e14] p-3 rounded-xl text-center border border-gray-800/80">
-                <div>
-                    <p class="text-[11px] text-gray-400">টিম এন্ট্রি ফি</p>
-                    <p class="font-extrabold text-amber-400 text-sm">৳ ৮০</p>
-                </div>
-                <div class="border-x border-gray-800">
-                    <p class="text-[11px] text-gray-400">প্রতি কিল</p>
-                    <p class="font-extrabold text-green-400 text-sm">৳ ১০</p>
-                </div>
-                <div>
-                    <p class="text-[11px] text-gray-400">Booyah (১ম)</p>
-                    <p class="font-extrabold text-white text-sm">৳ ২০০</p>
-                </div>
-            </div>
-
-            <button onclick="openJoinModal('BD Night Squad Cup #104', 80, 'Squad')" class="w-full gold-gradient text-black font-extrabold py-2.5 rounded-xl text-xs tracking-wide shadow">
-                স্কোয়াড জয়েন করুন (৳ ৮০)
-            </button>
-        </div>
-
+    <div class="grid grid-cols-3 gap-2 my-3.5 bg-[#0b0e14] p-3 rounded-xl text-center border border-gray-800">
+      <div><p class="text-[11px] text-gray-400">এন্ট্রি</p><p class="font-extrabold text-amber-400">২০ কয়েন</p></div>
+      <div class="border-x border-gray-800"><p class="text-[11px] text-gray-400">প্রতি কিল</p><p class="font-extrabold text-green-400">১০ কয়েন</p></div>
+      <div><p class="text-[11px] text-gray-400">Booyah</p><p class="font-extrabold">১৫০ কয়েন</p></div>
     </div>
+    <button onclick="openJoinModal('Daily Solo Survivor #101',20,'Solo')" class="w-full gold text-black font-extrabold py-2.5 rounded-xl text-xs">জয়েন করুন (২০ কয়েন)</button>
+  </div>
 
-    <!-- Bottom Navigation -->
-    <div class="fixed bottom-0 w-full bg-[#111620] border-t border-gray-800 flex justify-around py-2.5 text-[11px] text-gray-400 z-40">
-        <button onclick="window.scrollTo(0,0)" class="text-amber-500 flex flex-col items-center">
-            <i class="fas fa-fire text-base mb-1"></i>
-            <span>টুর্নামেন্ট</span>
-        </button>
-        <button onclick="showRoomBox()" class="flex flex-col items-center hover:text-white">
-            <i class="fas fa-key text-base mb-1"></i>
-            <span>Room ID</span>
-        </button>
-        <button onclick="openChatModal()" class="flex flex-col items-center text-green-400">
-            <i class="fas fa-headset text-base mb-1"></i>
-            <span>লাইভ চ্যাট</span>
-        </button>
-        <button onclick="openWalletModal('add')" class="flex flex-col items-center hover:text-white">
-            <i class="fas fa-wallet text-base mb-1"></i>
-            <span>ওয়ালেট</span>
-        </button>
+  <!-- DUO -->
+  <div class="card rounded-2xl p-4 match-card" data-category="duo">
+    <div class="flex justify-between items-start">
+      <div><span class="text-[11px] bg-blue-600/20 text-blue-400 border border-blue-500/30 px-2 py-0.5 rounded font-bold">DUO • Purgatory</span><h2 class="font-bold mt-1.5">Duo Rush Battle #102</h2><p class="text-xs text-gray-400 mt-0.5"><i class="fa-regular fa-clock text-amber-500"></i> আজ বিকাল ০৪:০০ PM</p></div>
+      <span class="bg-gray-800 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg">১৯/২৪ টিম</span>
     </div>
-
-    <!-- Join Match Modal -->
-    <div id="joinModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
-        <div class="card-bg rounded-2xl p-5 w-full max-w-md border border-amber-500/30">
-            <h3 id="modalMatchTitle" class="text-base font-bold text-amber-500">ম্যাচে জয়েন করুন</h3>
-            <p id="modalMatchSub" class="text-xs text-gray-400 mt-0.5">সঠিক গেম নেম ও UID দিন</p>
-            
-            <input id="playerName" type="text" placeholder="আপনার গেমের নাম / টিমের নাম" class="w-full mt-3 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
-            <input id="playerUid" type="number" placeholder="Free Fire UID (যেমন: 192837465)" class="w-full mt-2 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
-            
-            <div class="flex space-x-2 mt-4">
-                <button onclick="closeJoinModal()" class="w-1/2 bg-gray-800 py-2.5 rounded-xl text-xs font-bold">বাতিল</button>
-                <button onclick="confirmJoin()" class="w-1/2 gold-gradient text-black py-2.5 rounded-xl text-xs font-extrabold">কনফার্ম করুন</button>
-            </div>
-        </div>
+    <div class="grid grid-cols-3 gap-2 my-3.5 bg-[#0b0e14] p-3 rounded-xl text-center border border-gray-800">
+      <div><p class="text-[11px] text-gray-400">টিম এন্ট্রি</p><p class="font-extrabold text-amber-400">৪০ কয়েন</p></div>
+      <div class="border-x border-gray-800"><p class="text-[11px] text-gray-400">প্রতি কিল</p><p class="font-extrabold text-green-400">১০ কয়েন</p></div>
+      <div><p class="text-[11px] text-gray-400">Booyah</p><p class="font-extrabold">২০০ কয়েন</p></div>
     </div>
+    <button onclick="openJoinModal('Duo Rush Battle #102',40,'Duo')" class="w-full gold text-black font-extrabold py-2.5 rounded-xl text-xs">টিম জয়েন করুন (৪০ কয়েন)</button>
+  </div>
 
-    <!-- Wallet Modal (Deposit & Withdraw) -->
-    <div id="walletModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
-        <div class="card-bg rounded-2xl p-5 w-full max-w-md border border-amber-500/30">
-            <div class="flex justify-between items-center border-b border-gray-800 pb-2">
-                <h3 id="walletTitle" class="text-base font-bold text-amber-500">টাকা অ্যাড করুন (Deposit)</h3>
-                <button onclick="closeWalletModal()" class="text-gray-400 text-lg">&times;</button>
-            </div>
-
-            <!-- Add Money Form -->
-            <div id="addMoneySection" class="mt-3">
-                <div class="bg-[#0b0e14] p-3 rounded-xl text-xs space-y-1 border border-gray-800">
-                    <p class="text-pink-500 font-bold">বিকাশ পার্সোনাল: 017XXXXXXXX</p>
-                    <p class="text-orange-500 font-bold">নগদ পার্সোনাল: 018XXXXXXXX</p>
-                    <p class="text-gray-400 text-[11px]">উপরের নম্বরে Send Money করে নিচে তথ্য দিন:</p>
-                </div>
-                <select id="payMethod" class="w-full mt-2.5 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
-                    <option value="bKash">bKash (বিকাশ)</option>
-                    <option value="Nagad">Nagad (নগদ)</option>
-                </select>
-                <input id="depositAmount" type="number" placeholder="টাকার পরিমাণ (যেমন: 100)" class="w-full mt-2 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
-                <input id="trxId" type="text" placeholder="Transaction ID (TrxID) লিখুন" class="w-full mt-2 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
-                <button onclick="submitDeposit()" class="w-full mt-3 gold-gradient text-black font-extrabold py-2.5 rounded-xl text-xs">সাবমিট করুন</button>
-            </div>
-
-            <!-- Withdraw Form -->
-            <div id="withdrawSection" class="hidden mt-3">
-                <p class="text-xs text-gray-400">সর্বনিম্ন উইথড্র ১০০ টাকা।</p>
-                <select id="withdrawMethod" class="w-full mt-2.5 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
-                    <option value="bKash">bKash (বিকাশ)</option>
-                    <option value="Nagad">Nagad (নগদ)</option>
-                </select>
-                <input id="withdrawNumber" type="number" placeholder="আপনার বিকাশ/নগদ নম্বর দিন" class="w-full mt-2 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
-                <input id="withdrawAmount" type="number" placeholder="কত টাকা তুলবেন (যেমন: 150)" class="w-full mt-2 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs text-white">
-                <button onclick="submitWithdraw()" class="w-full mt-3 bg-green-500 text-black font-extrabold py-2.5 rounded-xl text-xs">উইথড্র রিকোয়েস্ট পাঠান</button>
-            </div>
-        </div>
+  <!-- CRAFTLAND -->
+  <div class="card rounded-2xl p-4 match-card" data-category="craftland">
+    <div class="flex justify-between items-start">
+      <div><span class="text-[11px] bg-purple-600/20 text-purple-400 border border-purple-500/30 px-2 py-0.5 rounded font-bold">CRAFTLAND • 4v4v4v4</span><h2 class="font-bold mt-1.5">4-Team Clash Arena #103</h2><p class="text-xs text-gray-400 mt-0.5"><i class="fa-regular fa-clock text-amber-500"></i> আজ সন্ধ্যা ০৬:০০ PM</p></div>
+      <span class="bg-gray-800 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg">৩/৪ টিম</span>
     </div>
+    <div class="grid grid-cols-3 gap-2 my-3.5 bg-[#0b0e14] p-3 rounded-xl text-center border border-gray-800">
+      <div><p class="text-[11px] text-gray-400">টিম এন্ট্রি</p><p class="font-extrabold text-amber-400">৮০ কয়েন</p></div>
+      <div class="border-x border-gray-800"><p class="text-[11px] text-gray-400">মোড</p><p class="font-extrabold text-purple-400">৪ টিম ফাইট</p></div>
+      <div><p class="text-[11px] text-gray-400">উইনার</p><p class="font-extrabold text-green-400">২৫০ কয়েন</p></div>
+    </div>
+    <button onclick="openJoinModal('4-Team Clash Arena #103',80,'Craftland')" class="w-full gold text-black font-extrabold py-2.5 rounded-xl text-xs">স্লট বুক করুন (৮০ কয়েন)</button>
+  </div>
 
-    <!-- Live Chat / Support Modal -->
-    <div id="chatModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
-        <div class="card-bg rounded-2xl w-full max-w-md border border-amber-500/30 flex flex-col h-[75vh]">
-            <div class="p-4 border-b border-gray-800 flex justify-between items-center bg-[#111620] rounded-t-2xl">
-                <div class="flex items-center space-x-2">
-                    <span class="w-2.5 h-2.5 bg-green-500 rounded-full live-dot"></span>
-                    <h3 class="text-sm font-bold text-white">লাইভ সাপোর্ট ও কমিউনিটি চ্যাট</h3>
-                </div>
-                <button onclick="closeChatModal()" class="text-gray-400 text-xl">&times;</button>
-            </div>
-            
-            <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs">
-                <div class="bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl">
-                    <span class="text-[10px] font-bold text-amber-400 block mb-1">👑 Admin (BD FF Arena)</span>
-                    <p class="text-gray-200">আসসালামু আলাইকুম! টুর্নামেন্ট, পেমেন্ট বা রুম আইডি নিয়ে কোনো প্রশ্ন থাকলে এখানে মেসেজ লিখুন।</p>
-                </div>
-            </div>
+  <!-- SQUAD -->
+  <div class="card rounded-2xl p-4 match-card" data-category="squad">
+    <div class="flex justify-between items-start">
+      <div><span class="text-[11px] bg-red-600/20 text-red-400 border border-red-500/30 px-2 py-0.5 rounded font-bold">SQUAD • Bermuda (১২ টিম)</span><h2 class="font-bold mt-1.5">BD Night Squad Cup #104</h2><p class="text-xs text-gray-400 mt-0.5"><i class="fa-regular fa-clock text-amber-500"></i> আজ রাত ০৯:০০ PM</p></div>
+      <span class="bg-gray-800 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-lg">১০/১২ টিম</span>
+    </div>
+    <div class="grid grid-cols-3 gap-2 my-3.5 bg-[#0b0e14] p-3 rounded-xl text-center border border-gray-800">
+      <div><p class="text-[11px] text-gray-400">টিম এন্ট্রি</p><p class="font-extrabold text-amber-400">৮০ কয়েন</p></div>
+      <div class="border-x border-gray-800"><p class="text-[11px] text-gray-400">প্রতি কিল</p><p class="font-extrabold text-green-400">১০ কয়েন</p></div>
+      <div><p class="text-[11px] text-gray-400">Booyah</p><p class="font-extrabold">২০০ কয়েন</p></div>
+    </div>
+    <button onclick="openJoinModal('BD Night Squad Cup #104',80,'Squad')" class="w-full gold text-black font-extrabold py-2.5 rounded-xl text-xs">স্কোয়াড জয়েন করুন (৮০ কয়েন)</button>
+  </div>
+</div>
 
-            <div class="p-3 border-t border-gray-800 flex space-x-2 bg-[#111620] rounded-b-2xl">
-                <input id="chatInput" type="text" placeholder="আপনার মেসেজ লিখুন..." class="flex-1 bg-[#0b0e14] border border-gray-700 rounded-xl px-3 py-2 text-xs text-white">
-[12/2, 1:01 AM] نايمول حسن باندن: <!-- Firebase Realtime SDK -->
-    <script type="module">
-        import { initializeApp } from "https://gstatic.com";
-        import { getDatabase, ref, set, push, onValue } from "https://gstatic.com";
+<!-- BOTTOM NAV -->
+<div class="fixed bottom-0 w-full bg-[#111620] border-t border-gray-800 flex justify-around py-2.5 text-[11px] text-gray-400 z-40">
+  <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="text-amber-500 flex flex-col items-center"><i class="fa-solid fa-fire text-base mb-1"></i>টুর্নামেন্ট</button>
+  <button onclick="showRoomBox()" class="flex flex-col items-center"><i class="fa-solid fa-key text-base mb-1"></i>Room ID</button>
+  <button onclick="openChat()" class="flex flex-col items-center text-green-400"><i class="fa-solid fa-headset text-base mb-1"></i>লাইভ চ্যাট</button>
+  <button onclick="openWallet('add')" class="flex flex-col items-center"><i class="fa-solid fa-wallet text-base mb-1"></i>ওয়ালেট</button>
+</div>
 
-        // এখানে ধাপ ১-এ পাওয়া আপনার Firebase Database URL বসান:
-        const firebaseConfig = {
-            databaseURL: "https://firebaseio.com"
-        };
+<!-- JOIN MODAL -->
+<div id="joinModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+  <div class="card rounded-2xl p-5 w-full max-w-md border border-amber-500/30">
+    <h3 id="modalMatchTitle" class="font-bold text-amber-500">ম্যাচে জয়েন করুন</h3>
+    <p id="modalMatchSub" class="text-xs text-gray-400 mt-0.5"></p>
+    <input id="playerName" type="text" placeholder="গেমের নাম / টিমের নাম" class="w-full mt-3 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs">
+    <input id="playerUid" type="number" placeholder="Free Fire UID (যেমন: 192837465)" class="w-full mt-2 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs">
+    <div class="flex gap-2 mt-4"><button onclick="closeJoinModal()" class="w-1/2 bg-gray-800 py-2.5 rounded-xl text-xs font-bold">বাতিল</button><button onclick="confirmJoin()" class="w-1/2 gold text-black py-2.5 rounded-xl text-xs font-extrabold">কনফার্ম করুন</button></div>
+  </div>
+</div>
 
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
+<!-- WALLET MODAL -->
+<div id="walletModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+  <div class="card rounded-2xl p-5 w-full max-w-md border border-amber-500/30">
+    <div class="flex justify-between items-center border-b border-gray-800 pb-2"><h3 id="walletTitle" class="font-bold text-amber-500">কয়েন অ্যাড করুন</h3><button onclick="closeWalletModal()" class="text-gray-400 text-xl">&times;</button></div>
+    <div id="addMoneySection" class="mt-3">
+      <div class="bg-[#0b0e14] p-3 rounded-xl text-xs border border-gray-800"><p class="text-amber-400 font-bold">🎁 ডেইলি বোনাস: প্রতিদিন লগইন করলেই ২০ কয়েন ফ্রি!</p><p class="text-gray-400 mt-1">এটা ডেমো ওয়ালেট। আসল টাকা লেনদেন এখানে হবে না।</p></div>
+      <input id="depositAmount" type="number" placeholder="কয়েনের পরিমাণ (যেমন: 100)" class="w-full mt-2.5 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs">
+      <button onclick="submitDeposit()" class="w-full mt-3 gold text-black font-extrabold py-2.5 rounded-xl text-xs">সাবমিট করুন</button>
+    </div>
+    <div id="withdrawSection" class="hidden mt-3"><p class="text-xs text-gray-400">সর্বনিম্ন ১০০ কয়েন হলেই রিওয়ার্ড ক্লেইম করতে পারবেন।</p><input id="withdrawAmount" type="number" placeholder="কত কয়েন ক্লেইম করবেন" class="w-full mt-2 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs"><button onclick="submitWithdraw()" class="w-full mt-3 bg-green-500 text-black font-extrabold py-2.5 rounded-xl text-xs">রিকোয়েস্ট পাঠান</button></div>
+  </div>
+</div>
 
-        // ১. রিয়েল-টাইম লাইভ নোটিশ লোড (সবার ফোনে অটো আপডেট হবে)
-        onValue(ref(db, 'live_notice'), (snapshot) => {
-            const data = snapshot.val();
-            if (data && data.text) {
-                document.getElementById('liveNoticeText').innerText = "📢 " + data.text;
-            }
-        });
+<!-- CHAT MODAL -->
+<div id="chatModal" class="hidden fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+  <div class="card rounded-2xl w-full max-w-md border border-amber-500/30 flex flex-col h-[75vh]">
+    <div class="p-4 border-b border-gray-800 flex justify-between items-center bg-[#111620] rounded-t-2xl"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 bg-green-500 rounded-full live-dot"></span><h3 class="text-sm font-bold">লাইভ সাপোর্ট চ্যাট</h3></div><button onclick="closeChatModal()" class="text-gray-400 text-xl">&times;</button></div>
+    <div id="chatMessages" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs"><div class="bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl"><span class="text-[10px] font-bold text-amber-400 block mb-1">👑 Admin</span><p class="text-gray-200">আসসালামু আলাইকুম! যেকোনো প্রশ্ন এখানে লিখুন।</p></div></div>
+    <div class="p-3 border-t border-gray-800 flex gap-2 bg-[#111620] rounded-b-2xl"><input id="chatInput" onkeypress="if(event.key==='Enter') sendChatMessage()" type="text" placeholder="আপনার মেসেজ লিখুন..." class="flex-1 bg-[#0b0e14] border border-gray-700 rounded-xl px-3 py-2 text-xs"><button onclick="sendChatMessage()" class="gold text-black px-4 rounded-xl font-bold text-xs">Send</button></div>
+  </div>
+</div>
 
-        // ২. অ্যাডমিন লাইভ নোটিশ আপডেট ফাংশন
-        window.updateLiveNotice = function() {
-            const pass = document.getElementById('adminPassInput').value;
-            const text = document.getElementById('newNoticeInput').value.trim();
-            if (pass !== "1234") {
-                alert("ভুল অ্যাডমিন পাসওয়ার্ড!");
-                return;
-            }
-            if (!text) return;
+<!-- ADMIN MODAL - এটা আগের কোডে ছিল না -->
+<div id="adminNoticeModal" class="hidden fixed inset-0 bg-black/80 z-[60] flex items-center justify-center p-4">
+  <div class="card rounded-2xl p-5 w-full max-w-md border border-red-500/30">
+    <h3 class="font-bold text-red-400">🔐 Admin Notice Control</h3>
+    <p class="text-[11px] text-gray-400 mt-1">⚠️ ডেমোতে পাসওয়ার্ড ব্রাউজারে রাখা সেফ না। আসল প্রজেক্টে Firebase Rules ব্যবহার করবেন।</p>
+    <input id="adminPassInput" type="password" placeholder="Admin Password" class="w-full mt-3 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs">
+    <textarea id="newNoticeInput" placeholder="নতুন নোটিশ লিখুন..." rows="3" class="w-full mt-2 bg-[#0b0e14] border border-gray-700 rounded-xl p-2.5 text-xs"></textarea>
+    <div class="flex gap-2 mt-3"><button onclick="closeAdminModal()" class="w-1/2 bg-gray-800 py-2.5 rounded-xl text-xs font-bold">বাতিল</button><button onclick="updateLiveNotice()" class="w-1/2 bg-red-500 text-white py-2.5 rounded-xl text-xs font-extrabold">আপডেট করুন</button></div>
+  </div>
+</div>
 
-            set(ref(db, 'live_notice'), {
-                text: text,
-                updatedAt: Date.now()
-            }).then(() => {
-                closeAdminNoticeModal();
-                alert("লাইভ নোটিশ এখন বাংলাদেশের সব প্লেয়ারের স্ক্রিনে চলে গেছে!");
-            });
-        };
+<script>
+// ===== LOCAL DEMO LOGIC - Firebase ছাড়াও চলবে =====
+let balance = parseInt(localStorage.getItem('ff_balance') || '100');
+let selectedFee = 0, joinedMatch = "";
+function renderBalance(){ document.getElementById('userBalance').innerText = balance + " কয়েন"; }
+renderBalance();
 
-        // ৩. রিয়েল-টাইম লাইভ চ্যাট লোড
-        onValue(ref(db, 'public_chat'), (snapshot) => {
-            const chatBox = document.getElementById('chatMessages');
-            chatBox.innerHTML = `
-                <div class="bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl">
-                    <span class="text-[10px] font-bold text-amber-400 block mb-1">👑 Admin (BD FF Arena)</span>
-                    <p class="text-gray-200">আসসালামু আলাইকুম! যেকোনো প্রশ্ন বা সমস্যার কথা এখানে লিখুন।</p>
-                </div>`;
-            
-            snapshot.forEach((child) => {
-                const msgData = child.val();
-                const div = document.createElement('div');
-                div.className = msgData.isAdmin 
-                    ? "bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl mr-6" 
-                    : "bg-gray-800 p-3 rounded-xl ml-6 border border-gray-700";
-                div.innerHTML = `<span class="text-[10px] font-bold text-amber-400 block mb-0.5">${msgData.sender}</span><p class="text-white">${msgData.message}</p>`;
-                chatBox.appendChild(div);
-            });
-            chatBox.scrollTop = chatBox.scrollHeight;
-        });
-
-        // ৪. লাইভ চ্যাটে মেসেজ পাঠানো
-        window.sendChatMessage = function() {
-            const input = document.getElementById('chatInput');
-            const msg = input.value.trim();
-            if (!msg) return;
-
-            // অ্যাডমিন যদি 'admin:' লিখে মেসেজ দেয় তবে এডমিন ব্যাজ দেখাবে
-            const isAdmin = msg.startsWith("admin:");
-            const cleanMsg = isAdmin ? msg.replace("admin:", "").trim() : msg;
-
-            push(ref(db, 'public_chat'), {
-                sender: isAdmin ? "👑 Admin" : "🎮 Player",
-                message: cleanMsg,
-                isAdmin: isAdmin,
-                time: Date.now()
-            });
-            input.value = "";
-        };
-
-        // ৫. ডিপোজিট রিকোয়েস্ট ডাটাবেসে সেভ করা
-        window.submitDeposit = function() {
-            const method = document.getElementById('payMethod').value;
-            const amt = document.getElementById('depositAmount').value;
-            const trx = document.getElementById('trxId').value;
-            if (!amt || !trx) {
-                alert("টাকার পরিমাণ এবং TrxID দিন!");
-                return;
-            }
-            push(ref(db, 'deposits'), {
-                method: method,
-                amount: amt,
-                trxId: trx,
-                status: "Pending",
-                time: new Date().toLocaleString()
-            }).then(() => {
-                closeWalletModal();
-                alert("আপনার ৳" + amt + " ডিপোজিট রিকোয়েস্ট অ্যাডমিন প্যানেলে জমা হয়েছে!");
-            });
-        };
-    </script>
-
-    <!-- সাধারণ UI বাটন ফাংশন -->
-    <script>
-        let balance = 100;
-        let selectedFee = 0;
-        let joinedMatch = "";
-
-        function filterMatches(category, btn) {
-            document.querySelectorAll('.tab-btn').forEach(b => {
-                b.classList.remove('bg-amber-500', 'text-black', 'font-bold');
-                b.classList.add('bg-gray-800', 'text-gray-300');
-            });
-            btn.classList.remove('bg-gray-800', 'text-gray-300');
-            btn.classList.add('bg-amber-500', 'text-black', 'font-bold');
-
-            document.querySelectorAll('.match-card').forEach(card => {
-                card.style.display = (category === 'all' || card.dataset.category === category) ? 'block' : 'none';
-            });
-        }
-
-        function openJoinModal(title, fee, mode) {
-            if (balance < fee) {
-                alert("পর্যাপ্ত ব্যালেন্স নেই! টাকা অ্যাড করুন।");
-                openWalletModal('add');
-                return;
-            }
-            selectedFee = fee;
-            joinedMatch = title;
-            document.getElementById('modalMatchTitle').innerText = title;
-            document.getElementById('modalMatchSub').innerText = mode + " মোড • এন্ট্রি ফি: ৳" + fee;
-            document.getElementById('joinModal').classList.remove('hidden');
-        }
-
-        function closeJoinModal() { document.getElementById('joinModal').classList.add('hidden'); }
-
-        function confirmJoin() {
-            const name = document.getElementById('playerName').value;
-            const uid = document.getElementById('playerUid').value;
-            if (!name || !uid) { alert("গেমের নাম এবং UID দিন!"); return; }
-            balance -= selectedFee;
-            document.getElementById('userBalance').innerText = "৳ " + balance;
-            closeJoinModal();
-            alert("স্লট বুক হয়েছে! ম্যাচের ১০ মিনিট আগে Room ID পাবেন।");
-        }
-
-        function showRoomBox() {
-            alert(joinedMatch ? "ম্যাচ: " + joinedMatch + "\nRoom ID: ম্যাচের ১০ মিনিট আগে দেওয়া হবে।" : "আগে একটি ম্যাচে জয়েন করুন!");
-        }
-
-        function openWalletModal(type) {
-            document.getElementById('walletModal').classList.remove('hidden');
-            document.getElementById('walletTitle').innerText = type === 'add' ? "টাকা অ্যাড করুন (Deposit)" : "টাকা উত্তোলন (Withdraw)";
-            document.getElementById('addMoneySection').classList.toggle('hidden', type !== 'add');
-            document.getElementById('withdrawSection').classList.toggle('hidden', type === 'add');
-        }
-
-        function closeWalletModal() { document.getElementById('walletModal').classList.add('hidden'); }
-        function openChatModal() { document.getElementById('chatModal').classList.remove('hidden'); }
-        function closeChatModal() { document.getElementById('chatModal').classList.add('hidden'); }
-        function openAdminNoticeModal() { document.getElementById('adminNoticeModal').classList.remove('hidden'); }
-        function closeAdminNoticeModal() { document.getElementById('adminNoticeModal').classList.add('hidden'); }
-
-        function submitWithdraw() {
-            const num = document.getElementById('withdrawNumber').value;
-            const amt = parseInt(document.getElementById('withdrawAmount').value);
-            if (!num || !amt || amt < 100 || amt > balance) { alert("সঠিক তথ্য ও ব্যালেন্স দিন!"); return; }
-            balance -= amt;
-            document.getElementById('userBalance').innerText = "৳ " + balance;
-            closeWalletModal();
-            alert("৳" + amt + " উইথড্র রিকোয়েস্ট সফল হয়েছে!");
-        }
-    </script>
+function filterMatches(cat,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('bg-amber-500','text-black','font-bold');b.classList.add('bg-gray-800','text-gray-300')});
+  btn.classList.add('bg-amber-500','text-black','font-bold'); btn.classList.remove('bg-gray-800','text-gray-300');
+  document.querySelectorAll('.match-card').forEach(c=>{ c.style.display = (cat==='all'||c.dataset.category===cat)?'block':'none'; });
+}
+function openJoinModal(title,fee,mode){
+  if(balance<fee){ alert("পর্যাপ্ত কয়েন নেই! কয়েন অ্যাড করুন।"); openWallet('add'); return; }
+  selectedFee=fee; joinedMatch=title;
+  document.getElementById('modalMatchTitle').innerText=title;
+  document.getElementById('modalMatchSub').innerText=mode+" মোড • এন্ট্রি: "+fee+" কয়েন";
+  document.getElementById('joinModal').classList.remove('hidden');
+}
+function closeJoinModal(){ document.getElementById('joinModal').classList.add('hidden'); }
+function confirmJoin(){
+  const name=document.getElementById('playerName').value.trim();
+  const uid=document.getElementById('playerUid').value.trim();
+  if(!name||!uid){ alert("গেমের নাম এবং UID দিন!"); return; }
+  if(uid.length<6){ alert("সঠিক UID দিন!"); return; }
+  balance-=selectedFee; localStorage.setItem('ff_balance',balance); renderBalance();
+  closeJoinModal(); alert("✅ স্লট বুক হয়েছে! ম্যাচের ১০ মিনিট আগে Room ID পাবেন।");
+}
+function showRoomBox(){ alert(joinedMatch ? "ম্যাচ: "+joinedMatch+"\nRoom ID: ম্যাচের ১০ মিনিট আগে দেওয়া হবে।" : "আগে একটি ম্যাচে জয়েন করুন!"); }
+function openWallet(type){ document.getElementById('walletModal').classList.remove('hidden'); document.getElementById('walletTitle').innerText = type==='add'?"কয়েন অ্যাড করুন":"রিওয়ার্ড ক্লেইম"; document.getElementById('addMoneySection').classList.toggle('hidden',type!=='add'); document.getElementById('withdrawSection').classList.toggle('hidden',type==='add'); }
+function closeWalletModal(){ document.getElementById('walletModal').classList.add('hidden'); }
+function openChat(){ document.getElementById('chatModal').classList.remove('hidden'); }
+function closeChatModal(){ document.getElementById('chatModal').classList.add('hidden'); }
+function openAdminModal(){ document.getElementById('adminNoticeModal').classList.remove('hidden'); }
+function closeAdminModal(){ document.getElementById('adminNoticeModal').classList.add('hidden'); }
+function updateLiveNotice(){
+  const pass=document.getElementById('adminPassInput').value;
+  const text=document.getElementById('newNoticeInput').value.trim();
+  if(pass!=="1234"){ alert("ভুল অ্যাডমিন পাসওয়ার্ড!"); return; }
+  if(!text) return;
+  document.getElementById('liveNoticeText').innerText="📢 "+text;
+  closeAdminModal(); alert("লাইভ নোটিশ আপডেট হয়েছে!");
+}
+function submitDeposit(){
+  const amt=parseInt(document.getElementById('depositAmount').value);
+  if(!amt||amt<=0){ alert("সঠিক পরিমাণ দিন!"); return; }
+  balance+=amt; localStorage.setItem('ff_balance',balance); renderBalance(); closeWalletModal(); alert("✅ "+amt+" কয়েন যোগ হয়েছে!");
+}
+function submitWithdraw(){
+  const amt=parseInt(document.getElementById('withdrawAmount').value);
+  if(!amt||amt<100||amt>balance){ alert("সঠিক পরিমাণ দিন! মিনিমাম ১০০ কয়েন, ব্যালেন্সের বেশি না।"); return; }
+  balance-=amt; localStorage.setItem('ff_balance',balance); renderBalance(); closeWalletModal(); alert("✅ "+amt+" কয়েন রিওয়ার্ড রিকোয়েস্ট পাঠানো হয়েছে!");
+}
+function sendChatMessage(){
+  const input=document.getElementById('chatInput'); const msg=input.value.trim(); if(!msg) return;
+  const box=document.getElementById('chatMessages');
+  const div=document.createElement('div'); div.className="bg-gray-800 p-3 rounded-xl ml-6 border border-gray-700";
+  div.innerHTML=`<span class="text-[10px] font-bold text-amber-400 block mb-0.5">🎮 Player</span><p class="text-white"></p>`;
+  div.querySelector('p').textContent=msg; // XSS থেকে বাঁচতে textContent
+  box.appendChild(div); input.value=""; box.scrollTop=box.scrollHeight;
+}
+</script>
 </body>
 </html>
