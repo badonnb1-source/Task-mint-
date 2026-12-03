@@ -1,169 +1,38 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AmarShop BD - অনলাইন শপিং</title>
-    <script src="https://tailwindcss.com"></script>
-    <link href="https://cloudflare.com" rel="stylesheet">
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f6; }
-        .daraz-orange { background-color: #f85606; }
-        .daraz-text { color: #f85606; }
-    </style>
-</head>
-<body class="pb-20">
+<style>
+#emojiBtn{position:fixed;bottom:20px;right:20px;width:65px;height:65px;border-radius:50%;background:linear-gradient(135deg,#ffcc00,#ff6b00);font-size:32px;border:3px solid #fff;box-shadow:0 8px 25px rgba(0,0,0,.35);cursor:pointer;z-index:9999;animation:bounce 1.5s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+#sidePanel{position:fixed;top:0;right:-320px;width:300px;height:100%;background:#111620;color:#fff;z-index:10000;transition:.35s;padding:20px;box-shadow:-5px 0 20px rgba(0,0,0,.5);overflow-y:auto}
+#sidePanel.open{right:0}
+#sidePanel a{display:block;text-decoration:none}
+.side-item{background:#1e2533;padding:12px;border-radius:12px;margin-bottom:10px;color:#fff}
+.side-item b{color:#ffcc00}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:9998}
+#overlay.show{display:block}
+</style>
 
-    <!-- হেডার ও সার্চ বার -->
-    <header class="daraz-orange text-white sticky top-0 z-50 shadow-md">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-            <h1 class="text-xl font-bold tracking-wide">AmarShop<span class="text-yellow-300">BD</span></h1>
-            <div class="flex-1 max-w-md relative">
-                <input type="text" id="searchInput" onkeyup="filterProducts()" placeholder="পণ্য খুঁজুন (যেমন: ঘড়ি, থ্রি-পিস)..." 
-                    class="w-full py-1.5 px-4 rounded-full text-gray-800 text-sm focus:outline-none">
-                <i class="fas fa-search absolute right-3 top-2.5 text-gray-400 text-sm"></i>
-            </div>
-            <button onclick="toggleCart()" class="relative p-2">
-                <i class="fas fa-shopping-cart text-xl"></i>
-                <span id="cartCount" class="absolute -top-1 -right-1 bg-yellow-400 text-black text-xs font-bold px-1.5 py-0.5 rounded-full">0</span>
-            </button>
-        </div>
-    </header>
+<button id="emojiBtn" onclick="togglePanel()">🛒</button>
+<div id="overlay" onclick="togglePanel()"></div>
 
-    <!-- ব্যানার -->
-    <div class="max-w-6xl mx-auto px-4 mt-4">
-        <div class="bg-gradient-to-r from-orange-500 to-red-600 rounded-xl p-6 text-white shadow">
-            <span class="bg-yellow-400 text-black text-xs font-bold px-2 py-1 rounded">মেগা অফার</span>
-            <h2 class="text-2xl font-bold mt-2">সারা বাংলাদেশে ক্যাশ অন ডেলিভারি!</h2>
-            <p class="text-sm mt-1 opacity-90">পণ্য হাতে পেয়ে টাকা পরিশোধ করুন। ১০০% অরিজিনাল পণ্যের নিশ্চয়তা।</p>
-        </div>
-    </div>
+<div id="sidePanel">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h3 style="margin:0">🛍️ আমার দোকান</h3>
+    <button onclick="togglePanel()" style="background:#ff4444;color:#fff;border:0;padding:6px 12px;border-radius:8px;cursor:pointer">✖</button>
+  </div>
+  <p style="font-size:12px;color:#aaa">সেরা অফার - আজই অর্ডার করো!</p>
 
-    <!-- ক্যাটাগরি বাটন -->
-    <div class="max-w-6xl mx-auto px-4 mt-4 flex gap-2 overflow-x-auto pb-2">
-        <button onclick="filterCategory('all')" class="cat-btn bg-orange-600 text-white px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap">সব পণ্য</button>
-        <button onclick="filterCategory('fashion')" class="cat-btn bg-white text-gray-700 px-4 py-1.5 rounded-full text-sm font-medium shadow-sm whitespace-nowrap">পোশাক</button>
-        <button onclick="filterCategory('gadget')" class="cat-btn bg-white text-gray-700 px-4 py-1.5 rounded-full text-sm font-medium shadow-sm whitespace-nowrap">স্মার্ট গ্যাজেট</button>
-        <button onclick="filterCategory('cosmetics')" class="cat-btn bg-white text-gray-700 px-4 py-1.5 rounded-full text-sm font-medium shadow-sm whitespace-nowrap">কসমেটিকস</button>
-    </div>
+  <a href="http://6af46d65c11a4.site123.me" class="side-item">🔥 <b>আজকের অফার</b><br><span style="font-size:12px">সব প্রোডাক্টে ২০% ছাড়!</span></a>
+  <a href="https://wa.me/8801XXXXXXXXX?text=আসসালামু আলাইকুম, আমি অর্ডার করতে চাই" target="_blank" class="side-item" style="background:#25D366">💬 <b style="color:#fff">WhatsApp এ অর্ডার করো</b><br><span style="font-size:12px;color:#fff">দ্রুত রিপ্লাই পাবা</span></a>
+  <a href="http://6af46d65c11a4.site123.me" class="side-item">📦 <b>সব প্রোডাক্ট দেখো</b><br><span style="font-size:12px">নতুন কালেকশন আসছে</span></a>
+  <a href="http://6af46d65c11a4.site123.me" class="side-item">🚚 <b>ডেলিভারি</b><br><span style="font-size:12px">ঢাকার ভিতরে ৬০ টাকা, বাইরে ১২০ টাকা</span></a>
 
-    <!-- পণ্যের তালিকা (Product Grid) -->
-    <main class="max-w-6xl mx-auto px-4 mt-4">
-        <h3 class="text-lg font-bold text-gray-800 mb-3">জনপ্রিয় পণ্যসমূহ</h3>
-        <div id="productGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <!-- জাভাস্ক্রিপ্ট দিয়ে পণ্য লোড হবে -->
-        </div>
-    </main>
+  <p style="text-align:center;font-size:11px;color:#888;margin-top:15px">bKash / Nagad / Cash on Delivery Available</p>
+</div>
 
-    <!-- শপিং কার্ট ও চেকআউট মডাল -->
-    <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex justify-end">
-        <div class="bg-white w-full max-w-md h-full flex flex-col justify-between p-4 overflow-y-auto">
-            <div>
-                <div class="flex justify-between items-center border-b pb-3">
-                    <h2 class="text-lg font-bold"><i class="fas fa-shopping-bag daraz-text mr-2"></i>আপনার কার্ট</h2>
-                    <button onclick="toggleCart()" class="text-gray-500 text-2xl">&times;</button>
-                </div>
-                <div id="cartItems" class="mt-4 space-y-3">
-                    <!-- কার্টের পণ্য এখানে দেখাবে -->
-                </div>
-            </div>
-
-            <!-- অর্ডার ফর্ম -->
-            <div class="border-t pt-4 mt-4">
-                <div class="space-y-2 mb-4">
-                    <input type="text" id="custName" placeholder="আপনার পূর্ণ নাম *" class="w-full border p-2 rounded text-sm">
-                    <input type="tel" id="custPhone" placeholder="মোবাইল নম্বর (০১XXXXXXXXX) *" class="w-full border p-2 rounded text-sm">
-                    <textarea id="custAddress" placeholder="সম্পূর্ণ ঠিকানা (গ্রাম/রোড, থানা, জেলা) *" rows="2" class="w-full border p-2 rounded text-sm"></textarea>
-                    <select id="deliveryArea" onchange="updateCartUI()" class="w-full border p-2 rounded text-sm bg-gray-50">
-                        <option value="60">ঢাকার ভেতরে ডেলিভারি (৳৬০)</option>
-                        <option value="120">ঢাকার বাইরে ডেলিভারি (৳১২০)</option>
-                    </select>
-                </div>
-
-                <div class="bg-gray-100 p-3 rounded text-sm space-y-1 mb-3">
-                    <div class="flex justify-between"><span>পণ্যের মূল্য:</span> <span id="subTotal">৳০</span></div>
-                    <div class="flex justify-between"><span>ডেলিভারি চার্জ:</span> <span id="deliveryCharge">৳৬০</span></div>
-                    <div class="flex justify-between font-bold text-base border-t pt-1 daraz-text">
-                        <span>সর্বমোট বিল:</span> <span id="grandTotal">৳৬০</span>
-                    </div>
-                </div>
-
-                <button onclick="placeOrder()" class="w-full daraz-orange text-white py-3 rounded-lg font-bold shadow hover:bg-orange-600 transition">
-                    <i class="fab fa-whatsapp mr-2"></i>অর্ডার কনফার্ম করুন (Cash on Delivery)
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // ১. আপনার WhatsApp নম্বর এখানে দিন (880 সহ)
-        const YOUR_WHATSAPP_NUMBER = "8801700000000"; 
-
-        // ২. এখানে আপনার সাপ্লায়ারের পণ্যের তালিকা যোগ করুন
-        const products = [
-            { id: 1, name: "প্রিমিয়াম স্মার্ট ওয়াচ (Ultra 9)", price: 1250, oldPrice: 1800, category: "gadget", img: "https://unsplash.com" },
-            { id: 2, name: "পাকিস্তানি লাক্সারি থ্রি-পিস", price: 1450, oldPrice: 2000, category: "fashion", img: "https://unsplash.com" },
-            { id: 3, name: "অর্গানিক গ্লোয়িং ফেস সিরাম", price: 550, oldPrice: 850, category: "cosmetics", img: "https://unsplash.com" },
-            { id: 4, name: "ওয়্যারলেস ব্লুটুথ ইয়ারবাডস", price: 890, oldPrice: 1300, category: "gadget", img: "https://unsplash.com" }
-        ];
-
-        let cart = [];
-
-        function renderProducts(list) {
-            const grid = document.getElementById('productGrid');
-            grid.innerHTML = list.map(p => `
-                <div class="bg-white rounded-lg shadow-sm overflow-hidden flex flex-col justify-between">
-                    <img src="${p.img}" alt="${p.name}" class="w-full h-40 object-cover">
-                    <div class="p-2.5">
-                        <h4 class="text-sm font-medium text-gray-800 line-clamp-2">${p.name}</h4>
-                        <div class="mt-1.5 flex items-baseline gap-2">
-                            <span class="daraz-text font-bold text-base">৳${p.price}</span>
-                            <span class="text-gray-400 text-xs line-through">৳${p.oldPrice}</span>
-                        </div>
-                        <button onclick="addToCart(${p.id})" class="mt-2 w-full bg-orange-50 daraz-text border border-orange-500 py-1.5 rounded text-xs font-bold hover:bg-orange-500 hover:text-white transition">
-                            কার্টে যোগ করুন
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function addToCart(id) {
-            const item = products.find(p => p.id === id);
-            const existing = cart.find(c => c.id === id);
-            if (existing) { existing.qty++; } else { cart.push({ ...item, qty: 1 }); }
-            updateCartUI();
-            alert("পণ্যটি কার্টে যোগ হয়েছে!");
-        }
-
-        function updateCartUI() {
-            document.getElementById('cartCount').innerText = cart.reduce((sum, i) => sum + i.qty, 0);
-            const cartItems = document.getElementById('cartItems');
-            if (cart.length === 0) {
-                cartItems.innerHTML = `<p class="text-center text-gray-400 py-6">আপনার কার্ট খালি!</p>`;
-            } else {
-                cartItems.innerHTML = cart.map((item, idx) => `
-                    <div class="flex justify-between items-center bg-gray-50 p-2 rounded">
-                        <div>
-                            <h5 class="text-sm font-medium">${item.name}</h5>
-                            <p class="text-xs daraz-text font-bold">৳${item.price} x ${item.qty}</p>
-                        </div>
-                        <button onclick="removeItem(${idx})" class="text-red-500 text-sm px-2"><i class="fas fa-trash"></i></button>
-                    </div>
-                `).join('');
-            }
-            const sub = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
-            const del = parseInt(document.getElementById('deliveryArea').value);
-            document.getElementById('subTotal').innerText = `৳${sub}`;
-            document.getElementById('deliveryCharge').innerText = `৳${del}`;
-            document.getElementById('grandTotal').innerText = `৳${sub + del}`;
-        }
-
-        function removeItem(idx) { cart.splice(idx, 1); updateCartUI(); }
-        function toggleCart() { document.getElementById('cartModal').classList.toggle('hidden'); updateCartUI(); }
-
-        function filterCategory(cat) {
-            if (cat === 'all') renderProducts(products);
-            else renderProducts(products.filter(p => p.category === cat));
-        }
-
+<script>
+function togglePanel(){
+  document.getElementById('sidePanel').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+  var btn = document.getElementById('emojiBtn');
+  btn.innerText = document.getElementById('sidePanel').classList.contains('open') ? '✖' : '🛒';
+}
+</script>
