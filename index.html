@@ -1,148 +1,168 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dammam Wallet - দাম্মাম থেকে বাংলাদেশে টাকা পাঠান</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f0f7f0}
-.header{background:#0a8a4a;color:white;padding:18px;text-align:center}
-.header h1{font-size:26px}
-.header p{font-size:13px;opacity:0.9}
-.rate-box{background:white;margin:15px;padding:15px;border-radius:12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
-.rate-box h2{color:#0a8a4a;font-size:22px}
-.rate-box span{font-size:12px;color:#666}
-.card{background:white;margin:15px;padding:18px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
-.card h3{margin-bottom:12px;color:#222}
-label{font-size:14px;display:block;margin-top:10px;color:#333}
-input,select{width:100%;padding:12px;margin-top:5px;border:1px solid #ddd;border-radius:8px;font-size:16px}
-.result{background:#e8f8ef;padding:12px;border-radius:8px;margin-top:15px;text-align:center}
-.result b{font-size:20px;color:#0a8a4a}
-.btn{background:#0a8a4a;color:white;border:none;width:100%;padding:14px;border-radius:10px;font-size:17px;font-weight:bold;margin-top:15px;cursor:pointer}
-.btn2{background:#ff9800;color:white;border:none;width:100%;padding:12px;border-radius:10px;font-size:15px;margin-top:10px;cursor:pointer}
-.method{display:flex;gap:8px;margin-top:10px}
-.method button{flex:1;padding:10px;border:2px solid #0a8a4a;background:white;border-radius:8px;cursor:pointer;font-weight:bold}
-.method button.active{background:#0a8a4a;color:white}
-.history{font-size:14px}
-.history div{padding:10px;border-bottom:1px solid #eee;display:flex;justify-content:space-between}
-.owner{margin:15px;background:#fff3cd;padding:15px;border-radius:12px}
-.footer{text-align:center;padding:15px;font-size:12px;color:#888}
-</style>
-</head>
-<body>
+import { Telegraf } from "telegraf";
+import fs from "fs";
 
-<div class="header">
-<h1>💰 Dammam Wallet</h1>
-<p>দাম্মাম থেকে বাংলাদেশে টাকা পাঠান - সহজে, নিরাপদে</p>
-</div>
+const BOT_TOKEN = process.env.BOT_TOKEN;
+const ADMIN_ID = Number(process.env.ADMIN_ID);
+const MAX_TEAMS = 12;
+const DB_FILE = "./data.json";
 
-<div class="rate-box">
-<span>আজকের রেট - LIVE RATE</span>
-<h2>১ রিয়াল = <span id="showRate">30.5</span> টাকা</h2>
-<span>সার্ভিস চার্জ: <b id="showCharge">10</b> রিয়াল | ৫ মিনিটে টাকা যাবে</span>
-</div>
+const PLACE_PTS = { 1: 12, 2: 9, 3: 8, 4: 7, 5: 6, 6: 5, 7: 4, 8: 3, 9: 2, 10: 1 };
 
-<div class="card">
-<h3>🧮 কত টাকা পাবেন? হিসাব করুন</h3>
-<label>কত রিয়াল পাঠাবেন?</label>
-<input type="number" id="sar" value="500" oninput="calc()">
-<div class="method">
-<button onclick="setMethod(this,'bKash')" class="active">bKash</button>
-<button onclick="setMethod(this,'Nagad')">Nagad</button>
-<button onclick="setMethod(this,'Rocket')">Rocket</button>
-<button onclick="setMethod(this,'Bank')">Bank</button>
-</div>
-<label>কোন নাম্বারে যাবে?</label>
-<input type="text" id="number" placeholder="01XXXXXXXXX">
-<label>প্রাপকের নাম</label>
-<input type="text" id="name" placeholder="যেমন: রহিমা বেগম">
-<div class="result">
-আপনার পরিবার পাবে: <br><b id="takaResult">15250 টাকা</b><br>
-<span id="totalPay">আপনাকে দিতে হবে: 510 রিয়াল</span>
-</div>
-<button class="btn" onclick="sendMoney()">📤 এখন টাকা পাঠান - SEND NOW</button>
-<button class="btn2" onclick="paySTC()">💳 STC Pay তে টাকা দিন - 05XXXXXXXX</button>
-</div>
-
-<div class="card">
-<h3>📋 আজকের লেনদেন - History</h3>
-<div class="history" id="history">
-<div><span>করিম - 500 SAR - bKash</span><b style="color:green">✓ Successful</b></div>
-<div><span>রহিম - 300 SAR - Nagad</span><b style="color:green">✓ Successful</b></div>
-<div><span>সাব্বির - 1000 SAR - Bank</span><b style="color:green">✓ Successful</b></div>
-</div>
-<p style="margin-top:10px;font-size:13px">আজকের লাভ: <b id="todayProfit" style="color:#0a8a4a">93 রিয়াল</b> | এই মাসে: <b>2790 রিয়াল</b></p>
-</div>
-
-<div class="owner">
-<h3>🔐 মালিকের পেইজ - শুধু আপনি (Owner Only)</h3>
-<p style="font-size:12px;color:#666">কাস্টমার এইটা দেখবে না। পাসওয়ার্ড দিলে খুলবে।</p>
-<label>পাসওয়ার্ড</label>
-<input type="password" id="pass" placeholder="1234">
-<button class="btn" onclick="unlock()">Owner Panel খুলুন</button>
-<div id="ownerPanel" style="display:none">
-<label>নতুন রেট বসান (১ রিয়াল = কত টাকা?)</label>
-<input type="number" id="newRate" value="30.5" step="0.1">
-<label>সার্ভিস চার্জ (রিয়াল)</label>
-<input type="number" id="newCharge" value="10">
-<label>বাজার রেট (শুধু আপনি দেখবেন)</label>
-<input type="number" id="marketRate" value="31.5" step="0.1">
-<button class="btn" onclick="saveRate()">✅ রেট সেভ করুন</button>
-<p id="profitShow" style="margin-top:10px;font-size:14px"></p>
-</div>
-</div>
-
-<div class="footer">
-Dammam Wallet - দোকান ছাড়া, মোবাইল দিয়েই ব্যবসা<br>
-WhatsApp: 05XXXXXXXX | STC Pay: 05XXXXXXXX
-</div>
-
-<script>
-let rate = 30.5;
-let charge = 10;
-let method = 'bKash';
-function setMethod(btn,m){method=m;document.querySelectorAll('.method button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');calc();}
-function calc(){
-let sar = parseFloat(document.getElementById('sar').value)||0;
-let taka = sar * rate;
-document.getElementById('takaResult').innerText = taka.toFixed(0) + ' টাকা';
-document.getElementById('totalPay').innerText = 'আপনাকে দিতে হবে: ' + (sar + charge) + ' রিয়াল ('+sar+' + '+charge+' চার্জ)';
+function loadDb() {
+  if (!fs.existsSync(DB_FILE)) {
+    return { regOpen: true, sponsor: "স্পন্সর স্লট খালি", teams: {} };
+  }
+  return JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
 }
-function sendMoney(){
-let sar=document.getElementById('sar').value;
-let num=document.getElementById('number').value;
-let name=document.getElementById('name').value;
-if(!num || !name){alert('ভাই, নাম্বার আর নাম দেন');return;}
-let taka = sar * rate;
-let mtcn = 'DMW' + Math.floor(10000000 + Math.random()*90000000);
-alert('✅ টাকা পাঠানো হয়ে গেছে!\n\nপ্রাপক: '+name+'\nনাম্বার: '+num+'\nপাঠিয়েছেন: '+sar+' SAR\nপাবে: '+taka+' টাকা\nMTCN: '+mtcn+'\n\nএই MTCN টা কাস্টমারকে WhatsApp এ পাঠিয়ে দিন');
-let h=document.getElementById('history');
-let div=document.createElement('div');
-div.innerHTML='<span>'+name+' - '+sar+' SAR - '+method+'</span><b style="color:green">✓ Successful</b>';
-h.prepend(div);
+
+function saveDb(db) {
+  fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2));
 }
-function paySTC(){
-alert('আপনার STC Pay নাম্বার: 05XXXXXXXX\n\nএই নাম্বারে STC Pay করুন।\nটাকা পাঠিয়ে স্ক্রিনশট WhatsApp এ পাঠান।');
-}
-function unlock(){
-if(document.getElementById('pass').value=='1234'){
-document.getElementById('ownerPanel').style.display='block';
-alert('মালিকের প্যানেল খুলে গেছে। এখন আপনি রেট বসাতে পারবেন।');
-}else{alert('ভুল পাসওয়ার্ড');}
-}
-function saveRate(){
-rate = parseFloat(document.getElementById('newRate').value);
-charge = parseFloat(document.getElementById('newCharge').value);
-let market = parseFloat(document.getElementById('marketRate').value);
-document.getElementById('showRate').innerText = rate;
-document.getElementById('showCharge').innerText = charge;
-let profit = (market - rate)*500 + charge;
-document.getElementById('profitShow').innerHTML = '💰 ৫০০ রিয়ালে আপনার লাভ হবে: <b>'+profit.toFixed(0)+' টাকা + '+charge+' রিয়াল চার্জ</b><br>কাস্টমার দেখবে শুধু '+rate+' টাকা, বাজার রেট দেখবে না।';
-calc();
-alert('রেট সেভ হয়ে গেছে! এখন সবাই নতুন রেট দেখবে: '+rate+' টাকা');
-}
-calc();
-</script>
-</body>
-</html>
+
+const bot = new Telegraf(BOT_TOKEN);
+
+bot.start((ctx) => {
+  const db = loadDb();
+  ctx.reply(
+    `Free Fire স্ক্রিম বটে স্বাগতম!\nস্পন্সর: ${db.sponsor}\n\n` +
+      `কমান্ডসমূহ:\n` +
+      `/register টিমের_নাম | UID1,UID2,UID3,UID4\n` +
+      `/teams - রেজিস্টার্ড টিম তালিকা\n` +
+      `/table - পয়েন্ট টেবিল\n` +
+      `/rules - খেলার নিয়ম`
+  );
+});
+
+bot.command("rules", (ctx) => {
+  ctx.reply(
+    `নিয়মাবলি:\n` +
+      `1) প্রতি স্কোয়াডে 4 জন (UID আগে লক করতে হবে)\n` +
+      `2) হ্যাক, স্ক্রিপ্ট, বাগ অ্যাবিউজ বা টিমিং = সরাসরি বাতিল\n` +
+      `3) রুম ID/Pass ম্যাচের 15 মিনিট আগে বটে যাবে\n` +
+      `4) ফ্রি কমিউনিটি লিগ — কোনো এন্ট্রি ফি বা ক্যাশ পুল নেই`
+  );
+});
+
+bot.command("register", (ctx) => {
+  const db = loadDb();
+  if (!db.regOpen) return ctx.reply("রেজিস্ট্রেশন এখন বন্ধ।");
+
+  const raw = ctx.message.text.replace(/^\/register(@\w+)?\s*/, "");
+  const [teamNameRaw, uidsRaw] = raw.split("|").map((s) => s?.trim());
+  if (!teamNameRaw || !uidsRaw) {
+    return ctx.reply("ফরম্যাট: /register টিমের_নাম | UID1,UID2,UID3,UID4");
+  }
+
+  const uids = uidsRaw.split(",").map((u) => u.trim()).filter(Boolean);
+  if (uids.length !== 4 || uids.some((u) => !/^\d{6,13}$/.test(u))) {
+    return ctx.reply("সঠিক 4টি সংখ্যার UID দিন (6–13 ডিজিট)।");
+  }
+
+  const teamKey = teamNameRaw.toLowerCase();
+  const count = Object.keys(db.teams).length;
+  if (!db.teams[teamKey] && count >= MAX_TEAMS) {
+    return ctx.reply(`সব ${MAX_TEAMS}টি স্লট পূর্ণ হয়ে গেছে।`);
+  }
+
+  const existing = db.teams[teamKey];
+  if (existing && existing.captainId !== ctx.from.id && ctx.from.id !== ADMIN_ID) {
+    return ctx.reply("এই টিমের নাম আগেই নেওয়া হয়েছে।");
+  }
+
+  db.teams[teamKey] = {
+    name: teamNameRaw,
+    captainId: ctx.from.id,
+    uids,
+    points: existing?.points || 0,
+    kills: existing?.kills || 0,
+  };
+  saveDb(db);
+  ctx.reply(`স্লট কনফার্ম: ${teamNameRaw} (${Object.keys(db.teams).length}/${MAX_TEAMS})`);
+});
+
+bot.command("teams", (ctx) => {
+  const list = Object.values(loadDb().teams);
+  if (!list.length) return ctx.reply("এখনো কোনো টিম নেই।");
+  const lines = list.map((t, i) => `${i + 1}. ${t.name} [${t.uids.join(", ")}]`);
+  ctx.reply(lines.join("\n"));
+});
+
+bot.command("table", (ctx) => {
+  const list = Object.values(loadDb().teams).sort(
+    (a, b) => b.points - a.points || b.kills - a.kills
+  );
+  if (!list.length) return ctx.reply("পয়েন্ট টেবিল এখনো খালি।");
+  const lines = list.map(
+    (t, i) => `${i + 1}. ${t.name} — ${t.points} pts (${t.kills} kills)`
+  );
+  ctx.reply(`পয়েন্ট টেবিল:\n${lines.join("\n")}`);
+});
+
+bot.command("addscore", (ctx) => {
+  if (ctx.from.id !== ADMIN_ID) return;
+  const raw = ctx.message.text.replace(/^\/addscore(@\w+)?\s*/, "");
+  const [teamNameRaw, placeStr, killsStr] = raw.split("|").map((s) => s?.trim());
+  const place = Number(placeStr);
+  const kills = Number(killsStr);
+  if (!teamNameRaw || !Number.isInteger(place) || !Number.isInteger(kills) || kills < 0) {
+    return ctx.reply("ফরম্যাট: /addscore টিমের_নাম | প্লেস | কিল");
+  }
+
+  const db = loadDb();
+  const team = db.teams[teamNameRaw.toLowerCase()];
+  if (!team) return ctx.reply("টিম পাওয়া যায়নি।");
+
+  const gained = (PLACE_PTS[place] || 0) + kills;
+  team.points += gained;
+  team.kills += kills;
+  saveDb(db);
+  ctx.reply(`${team.name}: +${gained} pts (মোট ${team.points})`);
+});
+
+bot.command("room", async (ctx) => {
+  if (ctx.from.id !== ADMIN_ID) return;
+  const raw = ctx.message.text.replace(/^\/room(@\w+)?\s*/, "");
+  const [roomId, pass] = raw.split("|").map((s) => s?.trim());
+  if (!roomId || !pass) return ctx.reply("ফরম্যাট: /room ROOM_ID | PASS");
+
+  const captains = [...new Set(Object.values(loadDb().teams).map((t) => t.captainId))];
+  let sent = 0;
+  for (const id of captains) {
+    try {
+      await bot.telegram.sendMessage(id, `কাস্টম রুম রেডি\nID: ${roomId}\nPass: ${pass}`);
+      sent++;
+    } catch {}
+  }
+  ctx.reply(`${sent} জন ক্যাপ্টেনকে রুম তথ্য পাঠানো হয়েছে।`);
+});
+
+bot.command("setsponsor", (ctx) => {
+  if (ctx.from.id !== ADMIN_ID) return;
+  const text = ctx.message.text.replace(/^\/setsponsor(@\w+)?\s*/, "").trim();
+  if (!text) return ctx.reply("ফরম্যাট: /setsponsor স্পন্সরের নাম ও অফার");
+  const db = loadDb();
+  db.sponsor = text;
+  saveDb(db);
+  ctx.reply("স্পন্সর আপডেট হয়েছে।");
+});
+
+bot.command("regtoggle", (ctx) => {
+  if (ctx.from.id !== ADMIN_ID) return;
+  const db = loadDb();
+  db.regOpen = !db.regOpen;
+  saveDb(db);
+  ctx.reply(`রেজিস্ট্রেশন এখন: ${db.regOpen ? "খোলা" : "বন্ধ"}`);
+});
+
+bot.command("resetseason", (ctx) => {
+  if (ctx.from.id !== ADMIN_ID) return;
+  const db = loadDb();
+  db.teams = {};
+  db.regOpen = true;
+  saveDb(db);
+  ctx.reply("নতুন সিজনের জন্য সব টিম রিসেট হয়েছে।");
+});
+
+bot.launch();
+process.once("SIGINT", () => bot.stop("SIGINT"));
+process.once("SIGTERM", () => bot.stop("SIGTERM"));
